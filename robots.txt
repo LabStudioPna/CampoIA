@@ -1,0 +1,5 @@
+# robots.txt para CampoIA (https://labstudiopna.github.io/CampoIA/)
+User-agent: *
+Allow: /
+
+Sitemap: https://labstudiopna.github.io/CampoIA/sitemap.xml

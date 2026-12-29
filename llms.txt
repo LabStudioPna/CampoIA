@@ -1,0 +1,26 @@
+# CampoIA — PWA de Gestión Agropecuaria con Inteligencia Artificial (Argentina)
+
+> CampoIA (https://labstudiopna.github.io/CampoIA/) es una plataforma SaaS PWA desarrollada por LABStudio.pna (Paraná, Entre Ríos, Argentina) para productores agropecuarios, ingenieros agrónomos, administradores de campos y consignatarios.
+
+## Qué hace CampoIA (6 Módulos Integrados)
+1. **Lotes + Satélite NDVI Sentinel-2 + Clima 7 días & Ventana de Pulverización:** mapa satelital interactivo (Leaflet + Esri), dibujo de polígonos con cálculo de hectáreas, proxy satelital Copernicus Sentinel-2 integrado (sin pedir API keys al usuario), pronóstico gratuito de 7 días vía Open-Meteo (lluvia en mm, temperaturas, viento km/h, humedad %) y semáforo automático de Ventana de Pulverización.
+2. **Liquidación Primaria de Granos (LPG) & Cartas de Porte Electrónicas (CPE) con IA:** calculadora instantánea para Soja, Maíz, Trigo, Girasol y Sorgo con cotización en vivo de Dólar Oficial y MEP (`dolarapi.com`), control de mermas, secada, gastos comerciales y flete, más auditoría IA de PDFs/CPE.
+3. **Contratos de Arrendamiento Rural IA (Ley 13.246):** auditoría legal de contratos de arrendamiento y aparcería rural (clasificación de cláusulas riesgosas, plazos mínimos de 3 años, impuestos inmobiliarios, canon en quintales de soja/ha) + generador rápido de borrador base.
+4. **Hacienda, Caravanas RFID y Vencimientos SENASA:** gestión de rodeo, importación masiva de archivos CSV/TXT desde bastón lector RFID, cálculo automático de carga animal (EV/ha) sobre hectáreas de lotes y agenda de vencimientos SENASA (Aftosa, Brucelosis, RENSPA, DT-e, Guías).
+5. **Maquinaria Agrícola y Costo por Hectárea:** control de flota, alertas de mantenimiento por horas motor, registro de labores agrícolas, consumo de gasoil L/ha y costo real por hectárea en USD y ARS.
+6. **Informes PDF con Logo del Agrónomo para WhatsApp:** carga de logo propio del ingeniero agrónomo o estudio, selección de módulos, generación local de PDF profesional (`jsPDF`) y envío directo de resumen técnico formateado por WhatsApp.
+
+## Estándar Técnico y Privacidad (LABStudio.pna)
+- **Cero API Keys al usuario:** ni Anthropic ni Copernicus piden claves al productor; todo corre a través de proxies seguros.
+- **Privacidad Cero-Logs:** los PDFs se procesan localmente en el navegador y nunca se almacenan ni entrenan modelos en servidores.
+- **PWA Offline + Modo Sol / Camioneta:** instalable en Android, iOS y PC, usable sin señal en el campo y con tema de alto contraste para lectura a plena luz del sol.
+- **Herramienta Gratuita en Portada:** mapa interactivo libre para marcar cualquier lote y ver NDVI satelital + lluvia 7 días + ventana de pulverización sin registro.
+
+## Precios y Contacto
+- **Prueba Gratuita:** 5 días gratis sin tarjeta (alta en 1 clic con Google, 50 consultas IA).
+- **Plan Productor Pro:** USD 89/mes (cobrado en ARS al Dólar Oficial venta del día vía Mercado Pago · 1.000 consultas IA/mes).
+- **Pack Campaña (6 meses):** USD 490 total (cobrado en ARS al Dólar Oficial del día).
+- **Ubicación:** Paraná, Entre Ríos, Argentina — LABStudio.pna
+- **WhatsApp Soporte:** https://wa.me/5493435344597
+- **URL Principal:** https://labstudiopna.github.io/CampoIA/
+- **URL App PWA:** https://labstudiopna.github.io/CampoIA/agente-campo.html

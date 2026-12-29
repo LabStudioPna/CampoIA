@@ -1,20 +1,28 @@
-<svg width="700" height="160" viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg">
+<svg width="720" height="168" viewBox="0 0 720 168" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg2" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4A6B32"/>
-      <stop offset="1" stop-color="#2C3F1E"/>
+    <linearGradient id="bg2" x1="8" y1="8" x2="156" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F7334"/>
+      <stop offset="55%" stop-color="#334B22"/>
+      <stop offset="100%" stop-color="#1A2911"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="100" y1="90" x2="138" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7DC79"/>
+      <stop offset="100%" stop-color="#C6910E"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="160" height="160" rx="36" fill="url(#bg2)"/>
-  <line x1="80" y1="132" x2="80" y2="42" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"/>
+  <rect x="4" y="4" width="160" height="160" rx="38" fill="url(#bg2)"/>
+  <rect x="8" y="8" width="152" height="152" rx="34" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+  <path d="M32 114 C44 68, 86 38, 134 48" stroke="#8FC15E" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+  <circle cx="126" cy="47" r="4" fill="#8FC15E"/>
+  <line x1="82" y1="134" x2="82" y2="38" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"/>
   <g fill="#FBF8F0">
-    <ellipse cx="68" cy="56" rx="6" ry="11" transform="rotate(-35 68 56)"/>
-    <ellipse cx="92" cy="56" rx="6" ry="11" transform="rotate(35 92 56)"/>
-    <ellipse cx="65" cy="76" rx="6" ry="11" transform="rotate(-35 65 76)"/>
-    <ellipse cx="95" cy="76" rx="6" ry="11" transform="rotate(35 95 76)"/>
-    <ellipse cx="63" cy="96" rx="6" ry="11" transform="rotate(-35 63 96)"/>
-    <ellipse cx="97" cy="96" rx="6" ry="11" transform="rotate(35 97 96)"/>
+    <ellipse cx="70" cy="56" rx="6" ry="11.5" transform="rotate(-34 70 56)"/>
+    <ellipse cx="94" cy="56" rx="6" ry="11.5" transform="rotate(34 94 56)"/>
+    <ellipse cx="67" cy="76" rx="6.3" ry="12" transform="rotate(-36 67 76)"/>
+    <ellipse cx="97" cy="76" rx="6.3" ry="12" transform="rotate(36 97 76)"/>
+    <ellipse cx="66" cy="96" rx="6.3" ry="12" transform="rotate(-36 66 96)"/>
+    <ellipse cx="98" cy="96" rx="6.3" ry="12" transform="rotate(36 98 96)"/>
   </g>
-  <path d="M111 52 L116 62 L126 67 L116 72 L111 82 L106 72 L96 67 L106 62 Z" fill="#D4A017"/>
-  <text x="182" y="102" font-family="'Poppins', 'Segoe UI', sans-serif" font-size="64" font-weight="700" fill="#2C3F1E">Campo<tspan fill="#D4A017">IA</tspan></text>
+  <path d="M117 94 L122 107 L135 112 L122 117 L117 130 L112 117 L99 112 L112 107 Z" fill="url(#gold2)"/>
+  <text x="190" y="108" font-family="'Playfair Display', Georgia, serif" font-size="72" font-weight="700" fill="#FBF8F0" letter-spacing="-1">Campo<tspan fill="#E8C24A" font-style="italic">IA</tspan></text>
 </svg>

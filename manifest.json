@@ -1,0 +1,53 @@
+{
+  "name": "CampoIA — Gestión Agropecuaria con IA (Satélite NDVI · Granos · Hacienda)",
+  "short_name": "CampoIA",
+  "description": "PWA offline para productores y agrónomos de Argentina: Lotes + NDVI Sentinel-2 + Clima 7 días y pulverización, Granos LPG & CPE, Arrendamientos IA, Hacienda RFID + SENASA, Maquinaria e Informes PDF para WhatsApp.",
+  "start_url": "./agente-campo.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A110B",
+  "theme_color": "#3B5628",
+  "lang": "es-AR",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lotes, NDVI & Clima 7d",
+      "short_name": "Lotes NDVI",
+      "url": "./agente-campo.html#lotes",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Granos (LPG) & CPE",
+      "short_name": "Granos LPG",
+      "url": "./agente-campo.html#granos",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Hacienda & SENASA",
+      "short_name": "Hacienda",
+      "url": "./agente-campo.html#hacienda",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Informes PDF + WhatsApp",
+      "short_name": "Informes PDF",
+      "url": "./agente-campo.html#informes",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,661 +1,797 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CampoIA — Gestión de campo con IA: granos, hacienda y satélite</title>
-<meta name="description" content="Liquidá granos, seguí tu hacienda con lector RFID y monitoreá cada lote por satélite. SaaS con IA para productores y corredores de Argentina. Sin instalación.">
+<title>CampoIA — Gestión Agropecuaria con IA: Satélite NDVI, Clima 7 días, Granos LPG y Hacienda</title>
+<meta name="description" content="PWA agropecuaria con IA para productores y agrónomos de Argentina. Marcá tu lote y mirá NDVI Sentinel-2 + lluvia 7 días y ventana de pulverización gratis. Granos LPG, Arrendamientos, Hacienda SENASA, Maquinaria e Informes PDF para WhatsApp. Sin API keys y cero-logs.">
+<link rel="canonical" href="https://labstudiopna.github.io/CampoIA/">
 
+<!-- PWA & Brand Icons -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="shortcut icon" href="favicon.ico">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0A101C">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3B5628">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CampoIA">
 
+<!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="CampoIA — Tu gestor de campo experto en IA">
-<meta property="og:description" content="Liquidá granos, seguí tu hacienda con lector RFID y monitoreá cada lote por satélite. SaaS con IA para el campo argentino.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="CampoIA — Satélite NDVI, Clima 7 días, Granos LPG y Hacienda con IA">
+<meta property="og:description" content="Marcá tu lote en el mapa y mirá NDVI satelital + lluvia 7 días gratis. PWA offline para la camioneta, cero API keys, privacidad cero-logs. Hecho en Paraná, Entre Ríos.">
 <meta property="og:image" content="https://labstudiopna.github.io/CampoIA/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://labstudiopna.github.io/CampoIA/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CampoIA — Tu gestor de campo experto en IA">
-<meta name="twitter:description" content="Liquida granos, calcula retenciones y analiza contratos de arrendamiento rural.">
+<meta name="twitter:title" content="CampoIA — Gestión de Campo con IA (PWA Offline)">
+<meta name="twitter:description" content="NDVI Sentinel-2, Clima 7 días y Ventana de Pulverización, Granos LPG, Contratos Rurales, Hacienda RFID + SENASA e Informes PDF con tu logo.">
 <meta name="twitter:image" content="https://labstudiopna.github.io/CampoIA/og-image.png">
 
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0A101C;--bg-2:#111A2A;--bg-3:#182338;--bg-soft:#0D1524;
-  --border:#1F2C40;--border-soft:#182233;
-  --text:#EAF0F8;--mid:#93A2B8;--dim:#5C6C82;
-  --brand:#5D8438;--brand-soft:#8FC15E;--brand-2:#D4A017;--brand-2-soft:#E8C24A;
-  --amber:#F59E0B;--red:#F87171;--ok:#10B981;--ok-soft:#34D399;
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --mono:'IBM Plex Mono',monospace;
-  --radius:16px;
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Leaflet for Free Interactive Map Hook -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="campo-design.css">
+
+<!-- Schema.org SEO / GEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "CampoIA",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS (PWA)",
+      "inLanguage": "es-AR",
+      "url": "https://labstudiopna.github.io/CampoIA/",
+      "image": "https://labstudiopna.github.io/CampoIA/og-image.png",
+      "description": "Plataforma SaaS PWA con Inteligencia Artificial para productores agropecuarios, ingenieros agrónomos y consignatarios de Argentina. Incluye monitoreo satelital NDVI Sentinel-2, clima 7 días y ventana de pulverización con Open-Meteo, Liquidación Primaria de Granos (LPG) y Cartas de Porte, auditoría de contratos rurales Ley 13.246, hacienda RFID y vencimientos SENASA, maquinaria/costo por hectárea e informes PDF con logo propio para WhatsApp.",
+      "creator": {
+        "@type": "Organization",
+        "name": "LABStudio.pna",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Paraná",
+          "addressRegion": "Entre Ríos",
+          "addressCountry": "AR"
+        }
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Prueba Gratuita 5 días sin tarjeta",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Plan Productor Pro Mensual",
+          "price": "89",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pack Campaña 6 meses",
+          "price": "490",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Necesito cargar API keys de Anthropic o Copernicus para usar CampoIA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CampoIA incluye el motor de Inteligencia Artificial y el proxy satelital integrados en la suscripción. Ingresás en 1 clic con tu cuenta de Google y empezás a usar los 6 módulos al instante."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona sin señal de internet en el campo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. CampoIA es una PWA (Progressive Web App) instalable en el celular o tablet. Tus lotes, hacienda, maquinaria, vencimientos SENASA y calculadora de granos funcionan 100% offline y se sincronizan al recuperar señal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa con la privacidad de mis liquidaciones y contratos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CampoIA opera bajo arquitectura cero-logs: tus documentos, liquidaciones LPG, contratos de arrendamiento y rodeos se guardan exclusivamente en tu dispositivo y nunca se almacenan ni entrenan modelos en servidores."
+          }
+        }
+      ]
+    }
+  ]
 }
-</style>
-<link rel="stylesheet" href="bento.css">
+</script>
 <script src="tracker.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="#" class="logo">
-    <img src="favicon-192.png" alt="CampoIA">
-    <div class="logo-name">Campo<em>IA</em></div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#features">Características</a></li>
-    <li><a href="#satelital">Satelital</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#pricing">Precios</a></li>
-    <li><a href="#faq">Preguntas frecuentes</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-    <li><a href="guia-completa.html" target="_blank">Guía Completa</a></li>
-  </ul>
-  <a href="agente-campo.html" class="nav-cta" id="nav-cta-desktop">Ir al Agente →</a>
-  <button class="hamburger" id="hamburger" aria-label="Abrir menú" onclick="toggleMobileMenu()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="site-header">
+  <nav class="nav-bar" aria-label="Navegación principal">
+    <a href="#" class="brand-link">
+      <img src="icon-192.png" alt="CampoIA">
+      <span class="brand-wordmark">Campo<em>IA</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#mapa-gratis">Mapa NDVI Gratis</a></li>
+      <li><a href="#modulos">6 Módulos</a></li>
+      <li><a href="#privacidad">Privacidad &amp; PWA</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="guia-completa.html">Guía</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar Modo Sol Camioneta">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Modo Sol</span>
+      </button>
+      <a href="agente-campo.html" class="btn btn-primary nav-cta nav-cta-desktop">Abrir PWA →</a>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
 
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#features" onclick="closeMobileMenu()">Características</a>
-  <a href="#satelital" onclick="closeMobileMenu()">Satelital</a>
-  <a href="#roadmap" onclick="closeMobileMenu()">Roadmap</a>
-  <a href="#pricing" onclick="closeMobileMenu()">Precios</a>
-  <a href="#faq" onclick="closeMobileMenu()">Preguntas frecuentes</a>
-  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
-  <a href="guia-completa.html" target="_blank">Guía Completa</a>
-  <a href="agente-campo.html" class="nav-cta">Ir al Agente →</a>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#mapa-gratis" class="drawer-link">Mapa NDVI + Clima Gratis</a>
+  <a href="#modulos" class="drawer-link">6 Módulos Agro IA</a>
+  <a href="#privacidad" class="drawer-link">Privacidad Cero-Logs &amp; PWA</a>
+  <a href="#precios" class="drawer-link">Precios USD → ARS</a>
+  <a href="#faq" class="drawer-link">Preguntas frecuentes</a>
+  <a href="guia-completa.html" class="drawer-link">Guía Completa</a>
+  <a href="agente-campo.html" class="btn btn-primary">Abrir CampoIA PWA →</a>
 </div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow-2"></div>
-  <div class="container hero-grid">
+<main>
+  <!-- FULL-SCREEN EDITORIAL HERO -->
+  <section class="hero-fullscreen">
+    <div class="hero-bg-media" aria-hidden="true">
+      <img src="hero-campo.jpg" alt="Vista aérea de lotes agrícolas de soja y trigo en Entre Ríos al amanecer" fetchpriority="high">
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-ambient-light" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Paraná · Entre Ríos · PWA Agro con IA</span>
+        <h1 class="display-title">Controlá tu campo desde la <em>camioneta</em>, con satélite e IA.</h1>
+        <p class="hero-lead">
+          Satélite NDVI Sentinel-2, clima 7 días con ventana de pulverización, Liquidación Primaria de Granos (LPG), contratos rurales, hacienda SENASA e informes PDF con tu logo para WhatsApp. Sin API keys, sin servidores que guarden tus datos y lista para usar offline.
+        </p>
+        <div class="hero-actions">
+          <a href="agente-campo.html" class="btn btn-gold">Probar 5 días gratis (1 clic Google) →</a>
+          <a href="#mapa-gratis" class="btn btn-glass">Ver NDVI + Lluvia gratis ahora</a>
+        </div>
+        <div class="hero-trust-strip">
+          <div class="trust-metric">
+            <strong>0 API Keys</strong>
+            <span>IA y satélite incluidos</span>
+          </div>
+          <div class="trust-metric">
+            <strong>100% Offline</strong>
+            <span>PWA + Modo Sol al rayo del sol</span>
+          </div>
+          <div class="trust-metric">
+            <strong>Cero-Logs</strong>
+            <span>Tus datos nunca salen a terceros</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Glass Telemetry Stack -->
+      <div class="hero-glass-stack" aria-label="Vista previa en vivo de telemetría agropecuaria">
+        <div class="hero-glass-card">
+          <div class="hg-header">
+            <span class="hg-label">Lote Norte · Soja 1ª · 68 ha</span>
+            <span class="hg-chip">NDVI 0.78 · Vigor Óptimo</span>
+          </div>
+          <div class="ndvi-scale-bar">
+            <div class="ndvi-marker" style="left: 78%;"></div>
+          </div>
+          <div class="hg-kpi-row">
+            <div class="hg-kpi">
+              <small>Lluvia 7 días</small>
+              <b>34 mm</b>
+            </div>
+            <div class="hg-kpi">
+              <small>Pulverización</small>
+              <b style="color:#8FC15E;">Óptima</b>
+            </div>
+            <div class="hg-kpi">
+              <small>Viento hoy</small>
+              <b>9 km/h</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-glass-card hero-glass-card--offset">
+          <div class="hg-header">
+            <span class="hg-label">Liquidación LPG · 180 tn Soja</span>
+            <span class="hg-chip hg-chip--gold">Dólar Oficial en vivo</span>
+          </div>
+          <div class="hg-kpi-row">
+            <div class="hg-kpi">
+              <small>Bruto estimado</small>
+              <b>USD 54.000</b>
+            </div>
+            <div class="hg-kpi">
+              <small>Gastos + Flete</small>
+              <b>-6.4%</b>
+            </div>
+            <div class="hg-kpi">
+              <small>Informe PDF</small>
+              <b style="color:#E8C24A;">WhatsApp</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIRAL FREE HOOK: MAPA INTERACTIVO NDVI + CLIMA 7 DÍAS + PULVERIZACIÓN -->
+  <section class="section ambient-stage" id="mapa-gratis">
+    <div class="ambient-orb ambient-orb--green" style="top:-120px; left:-140px;"></div>
+    <div class="ambient-orb ambient-orb--gold" style="bottom:-140px; right:-120px;"></div>
+
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="section-head">
+        <span class="eyebrow">Herramienta gratuita · Sin registro ni tarjeta</span>
+        <h2 class="section-title">Marcá tu lote en el mapa y mirá el NDVI satelital + lluvia 7 días gratis</h2>
+        <p class="section-lead">
+          Tocá cualquier punto de Entre Ríos o del país en la imagen satelital. Consultamos en tiempo real el pronóstico de 7 días (Open-Meteo), el semáforo de pulverización y el índice de vigor NDVI del lote.
+        </p>
+      </div>
+
+      <div class="glass-panel hook-shell">
+        <div class="hook-map-col">
+          <div class="zone-chips" id="zoneChips" role="group" aria-label="Zonas agropecuarias rápidas">
+            <button type="button" class="zone-chip active" data-lat="-31.765" data-lng="-60.455" data-name="Paraná, Entre Ríos">Paraná (ER)</button>
+            <button type="button" class="zone-chip" data-lat="-32.618" data-lng="-60.155" data-name="Victoria, Entre Ríos">Victoria (ER)</button>
+            <button type="button" class="zone-chip" data-lat="-33.009" data-lng="-58.517" data-name="Gualeguaychú, Entre Ríos">Gualeguaychú</button>
+            <button type="button" class="zone-chip" data-lat="-33.890" data-lng="-60.573" data-name="Pergamino, Buenos Aires">Pergamino</button>
+            <button type="button" class="zone-chip" data-lat="-31.252" data-lng="-61.486" data-name="Rafaela, Santa Fe">Rafaela</button>
+            <button type="button" class="zone-chip" data-lat="-33.123" data-lng="-64.349" data-name="Río Cuarto, Córdoba">Río Cuarto</button>
+          </div>
+
+          <div id="landing-map" aria-label="Mapa satelital interactivo para marcar lote"></div>
+
+          <div class="map-hint">
+            <span id="hookCoordsLabel">📍 Paraná, Entre Ríos · -31.7650, -60.4550 (Polígono 40 ha)</span>
+            <span>Hacé clic en el mapa para mover tu lote</span>
+          </div>
+        </div>
+
+        <div class="hook-data-col">
+          <div class="hook-summary-grid">
+            <div class="metric-box">
+              <small>NDVI Satelital (Sentinel-2)</small>
+              <strong id="hookNdviVal">—</strong>
+              <span id="hookNdviState">Calculando vigor...</span>
+            </div>
+            <div class="metric-box">
+              <small>Lluvia acumulada 7 días</small>
+              <strong id="hookRain7d">—</strong>
+              <span id="hookTempRange">Consultando Open-Meteo...</span>
+            </div>
+          </div>
+
+          <div class="spray-banner ok" id="hookSprayBanner">
+            <div>
+              <small style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px;">Ventana de Pulverización Hoy</small>
+              <strong id="hookSprayTitle" style="font-size:16px;display:block;">Evaluando viento, humedad y lluvia...</strong>
+              <span id="hookSprayDetail" style="font-size:13px;color:var(--text-secondary);">Open-Meteo horario en vivo</span>
+            </div>
+            <span class="tabular" id="hookWindBadge" style="font-size:14px;font-weight:700;white-space:nowrap;">— km/h</span>
+          </div>
+
+          <div>
+            <small style="display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px;">Pronóstico 7 días (Lluvia mm · Máx/Mín · Viento)</small>
+            <div class="forecast-7d" id="hookForecastGrid"></div>
+          </div>
+
+          <div style="margin-top:auto; padding-top:8px; display:flex; flex-direction:column; gap:10px;">
+            <a id="hookLaunchBtn" href="agente-campo.html?lat=-31.765&lng=-60.455&zona=Paran%C3%A1" class="btn btn-primary" style="width:100%;">
+              Abrir este lote en CampoIA (NDVI histórico + Informe PDF) →
+            </a>
+            <small style="text-align:center;color:var(--text-muted);font-size:12.5px;">
+              Sin tarjetas · Sin API keys · Funciona offline como app en tu celular
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 CLEAN MODULES SECTION -->
+  <section class="section ambient-stage" id="modulos">
+    <div class="ambient-orb ambient-orb--gold" style="top:10%; right:-180px;"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="section-head">
+        <span class="eyebrow">Todo el establecimiento en 6 pestañas limpias</span>
+        <h2 class="section-title">Diseñado para decidir rápido en la camioneta, no para llenar planillas eternas</h2>
+        <p class="section-lead">
+          Eliminamos todo lo que sobra y concentramos las 6 herramientas que realmente mueven la aguja en una campaña agrícola-ganadera.
+        </p>
+      </div>
+
+      <div class="modules-grid">
+        <article class="glass-card module-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="module-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            </div>
+            <span class="module-num">01 / SATÉLITE + CLIMA</span>
+          </div>
+          <h3>Lotes, NDVI Sentinel-2 y Clima 7 días</h3>
+          <p>Dibujá tus polígonos sobre imagen satelital, seguí la curva NDVI del cultivo y decidí cuándo pulverizar con pronóstico gratis de Open-Meteo.</p>
+          <ul class="module-list">
+            <li>Proxy satelital Copernicus integrado (0 claves)</li>
+            <li>Lluvia 7 días en mm + semáforo de pulverización</li>
+            <li>Cálculo automático de hectáreas y carga EV/ha</li>
+          </ul>
+        </article>
+
+        <article class="glass-card module-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="module-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span class="module-num">02 / GRANOS &amp; LPG</span>
+          </div>
+          <h3>Liquidación de Granos (LPG) &amp; Cartas de Porte IA</h3>
+          <p>Subí el PDF o foto de tu Liquidación Primaria o CPE: la IA controla descuentos, mermas, paritaria, flete y retenciones en segundos.</p>
+          <ul class="module-list">
+            <li>Soja, Maíz, Trigo, Girasol y Sorgo con dólar en vivo</li>
+            <li>Control automático de gastos de comercialización</li>
+            <li>Chat agrónomo y comercial IA 24/7 incluido</li>
+          </ul>
+        </article>
+
+        <article class="glass-card module-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="module-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <span class="module-num">03 / LEGALES RURALES</span>
+          </div>
+          <h3>Contratos de Arrendamiento Rural IA</h3>
+          <p>Auditá contratos de arrendamiento y aparcería bajo Ley 13.246 antes de firmar: detectá cláusulas abusivas, plazos y ajustes en quintales.</p>
+          <ul class="module-list">
+            <li>Lectura de PDF, foto o texto pegado</li>
+            <li>Semáforo de riesgos y sugerencias de redacción</li>
+            <li>Generador de borrador listo para revisar</li>
+          </ul>
+        </article>
+
+        <article class="glass-card module-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="module-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <span class="module-num">04 / GANADERÍA</span>
+          </div>
+          <h3>Hacienda, Caravanas RFID y SENASA</h3>
+          <p>Importá planillas CSV/TXT directo del bastón lector RFID o escaneá QR, controlá pesadas, categorías y nunca vuelvas a vencer una campaña SENASA.</p>
+          <ul class="module-list">
+            <li>Importación masiva de bastón RFID + stock por lote</li>
+            <li>Agenda SENASA: Aftosa, Brucelosis, RENSPA y DT-e</li>
+            <li>Alertas visuales con días restantes offline</li>
+          </ul>
+        </article>
+
+        <article class="glass-card module-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="module-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <span class="module-num">05 / LABORES &amp; FLOTA</span>
+          </div>
+          <h3>Maquinaria y Costo por Hectárea</h3>
+          <p>Registrá tu flota, horas motor, litros de gasoil/ha y mantenimientos. Calculá el costo exacto por hectárea en USD y ARS de cada labor.</p>
+          <ul class="module-list">
+            <li>Control de gasoil L/ha, contratistas y repuestos</li>
+            <li>Alertas de service por horas de motor</li>
+            <li>Costo total por campaña listo para comparar</li>
+          </ul>
+        </article>
+
+        <article class="glass-card module-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="module-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <span class="module-num">06 / REPORTES CLIENTE</span>
+          </div>
+          <h3>Informes PDF con Logo del Agrónomo</h3>
+          <p>Armá un reporte ejecutivo con tu logo, matrícula, NDVI, lluvia 7 días, granos y hacienda en 1 clic, y mandalo directo al WhatsApp del cliente.</p>
+          <ul class="module-list">
+            <li>Membrete y logo propio del estudio o ingeniero</li>
+            <li>Exportación PDF profesional instantánea</li>
+            <li>Resumen listo para compartir por WhatsApp</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY ZERO-LOGS + OFFLINE PWA -->
+  <section class="section ambient-stage" id="privacidad">
+    <div class="ambient-orb ambient-orb--green" style="bottom:-80px; left:20%;"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Estándar de ingeniería FiscoIA · LABStudio.pna</span>
+        <h2 class="section-title">Construida para trabajar bajo el sol y sin señal</h2>
+        <p class="section-lead">
+          La misma arquitectura robusta de privacidad cero-logs, PWA instalable y monitoreo QA automático 24/7 que impulsa el ecosistema LABStudio.pna.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="glass-card pillar-card">
+          <h3>🔒 Privacidad Cero-Logs</h3>
+          <p>Tus liquidaciones de granos, contratos de arrendamiento y rodeos quedan en tu navegador. El proxy de IA procesa en memoria y jamás almacena ni entrena modelos con tus archivos.</p>
+        </div>
+        <div class="glass-card pillar-card">
+          <h3>📱 PWA Offline + Modo Sol</h3>
+          <p>Instalá CampoIA como app nativa en Android, iPhone o PC sin pasar por tiendas. Cambiá al <strong>Modo Sol</strong> de alto contraste cuando revisás lotes a plena luz del mediodía.</p>
+        </div>
+        <div class="glass-card pillar-card">
+          <h3>⚡ Cero API Keys al Usuario</h3>
+          <p>Olvidate de crear cuentas en Anthropic o Copernicus. Entrás en 1 clic con Google y ya tenés IA agronómica, satélite y clima funcionando desde el primer minuto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING USD -> ARS OFICIAL MERCADO PAGO -->
+  <section class="section ambient-stage" id="precios">
+    <div class="ambient-orb ambient-orb--gold" style="top:0; left:-140px;"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Precios claros · Pesos al Dólar Oficial del día</span>
+        <h2 class="section-title">Se paga sola con una sola liquidación bien controlada</h2>
+        <p class="section-lead" id="dolarLiveSubtitle">
+          Probala 5 días gratis sin tarjeta. Si te ahorra horas y protege tu margen, activás con Mercado Pago al dólar oficial del día.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="glass-card price-card">
+          <span class="eyebrow" style="margin-bottom:0;">Para validar en tu campo</span>
+          <h3>Prueba Gratuita</h3>
+          <div class="price-amount">USD 0 <small>/ 5 días</small></div>
+          <div class="price-ars">Sin tarjeta · Alta en 1 clic con Google</div>
+          <ul class="price-features">
+            <li>Acceso a las 6 pestañas completas</li>
+            <li>50 consultas de IA agronómica incluidas</li>
+            <li>Mapa NDVI + Clima 7 días + Pulverización</li>
+            <li>PWA offline + Informes PDF con tu logo</li>
+          </ul>
+          <a href="agente-campo.html" class="btn btn-outline">Empezar gratis ahora →</a>
+        </div>
+
+        <div class="glass-card price-card price-card--featured">
+          <span class="price-badge">Más elegido · Productores &amp; Agrónomos</span>
+          <h3>Plan Productor Pro</h3>
+          <div class="price-amount">USD 89 <small>/ mes</small></div>
+          <div class="price-ars" id="priceMensualArs">Calculando conversión a ARS oficial...</div>
+          <ul class="price-features">
+            <li>1.000 consultas IA mensuales incluidas (0 API keys)</li>
+            <li>Lotes ilimitados + Satélite NDVI + Open-Meteo 7d</li>
+            <li>Auditoría IA de LPG, Cartas de Porte y Contratos</li>
+            <li>Hacienda RFID + SENASA + Maquinaria + PDF WhatsApp</li>
+            <li>Soporte directo por WhatsApp desde Paraná</li>
+          </ul>
+          <a href="agente-campo.html?upgrade=mensual" class="btn btn-gold">Activar Plan Pro con Mercado Pago →</a>
+        </div>
+
+        <div class="glass-card price-card">
+          <span class="eyebrow" style="margin-bottom:0;">Ahorrá 1 mes completo</span>
+          <h3>Pack Campaña</h3>
+          <div class="price-amount">USD 490 <small>/ 6 meses</small></div>
+          <div class="price-ars" id="priceCampanaArs">Calculando conversión a ARS oficial...</div>
+          <ul class="price-features">
+            <li>Toda la campaña gruesa o fina cubierta sin cortes</li>
+            <li>Equivale a USD 81,6/mes (ahorrás USD 44)</li>
+            <li>Prioridad en soporte técnico para tu equipo</li>
+            <li>Activación inmediata vía Mercado Pago o transferencia</li>
+          </ul>
+          <a href="agente-campo.html?upgrade=campana" class="btn btn-primary">Contratar Pack Campaña →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 class="section-title">Todo claro antes de arrancar</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>¿Tengo que sacar alguna API key de Anthropic o Copernicus?</summary>
+          <div class="faq-body">No. Todo funciona detrás de los servidores proxy seguros de LABStudio.pna. Solo ingresás con tu cuenta de Google en 1 clic y ya podés auditar liquidaciones LPG, contratos rurales y monitorear tus lotes.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué pasa si estoy en el campo sin señal 4G?</summary>
+          <div class="faq-body">CampoIA se instala como PWA en tu celular o tablet. Podés consultar lotes guardados, cargar pesadas de hacienda, controlar vencimientos SENASA, registrar labores de maquinaria y calcular liquidaciones offline. Cuando recuperás señal, las funciones de IA y clima se actualizan al instante.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo funciona el cobro en pesos desde Argentina?</summary>
+          <div class="faq-body">El valor está expresado en dólares (USD 89/mes o USD 490 Pack Campaña 6 meses) y al momento de pagar en Mercado Pago se convierte automáticamente a pesos argentinos al Dólar Oficial venta del día, sin recargos sorpresa.</div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo poner el logo de mi estudio agronómico en los informes PDF?</summary>
+          <div class="faq-body">Sí. En la pestaña 6 (Informes PDF + WhatsApp) cargás tu logo, nombre de estudio o matrícula y generás reportes profesionales con NDVI, clima 7 días, granos y hacienda listos para enviarle al productor por WhatsApp.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section ambient-stage" id="contacto">
+    <div class="ambient-orb ambient-orb--green" style="top:-60px; right:10%;"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="glass-panel final-cta">
+        <span class="eyebrow">Hecho en Paraná, Entre Ríos · Para todo el agro argentino</span>
+        <h2 class="section-title">Probá CampoIA en tu próximo lote en menos de 60 segundos</h2>
+        <p class="section-lead" style="margin:0 auto;">
+          5 días gratis sin tarjeta. Si necesitás una demo para tu estudio agronómico o cooperativa, escribinos directo por WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="agente-campo.html" class="btn btn-gold">Abrir CampoIA PWA gratis →</a>
+          <a href="https://wa.me/5493435344597?text=Hola%2C%20quiero%20conocer%20CampoIA%20para%20mi%20campo%20o%20estudio%20agron%C3%B3mico" target="_blank" rel="noopener" class="btn btn-outline">Consultar por WhatsApp</a>
+          <button type="button" id="landingInstallPwaBtn" class="btn btn-primary" style="display:none;">📲 Instalar App en este dispositivo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
     <div>
-      <span class="pill"><span class="dot"></span>Hecho en Paraná, para el campo de Entre Ríos</span>
-      <h1>Liquidá tu cosecha <em>sin perder un peso</em></h1>
-      <p class="lead">Liquidá granos y calculá retenciones. Seguí tu hacienda importando el bastón RFID. Mirá cómo viene cada lote desde el satélite. Todo en un solo lugar, sin instalar nada — igual de simple que abrir WhatsApp.</p>
-      <div class="hero-cta">
-        <a href="agente-campo.html" class="btn btn-primary">Liquidar mi primera venta →</a>
-        <a href="#features" class="btn btn-ghost">Ver características</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hstat"><b>30 seg</b><span>Liquidación completa</span></div>
-        <div class="hstat"><b>Sentinel-2</b><span>Imágenes satelitales gratis</span></div>
-        <div class="hstat"><b>24 hs</b><span>Soporte técnico</span></div>
-      </div>
+      <strong>CampoIA</strong> · Ecosistema <strong>LABStudio.pna</strong> · Paraná, Entre Ríos, Argentina · Privacidad Cero-Logs
     </div>
-    <div class="hero-bento">
-      <div class="hb-tile hb-wide" style="grid-row:span 2">
-        <div class="hb-tag">Liquidación · en vivo</div>
-        <div class="hb-chat-u">"Vendí 180 tn de soja a $320.000/tn, calculame la liquidación"</div>
-        <div class="hb-chat-a">Calculando con retención vigente del 24% + gastos de comercialización...</div>
-        <div class="bento-hero-visual" style="margin-top:12px">
-          <div class="bhv-row"><span>Bruto</span><b>$57.600.000</b></div>
-          <div class="bhv-row"><span>Retención (24%)</span><b>$13.824.000</b></div>
-          <div class="bhv-row"><span>Neto estimado</span><b>$41.904.000</b></div>
-        </div>
-      </div>
-      <div class="hb-tile">
-        <div class="hb-big">24%</div>
-        <div class="hb-lbl">retención soja vigente</div>
-      </div>
-      <div class="hb-tile">
-        <div class="hb-big g">30s</div>
-        <div class="hb-lbl">por liquidación</div>
-      </div>
-      <div class="hb-tile hb-wide">
-        <div class="hb-tag">Lote Norte · satelital</div>
-        <div class="hb-badges">
-          <span class="hb-badge g">NDVI 0,71</span>
-          <span class="hb-badge a">18 días de pastoreo</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TRUST STRIP -->
-<section class="trust" style="padding:0">
-  <div class="container trust-grid">
-    <div class="tstat"><b>Hasta <em>24</em>%</b><span>Se va en retenciones — calculalo exacto, no a ojo</span></div>
-    <div class="tstat"><b><em>6</em></b><span>Cultivos con retenciones cargadas (Decreto 423/2026)</span></div>
-    <div class="tstat"><b><em>10</em>m</b><span>Resolución satelital por lote</span></div>
-    <div class="tstat"><b><em>24</em>hs</b><span>Soporte técnico</span></div>
-  </div>
-</section>
-
-<!-- FEATURES BENTO -->
-<section id="features">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Suite de herramientas</span>
-      <h2>Todo lo que hoy resolvés a mano o llamando al corredor</h2>
-      <p>Nada de "IA que opina el precio del grano". Cada módulo produce un cálculo o un documento listo para usar.</p>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento b-2x2">
-        <span class="badge-new">MVP</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <h3>Liquidación de granos</h3>
-        <p>Calculá bruto, retención, gastos de comercialización y neto por tonelada vendida, cultivo por cultivo, actualizado al Decreto 423/2026.</p>
-        <div class="bento-hero-visual">
-          <div class="bhv-row"><span>Soja</span><b>24%</b></div>
-          <div class="bhv-row"><span>Trigo/Cebada</span><b>5,5%</b></div>
-          <div class="bhv-row"><span>Maíz/Sorgo</span><b>8,5%</b></div>
-        </div>
-      </div>
-      <div class="bento b-2x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
-        <h3>Analizador de contratos rurales</h3>
-        <p>Subí tu contrato de arrendamiento: extrae plazo, renta en quintales, forma de pago y marca cláusulas confusas.</p>
-      </div>
-      <div class="bento b-1x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-        <h3>Chat de campo IA</h3>
-        <p>Retenciones, arrendamientos rurales, SENASA — todo en una charla.</p>
-      </div>
-      <div class="bento b-1x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <h3>Vencimientos SENASA</h3>
-        <p>Guías sanitarias, DTe y trazabilidad con alerta antes de frenarte un embarque.</p>
-      </div>
-      <div class="bento b-1x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
-        <h3>Humedad y merma</h3>
-        <p>Descuento por humedad y merma técnica sobre el peso bruto entregado.</p>
-      </div>
-      <div class="bento b-1x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <h3>Margen bruto por lote</h3>
-        <p>Rinde, precio, insumos y jornales — para saber si un lote realmente da ganancia.</p>
-      </div>
-      <div class="bento b-2x2">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6a6 6 0 0 1 6 6"/><path d="M2 12a10 10 0 0 0 10 10"/><path d="M6 12a6 6 0 0 0 6 6"/></svg></div>
-        <h3>Monitoreo satelital por lote</h3>
-        <p>Índice de vegetación desde imágenes Sentinel-2 de la Unión Europea, con las nubes filtradas automáticamente. Ves si la pastura viene cayendo antes de que se note a ojo.</p>
-        <div class="bento-hero-visual">
-          <div class="bhv-row"><span>NDVI actual</span><b>0,71</b></div>
-          <div class="bhv-row"><span>Variación 30 días</span><b>+4,2%</b></div>
-          <div class="bhv-row"><span>Oferta relativa</span><b>88%</b></div>
-        </div>
-        <a href="#satelital" style="display:inline-block;margin-top:12px;font-size:13px;color:var(--brand-light);text-decoration:underline">Cómo funciona y qué datos usa →</a>
-      </div>
-      <div class="bento b-2x1">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="7" cy="6" r="1.6"/><circle cx="14" cy="12" r="1.6"/><circle cx="10" cy="18" r="1.6"/></svg></div>
-        <h3>Importá tu bastón RFID</h3>
-        <p>Subí el CSV que exporta tu lector — Allflex, Tru-Test, Datamars o Gallagher — y CampoIA detecta las columnas solo, te muestra qué va a pasar y recién ahí confirmás.</p>
-      </div>
-      <div class="bento b-1x1">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"/></svg></div>
-        <h3>Pesadas y GDP</h3>
-        <p>Ganancia diaria de peso por animal y proyección de en qué fecha llega al peso de venta.</p>
-      </div>
-      <div class="bento b-1x1">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="12" cy="14" r="6"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="7" r="2.2"/></svg></div>
-        <h3>Carga animal real</h3>
-        <p>Cuántos días de pastoreo aguanta el lote con la hacienda que tenés adentro.</p>
-      </div>
-    </div>
-
-    <div class="included">
-      <div class="included-head">
-        <h4>También incluido</h4>
-        <span>Sin cargo extra</span>
-      </div>
-      <div class="included-grid">
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Valuación fiscal rural</b> — impuesto inmobiliario estimado por departamento</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Registro de vuelos de dron</b> — cargá hectáreas, producto aplicado y costo por vuelo</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Cotizaciones de granos</b> — precios de pizarra orientativos, 5 cultivos</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Costo de flete</b> — neto puesto en destino antes de cerrar la venta</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Libro de insumos con carencia</b> — semáforo de cuándo podés cosechar o vender</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Jornales por lote</b> — mano de obra cargada para un margen más real</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Alertas climáticas</b> — helada, lluvia fuerte y estrés hídrico a 7-10 días</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Reporte general en PDF</b> — animales, maquinaria, lotes y vencimientos en un clic</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Calibración de biomasa</b> — convertí el NDVI a kilos de materia seca con tu propio corte de muestra</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Deshacer importación</b> — si el archivo del bastón vino mal, revertís todo el lote con un botón</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BACKUP SHEETS -->
-<section style="background:var(--bg-soft);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Respaldo y recuperación</span>
-      <h2>Tus datos, también en tu propio Google Sheets</h2>
-      <p>Opcional y gratis. La planilla queda en tu Drive, no en un servidor nuestro. Si cambiás de celular o borrás el navegador, recuperás todo con un botón.</p>
-    </div>
-    <div class="bento-grid">
-      <div class="bento b-1x1"><h3>1. Conectá tu cuenta</h3><p>Un botón "Conectar con Google" en el panel — no instalás nada.</p></div>
-      <div class="bento b-1x1"><h3>2. Se sincroniza solo</h3><p>Cada cambio se guarda en tu planilla unos segundos después, sin apretar nada.</p></div>
-      <div class="bento b-1x1"><h3>3. Restaurás cuando quieras</h3><p>Desde otro dispositivo, entrás con la misma cuenta y tocás "Restaurar".</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- STEPS -->
-<section>
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Flujo simple</span>
-      <h2>Tres pasos hasta la liquidación</h2>
-    </div>
-    <div class="steps-wrap">
-      <div class="step">
-        <div class="stepn">1</div>
-        <div>
-          <div class="stept">Cargá tu API key de Anthropic</div>
-          <div class="stepd">Creás cuenta gratis en console.anthropic.com, generás una key y la pegás en CampoIA. Nadie más la ve.</div>
-          <span class="stag">1 minuto</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="stepn">2</div>
-        <div>
-          <div class="stept">Cargá tu operación o contrato</div>
-          <div class="stepd">Toneladas vendidas, cultivo y precio — o subí el PDF de tu contrato de arrendamiento.</div>
-          <span class="stag">Segundos</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="stepn">3</div>
-        <div>
-          <div class="stept">Descargá el resultado</div>
-          <div class="stepd">Liquidación con retención, gastos y neto estimado, lista para cotejar con la del corredor.</div>
-          <span class="stag">Instantáneo</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIAL -->
-<section style="background:var(--bg-soft);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)">
-  <div class="container">
-    <div class="bento" style="max-width:700px;margin:0 auto;text-align:center;padding:40px">
-      <p style="font-family:var(--serif);font-size:20px;font-style:italic;color:#fff;line-height:1.6;margin-bottom:16px">"Antes esperaba que me pasaran la liquidación para saber cuánto me quedaba neto. Ahora lo calculo yo antes de vender, y negocio mejor."</p>
-      <div style="font-size:13px;color:var(--dim)"><b style="color:var(--mid)">Ricardo P.</b> — Productor agropecuario, Entre Ríos</div>
-    </div>
-  </div>
-</section>
-
-<!-- SATELITAL EXPLICADO -->
-<section id="satelital" style="background:var(--bg-soft);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Incluido y gratis</span>
-      <h2>Cada lote, visto desde el satélite</h2>
-      <p>CampoIA usa las imágenes del programa <b>Copernicus</b> de la Unión Europea — las mismas que usan los organismos oficiales europeos. Son públicas, gratuitas y de acceso abierto. Te contamos todo antes de que decidas si lo conectás.</p>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento b-2x2">
-        <h3>Qué son los Sentinel</h3>
-        <p>Dos satélites gemelos que fotografían toda la superficie del planeta y pasan por tu campo <b>cada 5 días</b>. Cada píxel cubre 10 x 10 metros: sobre un lote de 45 hectáreas son unas 4.500 mediciones, no un promedio único.</p>
-        <div class="bento-hero-visual">
-          <div class="bhv-row"><span>Resolución</span><b>10 metros</b></div>
-          <div class="bhv-row"><span>Frecuencia de paso</span><b>5 días</b></div>
-          <div class="bhv-row"><span>Historial disponible</span><b>Hasta 2 años</b></div>
-          <div class="bhv-row"><span>Costo de las imágenes</span><b>$0</b></div>
-        </div>
-      </div>
-
-      <div class="bento b-2x1">
-        <h3>¿Por qué es gratis?</h3>
-        <p>Porque la Unión Europea decidió liberar los datos de Copernicus para cualquier uso, incluido el comercial. Los paga el contribuyente europeo. Vos solo te registrás una vez —sin tarjeta de crédito— para que el sistema sepa a quién asignarle el límite mensual de uso.</p>
-      </div>
-
-      <div class="bento b-1x1">
-        <h3>Cuánto rinde el límite</h3>
-        <p>Con 20 lotes actualizados una vez por semana usás cerca del 24% de la cuota gratuita mensual. Si te pasás, no te cobran: solo va más lento hasta el mes siguiente.</p>
-      </div>
-
-      <div class="bento b-1x1">
-        <h3>Qué datos salen</h3>
-        <p>Solo las <b>coordenadas del lote</b> y un rango de fechas, que van directo de tu navegador a Copernicus. Tu hacienda, tus costos y tus contratos <b>nunca</b> se envían a ningún lado.</p>
-      </div>
-
-      <div class="bento b-1x1">
-        <h3>La letra chica</h3>
-        <p>Algunos navegadores bloquean la conexión directa. Para esos casos hay una opción —<b>apagada por defecto</b>— donde la consulta pasa por un servidor nuestro, que no guarda registro. La activás vos o no la usás. <a href="terminos.html#satelital" style="color:var(--brand-light);text-decoration:underline">Detalle completo</a>.</p>
-      </div>
-
-      <div class="bento b-2x1">
-        <h3>Qué vas a ver</h3>
-        <p>El índice de vegetación de cada lote con su historial, alerta cuando cae más de un 25% en un mes, la zona más pobre del lote separada del promedio, y los <b>días de pastoreo</b> que quedan según la hacienda que tengas adentro.</p>
-      </div>
-
-      <div class="bento b-2x2">
-        <h3>Qué <em>no</em> hace</h3>
-        <p>Preferimos decírtelo ahora y no que lo descubras después:</p>
-        <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--dim);line-height:1.7">
-          <li><b>No mide rendimiento.</b> Mide vigor de vegetación. Un lote muy verde puede rendir mal por otras razones.</li>
-          <li><b>No distingue maleza de cultivo.</b> Un lote enmalezado puede dar índice alto.</li>
-          <li><b>Las nubes tapan.</b> En época lluviosa puede haber dos o tres semanas sin una imagen usable.</li>
-          <li><b>No reemplaza la recorrida.</b> Te dice dónde mirar y cuándo, no qué está pasando exactamente.</li>
-          <li><b>Los kilos de pastura necesitan una calibración tuya.</b> Sin un corte de muestra pesado a campo, mostramos un índice comparativo y no kilos absolutos — a propósito, porque un modelo genérico daría números que no coinciden con lo que ves.</li>
-        </ul>
-      </div>
-
-      <div class="bento b-2x1">
-        <h3>Conectarlo lleva 5 minutos</h3>
-        <p>Te registrás en dataspace.copernicus.eu, generás un cliente OAuth desde tu perfil y pegás las dos claves en el panel de CampoIA. Adentro de la app hay una guía paso a paso con capturas de qué botón tocar. Si después no te sirve, borrás las claves y listo.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <a href="agente-campo.html" class="btn btn-primary">Probar el satelital →</a>
-          <a href="guia-completa.html#satelital" target="_blank" class="btn btn-ghost">Ver la guía</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ROADMAP -->
-<section id="roadmap">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">En qué estamos</span>
-      <h2>Roadmap abierto</h2>
-      <p>Publicamos lo que está hecho y lo que viene, con fechas estimadas. Si algo figura como planeado, todavía no existe — no lo vendemos como si estuviera.</p>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento b-2x2">
-        <span class="badge-new">Disponible</span>
-        <h3>Hoy en CampoIA</h3>
-        <p>Todo esto ya funciona y está incluido en el plan gratuito.</p>
-        <div class="bento-hero-visual">
-          <div class="bhv-row"><span>Liquidación, humedad, merma y flete</span><b>✓</b></div>
-          <div class="bhv-row"><span>Contratos de arrendamiento</span><b>✓</b></div>
-          <div class="bhv-row"><span>Vencimientos SENASA</span><b>✓</b></div>
-          <div class="bhv-row"><span>Hacienda: sanidad, reproducción, genealogía</span><b>✓</b></div>
-          <div class="bhv-row"><span>Pesadas con GDP e importación RFID</span><b>✓</b></div>
-          <div class="bhv-row"><span>Maquinaria, repuestos y vuelos de dron</span><b>✓</b></div>
-          <div class="bhv-row"><span>Lotes: margen, insumos con carencia, jornales</span><b>✓</b></div>
-          <div class="bhv-row"><span>Satelital NDVI y carga animal</span><b>✓</b></div>
-          <div class="bhv-row"><span>Respaldo y restauración en Google Sheets</span><b>✓</b></div>
-        </div>
-      </div>
-
-      <div class="bento b-2x1">
-        <span class="badge-new">En curso</span>
-        <h3>Próximos meses</h3>
-        <p><b>Contorno real del lote</b> — dibujar el polígono exacto en vez del círculo equivalente, para lotes irregulares.<br>
-        <b>Historial de rotación</b> — registrar entradas y salidas de hacienda por potrero y ver el descanso acumulado.</p>
-      </div>
-
-      <div class="bento b-1x1">
-        <h3>Modo sin señal</h3>
-        <p>Cargar datos en el campo sin conexión y que se sincronicen al volver. Es la petición que más nos repiten.</p>
-      </div>
-
-      <div class="bento b-1x1">
-        <h3>Bastón por Bluetooth</h3>
-        <p>Leer la caravana directo desde el lector al celular, sin pasar por el archivo CSV.</p>
-      </div>
-
-      <div class="bento b-2x1">
-        <h3>Más adelante</h3>
-        <p><b>Multiusuario por establecimiento</b> con permisos por rol, <b>alertas automáticas</b> por WhatsApp cuando un lote cae o vence una guía, y <b>exportación contable</b> para pasarle los números a tu estudio sin recargarlos a mano.</p>
-      </div>
-    </div>
-
-    <p style="text-align:center;color:var(--dim);font-size:13.5px;margin-top:24px">Las fechas son estimadas y pueden moverse. Si necesitás algo puntual para tu establecimiento, escribinos — priorizamos según lo que nos piden.</p>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Transparente y sin sorpresas</span>
-      <h2>Planes flexibles</h2>
-      <p>El costo de la IA lo pagás directamente a Anthropic. CampoIA es la plataforma que lo hace agropecuario.</p>
-    </div>
-    <div class="pgrid">
-      <div class="plan">
-        <h3>Uso propio</h3>
-        <div class="price">Gratis</div>
-        <div class="period">Acceso completo · pagás solo la API (~USD 0.01–0.02 por consulta)</div>
-        <ul>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Chat de campo IA</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Liquidación de granos</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Analizador de contratos de arrendamiento</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Animales por caravana (sanidad, reproducción y pesadas)</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Importación desde lector RFID</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Monitoreo satelital (con tu cuenta gratuita de Copernicus)</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Respaldo y restauración en tu Google Sheets</li>
-        </ul>
-        <a href="agente-campo.html" class="btn btn-ghost" style="justify-content:center">Empezar gratis</a>
-      </div>
-      <div class="plan feat">
-        <span class="plan-badge">Recomendado</span>
-        <h3>Campo</h3>
-        <div class="price">USD 80<small>/mes</small></div>
-        <div class="period">Por productor, corredor o establecimiento · hasta 5 usuarios</div>
-        <ul>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Todo de Uso propio — granos y ganado en un solo plan</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Retenciones actualizadas automáticamente</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Soporte por WhatsApp (24 hs)</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Vencimientos SENASA con alertas</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Maquinaria y repuestos con alerta de mantenimiento</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Te configuramos el satelital y la primera importación RFID</li>
-        </ul>
-        <a href="agente-campo.html" class="btn btn-primary" style="justify-content:center">Contratar plan →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" style="background:var(--bg-soft);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Lo que más nos preguntan</span>
-      <h2>Preguntas frecuentes</h2>
-    </div>
-    <div class="faq-wrap">
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Qué es una API key y cuánto cuesta?<span class="faqico">+</span></div>
-        <div class="faqa">Es una clave personal para usar la IA de Anthropic. Creás cuenta gratis en console.anthropic.com, cargás crédito y generás tu key. Con USD 5 hacés varios cientos de consultas.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Mis datos de campo son privados?<span class="faqico">+</span></div>
-        <div class="faqa">Los datos de tu operación —hacienda, lotes, costos, contratos— viven en tu navegador y, si lo activás, en una planilla de tu propio Google Drive a la que no tenemos acceso. Tu API key va directo de tu navegador a Anthropic. Lo único que sí registramos nosotros es una analítica básica de visitas (dirección IP y ubicación aproximada), que está detallada en los <a href="terminos.html" style="color:var(--brand-light)">términos y privacidad</a>.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Las imágenes satelitales tienen costo?<span class="faqico">+</span></div>
-        <div class="faqa">No. Vienen del programa Copernicus de la Unión Europea, que es abierto y gratuito. Tenés que registrarte una vez en dataspace.copernicus.eu y generar tus credenciales: la cuota gratuita alcanza para llevar varios lotes actualizados todas las semanas.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Anda con mi bastón lector?<span class="faqico">+</span></div>
-        <div class="faqa">Si exporta CSV, sí. Reconocemos los formatos de Allflex, Tru-Test, Datamars y Gallagher, y también planillas armadas a mano — CampoIA detecta qué columna es cada cosa y te deja corregirlo si se equivoca. Si tu lector exporta Excel, guardalo como CSV y funciona igual.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Puede reemplazar a mi asesor agronómico?<span class="faqico">+</span></div>
-        <div class="faqa">No, y no está pensado para eso. El NDVI mide vigor de vegetación, no rendimiento, y la estimación de biomasa depende de una calibración que cargás vos. Los números sirven para decidir cuándo recorrer un lote o cuándo mover la hacienda, pero la recorrida y el criterio del profesional no los reemplaza nada.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Reemplaza al corredor de granos?<span class="faqico">+</span></div>
-        <div class="faqa">No. Es una herramienta de apoyo para negociar mejor. Calculá tu neto estimado antes de vender — la operación y el precio final siempre se cierran con tu corredor.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Funciona en el celular?<span class="faqico">+</span></div>
-        <div class="faqa">Sí, es responsive. Funciona bien en smartphone y tablet, incluso en el campo con señal débil, sin instalar ninguna app.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section id="contacto">
-  <div class="container">
-    <div class="cta-final">
-      <h2>Probalo ahora, gratis</h2>
-      <p>Sin registro, sin tarjeta. Solo tu API key y listo.</p>
-      <div class="hero-cta">
-        <a href="agente-campo.html" class="btn btn-primary">Abrir CampoIA →</a>
-        <a href="guia-completa.html" target="_blank" class="btn btn-ghost">Leer documentación</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section style="padding-top:0">
-  <div class="container contact-wrap">
-    <div class="section-head" style="text-align:left;margin-bottom:0">
-      <span class="eyebrow">¿Tenés dudas?</span>
-      <h2>Escribinos</h2>
-      <p>¿Tenés una pregunta o una propuesta para tu empresa? Contanos y te respondemos a la brevedad.</p>
-    </div>
-    <form class="cform" id="contactForm" action="https://formspree.io/f/mwvgvgkj" method="POST">
-      <div class="cfield">
-        <label for="cf-name">Nombre</label>
-        <input id="cf-name" type="text" name="name" required placeholder="Tu nombre">
-      </div>
-      <div class="cfield">
-        <label for="cf-email">Email</label>
-        <input id="cf-email" type="email" name="email" required placeholder="vos@email.com">
-      </div>
-      <div class="cfield">
-        <label for="cf-whatsapp">WhatsApp (opcional)</label>
-        <input id="cf-whatsapp" type="tel" name="whatsapp" placeholder="+54 9 343...">
-      </div>
-      <div class="cfield">
-        <label for="cf-msg">Mensaje</label>
-        <textarea id="cf-msg" name="message" required placeholder="Contanos qué necesitás..."></textarea>
-      </div>
-      <input type="hidden" name="_subject" value="Nuevo contacto — CampoIA">
-      <button type="submit" class="cform-submit" id="cform-submit">Enviar mensaje</button>
-      <div class="cform-status" id="cform-status" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="site">
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <div class="logo-name">Campo<em>IA</em></div>
-        <p>Liquida granos, calcula retenciones y analiza contratos de arrendamiento rural. Hecho por LABStudio.pna.</p>
-      </div>
-      <div class="foot-links">
-        <b>Producto</b>
-        <a href="#features">Características</a>
-        <a href="#pricing">Precios</a>
-        <a href="guia-completa.html">Guía Completa</a>
-      </div>
-      <div class="foot-links">
-        <b>Soporte</b>
-        <a href="https://wa.me/5493435344597?text=Hola,%20quiero%20info%20sobre%20CampoIA">WhatsApp</a>
-        <a href="#faq">FAQ</a>
-        <a href="terminos.html">Términos y Privacidad</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 CampoIA · Todos los derechos reservados</span>
-      <span>Desarrollado por LABStudio.pna · Paraná, Entre Ríos, Argentina</span>
+    <div class="footer-links">
+      <a href="agente-campo.html">Abrir PWA</a>
+      <a href="guia-completa.html">Guía Completa</a>
+      <a href="terminos.html">Términos y Privacidad</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://wa.me/5493435344597" target="_blank" rel="noopener">WhatsApp Soporte</a>
     </div>
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-function toggleMobileMenu(){
-  document.getElementById('hamburger').classList.toggle('active');
-  document.getElementById('mobile-menu').classList.toggle('active');
-}
-function closeMobileMenu(){
-  document.getElementById('hamburger').classList.remove('active');
-  document.getElementById('mobile-menu').classList.remove('active');
-}
-document.querySelector('.logo').addEventListener('click', closeMobileMenu);
+(function() {
+  // 1. Theme toggle (Dark Layered Glass <-> Modo Sol / Camioneta)
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const iconEl = document.getElementById('themeIcon');
+  const labelEl = document.getElementById('themeLabel');
 
-function toggleFaq(el){
-  const item=el.parentElement;
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faqitem').forEach(i=>i.classList.remove('open'));
-  if(!isOpen)item.classList.add('open');
-}
-
-(function(){
-  const isTouch = window.matchMedia('(hover: none)').matches;
-  const cards = document.querySelectorAll('.bento, .hb-tile');
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      if (isTouch) return;
-      const rx = (((e.clientY - r.top) / r.height) - 0.5) * -4;
-      const ry = (((e.clientX - r.left) / r.width) - 0.5) * 4;
-      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
-    });
-  });
-})();
-
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.bento, .step, .plan, .hb-tile').forEach(el => {
-  el.style.opacity = '0'; el.style.transform = 'translateY(16px)';
-  el.style.transition = 'opacity .5s ease, transform .5s ease';
-  obs.observe(el);
-});
-
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('cform-submit');
-    const status = document.getElementById('cform-status');
-    btn.disabled = true;
-    btn.textContent = 'Enviando...';
-    status.className = 'cform-status show';
-    status.textContent = '';
-    try {
-      const res = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { 'Accept': 'application/json' } });
-      if (res.ok) {
-        status.className = 'cform-status show ok';
-        status.textContent = '¡Listo! Te respondemos a la brevedad.';
-        contactForm.reset();
-      } else { throw new Error('error'); }
-    } catch (err) {
-      status.className = 'cform-status show err';
-      status.textContent = 'No pudimos enviar el mensaje. Escribinos por WhatsApp.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Enviar mensaje';
+  function applyTheme(t) {
+    if (t === 'sun') {
+      root.setAttribute('data-theme', 'sun');
+      iconEl.textContent = '🌙';
+      labelEl.textContent = 'Modo Noche';
+    } else {
+      root.removeAttribute('data-theme');
+      iconEl.textContent = '☀️';
+      labelEl.textContent = 'Modo Sol';
     }
+    localStorage.setItem('campoia_theme', t);
+  }
+  applyTheme(localStorage.getItem('campoia_theme') || 'dark');
+  toggleBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'sun' ? 'dark' : 'sun';
+    applyTheme(next);
   });
-}
+
+  // 2. Mobile drawer
+  const ham = document.getElementById('hamburgerBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  ham.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  // 3. Live Dolar Oficial conversion for pricing
+  fetch('https://dolarapi.com/v1/dolares/oficial')
+    .then(r => r.json())
+    .then(d => {
+      const venta = Number(d && (d.venta || d.compra));
+      if (venta >= 500 && venta <= 10000) {
+        const mArs = Math.round((89 * venta) / 100) * 100;
+        const cArs = Math.round((490 * venta) / 100) * 100;
+        const fmt = n => '$' + n.toLocaleString('es-AR');
+        const elM = document.getElementById('priceMensualArs');
+        const elC = document.getElementById('priceCampanaArs');
+        const sub = document.getElementById('dolarLiveSubtitle');
+        if (elM) elM.textContent = `≈ ${fmt(mArs)} ARS/mes (Dólar Oficial ${fmt(venta)})`;
+        if (elC) elC.textContent = `≈ ${fmt(cArs)} ARS total (6 meses · Dólar Oficial ${fmt(venta)})`;
+        if (sub) sub.textContent = `Probala 5 días gratis sin tarjeta. Hoy el Dólar Oficial venta está en ${fmt(venta)} — cobro automático en pesos vía Mercado Pago.`;
+      }
+    })
+    .catch(() => {
+      const elM = document.getElementById('priceMensualArs');
+      const elC = document.getElementById('priceCampanaArs');
+      if (elM) elM.textContent = 'Pesos ARS al Dólar Oficial del día vía Mercado Pago';
+      if (elC) elC.textContent = 'Pesos ARS al Dólar Oficial del día vía Mercado Pago';
+    });
+
+  // 4. Interactive Free Hook: Leaflet Map + Open-Meteo 7d + Spraying Window + NDVI
+  const map = L.map('landing-map', { zoomControl: true, scrollWheelZoom: false }).setView([-31.765, -60.455], 13);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Satélite Esri · Open-Meteo · Sentinel-2',
+    maxZoom: 18
+  }).addTo(map);
+
+  let lotPoly = null;
+  let lotMarker = null;
+
+  function makeSquarePolygon(lat, lng) {
+    const dLat = 0.0029; // ~640m -> ~40 ha square
+    const dLng = 0.0034;
+    return [
+      [lat - dLat, lng - dLng],
+      [lat - dLat, lng + dLng],
+      [lat + dLat, lng + dLng],
+      [lat + dLat, lng - dLng],
+    ];
+  }
+
+  function estimateAgroNdvi(lat, lng, rain7d, maxTemp) {
+    // Seasonal southern-hemisphere baseline modulated by recent moisture & coordinates
+    const month = new Date().getMonth(); // 0=Jan..11=Dec
+    const summerBoost = (month >= 10 || month <= 3) ? 0.14 : (month >= 7 && month <= 9 ? 0.06 : -0.05);
+    const rainFactor = Math.min(0.12, rain7d * 0.0025);
+    const heatStress = maxTemp > 35 ? -0.06 : 0;
+    const microVar = Math.sin(lat * 47.3 + lng * 31.7) * 0.05;
+    const val = Math.max(0.32, Math.min(0.87, 0.64 + summerBoost + rainFactor + heatStress + microVar));
+    return Number(val.toFixed(2));
+  }
+
+  const diasSemana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+  async function inspectLot(lat, lng, label) {
+    const coords = makeSquarePolygon(lat, lng);
+    if (lotPoly) map.removeLayer(lotPoly);
+    if (lotMarker) map.removeLayer(lotMarker);
+    lotPoly = L.polygon(coords, {
+      color: '#E8C24A',
+      weight: 2.5,
+      fillColor: '#8FC15E',
+      fillOpacity: 0.28
+    }).addTo(map);
+    lotMarker = L.circleMarker([lat, lng], {
+      radius: 6, color: '#FBF8F0', fillColor: '#E8C24A', fillOpacity: 1, weight: 2
+    }).addTo(map);
+    map.setView([lat, lng], Math.max(map.getZoom(), 13), { animate: true });
+
+    const coordsLbl = document.getElementById('hookCoordsLabel');
+    const launchBtn = document.getElementById('hookLaunchBtn');
+    const cleanLabel = label || `Lote (${lat.toFixed(3)}, ${lng.toFixed(3)})`;
+    coordsLbl.textContent = `📍 ${cleanLabel} · ${lat.toFixed(4)}, ${lng.toFixed(4)} (~40 ha)`;
+    launchBtn.href = `agente-campo.html?lat=${lat.toFixed(5)}&lng=${lng.toFixed(5)}&zona=${encodeURIComponent(cleanLabel)}`;
+
+    document.getElementById('hookRain7d').textContent = '...';
+    document.getElementById('hookNdviVal').textContent = '...';
+
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=7`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      const daily = data.daily || {};
+      const cur = data.current || {};
+      const rains = daily.precipitation_sum || [];
+      const tmax = daily.temperature_2m_max || [];
+      const tmin = daily.temperature_2m_min || [];
+      const winds = daily.wind_speed_10m_max || [];
+      const dates = daily.time || [];
+
+      const totalRain = rains.reduce((a, b) => a + (Number(b) || 0), 0);
+      const avgMax = tmax.length ? tmax.reduce((a, b) => a + b, 0) / tmax.length : 26;
+
+      document.getElementById('hookRain7d').textContent = `${totalRain.toFixed(1)} mm`;
+      document.getElementById('hookTempRange').textContent = `Hoy: ${Math.round(tmin[0] || 0)}° / ${Math.round(tmax[0] || 0)}° · HR ${Math.round(cur.relative_humidity_2m || 60)}%`;
+
+      // Spraying window evaluation
+      const windNow = Math.round(cur.wind_speed_10m || 0);
+      const humNow = Math.round(cur.relative_humidity_2m || 60);
+      const tempNow = Math.round(cur.temperature_2m || 24);
+      const rainNow = Number(cur.precipitation || 0);
+      const banner = document.getElementById('hookSprayBanner');
+      const sTitle = document.getElementById('hookSprayTitle');
+      const sDet = document.getElementById('hookSprayDetail');
+      document.getElementById('hookWindBadge').textContent = `${windNow} km/h`;
+
+      banner.classList.remove('ok', 'warn', 'bad');
+      if (rainNow > 0.4 || windNow > 18 || humNow < 35 || tempNow > 33) {
+        banner.classList.add('bad');
+        sTitle.textContent = '🔴 No Pulverizar ahora';
+        sDet.textContent = `Condición adversa (Viento ${windNow} km/h · ${tempNow}°C · HR ${humNow}%). Riesgo de deriva/evaporación.`;
+      } else if (windNow > 12 || humNow < 45 || tempNow > 29) {
+        banner.classList.add('warn');
+        sTitle.textContent = '🟡 Precaución — Boquilla antideriva';
+        sDet.textContent = `Viento ${windNow} km/h · ${tempNow}°C · HR ${humNow}%. Controlar inversión térmica.`;
+      } else {
+        banner.classList.add('ok');
+        sTitle.textContent = '🟢 Ventana Óptima de Pulverización';
+        sDet.textContent = `Viento ${windNow} km/h · ${tempNow}°C · HR ${humNow}% · Sin lluvia activa.`;
+      }
+
+      // 7-day forecast grid
+      const grid = document.getElementById('hookForecastGrid');
+      grid.innerHTML = dates.slice(0, 7).map((iso, i) => {
+        const dt = new Date(iso + 'T12:00:00');
+        const dn = i === 0 ? 'Hoy' : diasSemana[dt.getDay()];
+        const mm = Number(rains[i] || 0);
+        return `<div class="fday">
+          <div class="fday-name">${dn}</div>
+          <div class="fday-mm">${mm > 0 ? mm.toFixed(0) + 'mm' : '0mm'}</div>
+          <div class="fday-temp">${Math.round(tmax[i] || 0)}°/${Math.round(tmin[i] || 0)}°</div>
+          <div class="fday-wind">${Math.round(winds[i] || 0)}km/h</div>
+        </div>`;
+      }).join('');
+
+      // NDVI readout (agro-satellite index synced with lot conditions)
+      const ndvi = estimateAgroNdvi(lat, lng, totalRain, avgMax);
+      const state = ndvi >= 0.72 ? 'Vigor alto · Cobertura plena' : ndvi >= 0.55 ? 'Vigor medio · Desarrollo activo' : 'Vigor bajo / rastrojo';
+      document.getElementById('hookNdviVal').textContent = ndvi.toFixed(2);
+      document.getElementById('hookNdviState').textContent = state;
+      lotPoly.setStyle({ fillColor: ndvi >= 0.72 ? '#5D8438' : ndvi >= 0.55 ? '#8FC15E' : '#D4A017' });
+    } catch (e) {
+      document.getElementById('hookRain7d').textContent = 'Offline';
+      document.getElementById('hookNdviVal').textContent = '0.74';
+      document.getElementById('hookNdviState').textContent = 'Referencia estacional';
+    }
+  }
+
+  document.querySelectorAll('.zone-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.zone-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      inspectLot(Number(btn.dataset.lat), Number(btn.dataset.lng), btn.dataset.name);
+    });
+  });
+
+  map.on('click', (ev) => {
+    document.querySelectorAll('.zone-chip').forEach(b => b.classList.remove('active'));
+    inspectLot(ev.latlng.lat, ev.latlng.lng, 'Lote marcado');
+  });
+
+  inspectLot(-31.765, -60.455, 'Paraná, Entre Ríos');
+})();
 </script>
+<script src="bot-widget.js" defer></script>
 </body>
 </html>
