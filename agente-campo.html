@@ -181,13 +181,151 @@
         </div>
 
         <div class="card">
-          <div class="card-title">
-            <span>Curva de Vigor NDVI (Últimos 6 meses)</span>
-            <small class="muted" style="font-size:12px;">0.00 a 1.00</small>
+          <div class="card-title" style="flex-wrap:wrap;gap:8px;">
+            <span>Curva Espectral (Campaña Actual vs. Anterior)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="satIndexSwitch" role="tablist" aria-label="Índice espectral">
+              <button type="button" class="icon-btn sat-idx-btn active" data-idx="ndvi" style="height:28px;padding:0 10px;font-size:11.5px;font-weight:700;">NDVI Vigor</button>
+              <button type="button" class="icon-btn sat-idx-btn" data-idx="ndmi" style="height:28px;padding:0 10px;font-size:11.5px;font-weight:700;">NDMI Agua</button>
+              <button type="button" class="icon-btn sat-idx-btn" data-idx="ndre" style="height:28px;padding:0 10px;font-size:11.5px;font-weight:700;">NDRE Nitróg.</button>
+            </div>
           </div>
-          <div style="height:200px;position:relative;">
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="kpi-tile" style="padding:10px 12px;">
+              <small>NDMI (Humedad)</small>
+              <strong id="appNdmiVal" style="font-size:18px;">—</strong>
+              <span id="appNdmiStatus">—</span>
+            </div>
+            <div class="kpi-tile" style="padding:10px 12px;">
+              <small>NDRE (Clorofila)</small>
+              <strong id="appNdreVal" style="font-size:18px;">—</strong>
+              <span id="appNdreStatus">—</span>
+            </div>
+            <div class="kpi-tile" style="padding:10px 12px;">
+              <small>Scoring Lote</small>
+              <strong id="appLotScore" style="font-size:18px;color:var(--brand-bright);">—</strong>
+              <span id="appLotScoreStatus">—</span>
+            </div>
+          </div>
+          <div style="height:210px;position:relative;">
             <canvas id="ndviChart"></canvas>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SENTINEL-2 INTELIGENCIA SATELITAL (3 SUB-VISTAS: AGTECH · SEGUROS/SCORING · ESG/EUDR) -->
+    <div class="card" style="margin-top:16px;" id="satIntelCard">
+      <div class="card-title" style="flex-wrap:wrap;gap:10px;">
+        <span>🛰️ Inteligencia Sentinel-2 (10–20 m · Copernicus)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="satSubTabs" role="tablist">
+          <button type="button" class="btn btn-primary sat-sub-btn" data-sat-tab="agtech" style="min-height:34px;padding:0 14px;font-size:12.5px;">🌱 Alertas &amp; Prescripción</button>
+          <button type="button" class="btn btn-outline sat-sub-btn" data-sat-tab="scoring" style="min-height:34px;padding:0 14px;font-size:12.5px;">🛡️ Siniestros, Rinde &amp; Scoring</button>
+          <button type="button" class="btn btn-outline sat-sub-btn" data-sat-tab="eudr" style="min-height:34px;padding:0 14px;font-size:12.5px;">🌍 ESG, Carbono &amp; EUDR</button>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 1: AGTECH, ALERTAS TEMPRANAS Y PRESCRIPCIÓN VARIABLE -->
+      <div class="sat-sub-panel" id="sat-panel-agtech">
+        <div class="grid-2" style="gap:16px;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="spray-banner ok" id="satAlertBanner">
+              <div>
+                <small style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px;">Detección Temprana &amp; Heterogeneidad Intra-Lote</small>
+                <strong id="satAlertTitle" style="font-size:14.5px;display:block;">Analizando dispersión del lote...</strong>
+                <span id="satAlertDesc" style="font-size:12.5px;color:var(--text-secondary);">—</span>
+              </div>
+              <span class="tabular badge badge-ok" id="satSpreadBadge">Δ —</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btnSatAiDiag" style="min-height:38px;font-size:13px;">🤖 Diagnosticar zonas rezagadas con IA</button>
+              <button type="button" class="btn btn-outline" id="btnExportRxCsv" style="min-height:38px;font-size:13px;">⬇️ Prescripción CSV</button>
+              <button type="button" class="btn btn-outline" id="btnExportGeoJson" style="min-height:38px;font-size:13px;">⬇️ Polígono GeoJSON</button>
+            </div>
+            <div class="ai-output" id="satAiOutput" style="min-height:76px;font-size:13.5px;">Tocá «Diagnosticar zonas rezagadas con IA» para recibir recomendaciones agronómicas específicas según NDVI, NDMI, NDRE, heterogeneidad y lluvias de este lote.</div>
+          </div>
+
+          <div>
+            <small style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px;">Ambientación por Vigor &amp; Prescripción Variable (3 Zonas)</small>
+            <div class="table-wrap">
+              <table class="agro-table">
+                <thead>
+                  <tr><th>Ambiente</th><th>Superficie</th><th>NDVI / NDRE</th><th>Prescripción sugerida</th></tr>
+                </thead>
+                <tbody id="rxZonesBody"></tbody>
+              </table>
+            </div>
+            <p id="rxSavingsNote" style="font-size:12.5px;color:var(--text-muted);margin-top:8px;">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 2: SEGUROS AGRÍCOLAS, SINIESTROS, RINDE Y SCORING -->
+      <div class="sat-sub-panel" id="sat-panel-scoring" style="display:none;">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="kpi-tile">
+            <small>Scoring Satelital (0–100)</small>
+            <strong id="scScoreBig" style="color:var(--brand-bright);">—</strong>
+            <span id="scScoreTier">—</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Rinde Orientativo</small>
+            <strong id="scYieldVal">—</strong>
+            <span id="scYieldSub">Según curva NDVI y cultivo</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Verificación de Siembra</small>
+            <strong id="scSowingStatus">—</strong>
+            <span id="scSowingDetail">—</span>
+          </div>
+        </div>
+
+        <div class="spray-banner ok" id="scClaimBanner" style="margin-bottom:12px;">
+          <div>
+            <small style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px;">Detector de Siniestros (Sequía · Granizo · Anegamiento)</small>
+            <strong id="scClaimTitle" style="font-size:14.5px;display:block;">Sin eventos extremos detectados</strong>
+            <span id="scClaimDesc" style="font-size:12.5px;color:var(--text-secondary);">—</span>
+          </div>
+          <span class="tabular badge badge-ok" id="scAffectedBadge">0% afect.</span>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-primary" id="btnSendScoreToPdf" style="min-height:38px;font-size:13px;">📄 Llevar evidencia y scoring al Informe PDF</button>
+          <span style="font-size:12.5px;color:var(--text-muted);">Ideal para presentar ante bancos, aseguradoras, cooperativas o propietarios del campo.</span>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 3: ESG, CARBONO Y CUMPLIMIENTO EUDR (LIBRE DE DEFORESTACIÓN) -->
+      <div class="sat-sub-panel" id="sat-panel-eudr" style="display:none;">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="kpi-tile">
+            <small>Estado EUDR (Corte 31/12/2020)</small>
+            <strong id="eudrStatusVal" style="color:var(--brand-bright);">—</strong>
+            <span id="eudrStatusSub">Continuidad agrícola Sentinel-2</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Biomasa / Carbono Orient.</small>
+            <strong id="eudrCarbonVal">—</strong>
+            <span id="eudrCarbonSub">Estimación anual tCO₂e/ha</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Geolocalización WGS84</small>
+            <strong id="eudrCenterVal" style="font-size:15px;">—</strong>
+            <span id="eudrVerticesSub">—</span>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table class="agro-table">
+            <thead>
+              <tr><th>Año</th><th>NDVI Medio</th><th>Cobertura Estimada</th><th>Estado EUDR</th></tr>
+            </thead>
+            <tbody id="eudrHistoryBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-primary" id="btnExportEudrGeoJson" style="min-height:38px;font-size:13px;">🌍 Descargar Polígono Oficial EUDR (.geojson)</button>
+          <span style="font-size:12.5px;color:var(--text-muted);">Formato estándar RFC 7946 con coordenadas WGS84 y metadatos del lote requerido por exportadores de soja y carne (UE).</span>
         </div>
       </div>
     </div>

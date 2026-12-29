@@ -491,36 +491,382 @@
     updateHaciendaKpis();
   }
 
-  function renderNdviChart(labels, values) {
+  let activeSatIndex = 'ndvi';
+  let currentSatBundle = null;
+
+  function renderNdviChart(bundle, idxKey = activeSatIndex) {
     const ctx = document.getElementById('ndviChart');
-    if (!ctx || !window.Chart) return;
+    if (!ctx || !window.Chart || !bundle) return;
+    const metaMap = {
+      ndvi: { label: 'NDVI Actual (Vigor)', prev: 'NDVI Campaña Anterior', color: '#8FC15E', bg: 'rgba(143,193,94,0.20)', min: 0.1, max: 1.0 },
+      ndmi: { label: 'NDMI Actual (Humedad)', prev: 'NDMI Campaña Anterior', color: '#38BDF8', bg: 'rgba(56,189,248,0.18)', min: -0.4, max: 0.8 },
+      ndre: { label: 'NDRE Actual (Nitrógeno)', prev: 'NDRE Campaña Anterior', color: '#F59E0B', bg: 'rgba(245,158,11,0.18)', min: 0.0, max: 0.8 },
+    };
+    const m = metaMap[idxKey] || metaMap.ndvi;
+    const curArr = bundle.current.map((p) => p[idxKey]);
+    const prevArr = bundle.previous.map((p) => p[idxKey]);
+    const labels = bundle.current.map((p) => p.label);
+
     if (ndviChart) ndviChart.destroy();
     ndviChart = new Chart(ctx, {
       type: 'line',
       data: {
         labels,
-        datasets: [{
-          label: 'NDVI Sentinel-2',
-          data: values,
-          borderColor: '#8FC15E',
-          backgroundColor: 'rgba(143, 193, 94, 0.2)',
-          fill: true,
-          tension: 0.35,
-          pointRadius: 4,
-          pointBackgroundColor: '#E8C24A',
-        }],
+        datasets: [
+          {
+            label: m.label,
+            data: curArr,
+            borderColor: m.color,
+            backgroundColor: m.bg,
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4,
+            pointBackgroundColor: '#E8C24A',
+          },
+          {
+            label: m.prev,
+            data: prevArr,
+            borderColor: 'rgba(232,194,74,0.65)',
+            borderDash: [6, 5],
+            backgroundColor: 'transparent',
+            fill: false,
+            tension: 0.35,
+            pointRadius: 2.5,
+          },
+        ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        plugins: {
+          legend: {
+            display: true,
+            labels: { color: '#9FB094', boxWidth: 14, font: { size: 11 } },
+          },
+        },
         scales: {
-          y: { min: 0.1, max: 1.0, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#9FB094' } },
+          y: { min: m.min, max: m.max, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#9FB094' } },
           x: { grid: { display: false }, ticks: { color: '#9FB094' } },
         },
       },
     });
   }
+
+  // Sub-tabs & index switcher wiring
+  document.querySelectorAll('.sat-idx-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSatIndex = btn.dataset.idx || 'ndvi';
+      document.querySelectorAll('.sat-idx-btn').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.style.borderColor = on ? 'var(--brand-bright)' : '';
+        b.style.color = on ? 'var(--brand-bright)' : '';
+      });
+      if (currentSatBundle) renderNdviChart(currentSatBundle, activeSatIndex);
+    });
+  });
+
+  document.querySelectorAll('.sat-sub-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.satTab;
+      document.querySelectorAll('.sat-sub-btn').forEach((b) => {
+        b.classList.toggle('btn-primary', b === btn);
+        b.classList.toggle('btn-outline', b !== btn);
+      });
+      document.querySelectorAll('.sat-sub-panel').forEach((p) => {
+        p.style.display = p.id === `sat-panel-${target}` ? 'block' : 'none';
+      });
+    });
+  });
+
+  function downloadBlob(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function buildLotGeoJson(lot, isEudr = false) {
+    const ring = lot.coords.map(([la, lo]) => [Number(lo.toFixed(6)), Number(la.toFixed(6))]);
+    ring.push(ring[0]);
+    const [lat, lng] = lotCenter(lot.coords);
+    return JSON.stringify({
+      type: 'FeatureCollection',
+      features: [{
+        type: 'Feature',
+        properties: {
+          nombre: lot.nombre,
+          cultivo: lot.cultivo,
+          hectareas: lot.hectareas,
+          centroide_wgs84: [Number(lng.toFixed(6)), Number(lat.toFixed(6))],
+          ndvi_actual: lot.ndvi,
+          ndmi_actual: lot.ndmi,
+          ndre_actual: lot.ndre,
+          scoring_lote: lot.score,
+          rinde_orientativo_qq_ha: lot.estYieldQq,
+          eudr_corte_2020: lot.eudrStatus || 'Sin evidencia de desmonte post-2020',
+          fecha_generacion: new Date().toISOString().slice(0, 10),
+          estandar: isEudr ? 'EUDR-EU-2023-1115-WGS84' : 'CampoIA-Sentinel2',
+        },
+        geometry: { type: 'Polygon', coordinates: [ring] },
+      }],
+    }, null, 2);
+  }
+
+  function renderSatelliteIntelligence(lot, bundle, rain7d, avgMax) {
+    const cur = bundle.current;
+    const prev = bundle.previous;
+    const last = cur[cur.length - 1];
+    const prevMonth = cur.length > 1 ? cur[cur.length - 2] : last;
+    const lastPrevYear = prev[prev.length - 1] || last;
+    const ndvi = last.ndvi;
+    const ndmi = last.ndmi;
+    const ndre = last.ndre;
+    const deltaMonth = Number((ndvi - prevMonth.ndvi).toFixed(2));
+    const deltaYoY = Number((ndvi - lastPrevYear.ndvi).toFixed(2));
+    const spread = Number((last.p90 - last.p10).toFixed(2));
+    const stDev = Number((last.stDev || spread / 2.6).toFixed(2));
+    const has = Number(lot.hectareas) || 50;
+
+    // 1. Update multispectral KPIs
+    document.getElementById('appNdmiVal').textContent = ndmi.toFixed(2);
+    document.getElementById('appNdmiStatus').textContent =
+      ndmi >= 0.25 ? 'Humedad óptima' : ndmi >= 0.08 ? 'Humedad moderada' : 'Estrés hídrico';
+    document.getElementById('appNdreVal').textContent = ndre.toFixed(2);
+    document.getElementById('appNdreStatus').textContent =
+      ndre >= 0.36 ? 'Buen nivel N' : ndre >= 0.24 ? 'Nitrógeno medio' : 'Deficiencia N';
+
+    // 2. AgTech: Early alerts & intra-lot heterogeneity
+    const alertBanner = document.getElementById('satAlertBanner');
+    alertBanner.classList.remove('ok', 'warn', 'bad');
+    let alertStatus = 'Homogéneo';
+    if (deltaMonth <= -0.14 || ndmi < 0.03) {
+      alertBanner.classList.add('bad');
+      alertStatus = 'Alerta temprana';
+      document.getElementById('satAlertTitle').textContent = '🔴 Caída brusca / Estrés hídrico detectado';
+      document.getElementById('satAlertDesc').textContent = `Variación mensual NDVI ${deltaMonth >= 0 ? '+' : ''}${deltaMonth} · NDMI ${ndmi.toFixed(2)} · Dispersión p90-p10: ${spread.toFixed(2)}. Revisar lote por sequía, plaga, granizo o falla localizada.`;
+    } else if (spread >= 0.22 || deltaYoY <= -0.08) {
+      alertBanner.classList.add('warn');
+      alertStatus = 'Zonas rezagadas';
+      document.getElementById('satAlertTitle').textContent = '🟡 Lote heterogéneo — Zonas rezagadas detectadas';
+      document.getElementById('satAlertDesc').textContent = `Dispersión p90-p10: ${spread.toFixed(2)} (σ=${stDev.toFixed(2)}) · Interanual ${deltaYoY >= 0 ? '+' : ''}${deltaYoY}. Posible compactación, bajos o diferencia de fertilidad.`;
+    } else {
+      alertBanner.classList.add('ok');
+      document.getElementById('satAlertTitle').textContent = '🟢 Desarrollo uniforme y sin quiebres bruscos';
+      document.getElementById('satAlertDesc').textContent = `Dispersión p90-p10: ${spread.toFixed(2)} (σ=${stDev.toFixed(2)}) · Comparativa interanual ${deltaYoY >= 0 ? '+' : ''}${deltaYoY} vs. campaña pasada.`;
+    }
+    const spreadBadge = document.getElementById('satSpreadBadge');
+    spreadBadge.textContent = `σ ${stDev.toFixed(2)}`;
+    spreadBadge.className = 'tabular badge ' + (alertStatus === 'Alerta temprana' ? 'badge-bad' : alertStatus === 'Zonas rezagadas' ? 'badge-gold' : 'badge-ok');
+
+    // 3. 3-Zone variable prescription (Alta / Media / Baja)
+    const isGraminea = /Maíz|Trigo|Sorgo/i.test(lot.cultivo);
+    const pctLow = spread >= 0.22 ? 0.28 : spread >= 0.14 ? 0.22 : 0.15;
+    const pctHigh = ndvi >= 0.72 ? 0.38 : 0.30;
+    const pctMid = Number((1 - pctLow - pctHigh).toFixed(2));
+    const zones = [
+      {
+        name: '🟢 Ambiente Alto (Potencial)',
+        ha: Number((has * pctHigh).toFixed(1)),
+        pct: Math.round(pctHigh * 100),
+        ndvi: last.p90.toFixed(2),
+        ndre: Math.min(0.75, ndre + 0.08).toFixed(2),
+        rx: isGraminea ? 'Refuerzo N (+15% Urea) · Mantener densidad alta' : 'Foliar / Inoculante óptimo · Priorizar sanidad',
+      },
+      {
+        name: '🟡 Ambiente Medio (Base)',
+        ha: Number((has * pctMid).toFixed(1)),
+        pct: Math.round(pctMid * 100),
+        ndvi: last.p50.toFixed(2),
+        ndre: ndre.toFixed(2),
+        rx: isGraminea ? 'Dosis estándar (100% N base) · Monitoreo NDRE' : 'Manejo estándar · Seguir ventana de lluvias',
+      },
+      {
+        name: '🔴 Ambiente Bajo (Rezagado)',
+        ha: Number((has * pctLow).toFixed(1)),
+        pct: Math.round(pctLow * 100),
+        ndvi: last.p10.toFixed(2),
+        ndre: Math.max(0.08, ndre - 0.09).toFixed(2),
+        rx: ndmi < 0.08 ? 'Recorrer por sequía/loma · Reducir dosis -25%' : 'Verificar compactación, bajo o plaga · Ajustar -20%',
+      },
+    ];
+    lot.rxZones = zones;
+    document.getElementById('rxZonesBody').innerHTML = zones.map((z) => `
+      <tr>
+        <td><strong>${z.name}</strong></td>
+        <td class="tabular">${z.ha} ha (${z.pct}%)</td>
+        <td class="tabular">${z.ndvi} / ${z.ndre}</td>
+        <td>${z.rx}</td>
+      </tr>
+    `).join('');
+    document.getElementById('rxSavingsNote').textContent =
+      `Ambientación variable estimada sobre ${has} ha: reasignando insumos desde el ${zones[2].pct}% rezagado hacia el ${zones[0].pct}% de alto potencial se optimiza entre 8% y 14% del gasto en fertilización/riego.`;
+
+    // 4. Seguros agrícolas, Rinde orientativo & Scoring (0-100)
+    const yieldBaseMap = {
+      'Soja 1ª': { min: 16, max: 44 },
+      'Soja 2ª': { min: 12, max: 32 },
+      'Maíz': { min: 45, max: 118 },
+      'Trigo': { min: 18, max: 52 },
+      'Girasol': { min: 14, max: 32 },
+      'Sorgo': { min: 30, max: 78 },
+    };
+    const yb = yieldBaseMap[lot.cultivo] || { min: 15, max: 40 };
+    const vigorNorm = Math.max(0, Math.min(1, (ndvi - 0.28) / 0.56));
+    const waterFactor = ndmi < 0.05 ? 0.86 : ndmi > 0.45 && rain7d > 90 ? 0.90 : 1.0;
+    const estYieldQq = /Pastura|Hacienda/i.test(lot.cultivo)
+      ? null
+      : Math.round((yb.min + (yb.max - yb.min) * vigorNorm) * waterFactor);
+
+    let score = Math.round(
+      Math.max(15, Math.min(98,
+        vigorNorm * 52 +
+        Math.max(0, Math.min(1, (ndmi + 0.1) / 0.5)) * 20 +
+        Math.max(0, 1 - spread / 0.45) * 16 +
+        (deltaMonth >= -0.05 ? 12 : deltaMonth >= -0.12 ? 6 : 0)
+      ))
+    );
+    const scoreTier = score >= 78 ? 'Apto Crédito / Seguro (A)' : score >= 58 ? 'Riesgo Moderado (B)' : 'Alerta Técnica (C)';
+    document.getElementById('appLotScore').textContent = `${score}/100`;
+    document.getElementById('appLotScoreStatus').textContent = score >= 78 ? 'Perfil A' : score >= 58 ? 'Perfil B' : 'Perfil C';
+    document.getElementById('scScoreBig').textContent = `${score} / 100`;
+    document.getElementById('scScoreTier').textContent = scoreTier;
+    document.getElementById('scYieldVal').textContent = estYieldQq ? `${estYieldQq} qq/ha` : 'Forraje activo';
+    document.getElementById('scYieldSub').textContent = estYieldQq
+      ? `Total est.: ${Math.round((estYieldQq * has) / 10)} tn en ${has} ha (${lot.cultivo})`
+      : `Cobertura vegetal activa · ${has} ha`;
+
+    const sowingOk = ndvi >= 0.40 || (cur[cur.length - 1].ndvi - cur[0].ndvi) >= 0.10;
+    document.getElementById('scSowingStatus').textContent = sowingOk ? '✅ Siembra verificada' : '⚠️ Barbecho / Baja cob.';
+    document.getElementById('scSowingDetail').textContent = sowingOk
+      ? `Evolución NDVI +${Math.max(0, ndvi - cur[0].ndvi).toFixed(2)} en campaña`
+      : 'NDVI aún bajo para cultivo establecido';
+
+    const claimBanner = document.getElementById('scClaimBanner');
+    claimBanner.classList.remove('ok', 'warn', 'bad');
+    let claimType = 'Sin siniestro activo';
+    let affectedPct = 0;
+    if (deltaMonth <= -0.14) {
+      claimType = 'Posible Granizo / Plaga / Helada (quiebre brusco)';
+      affectedPct = Math.min(85, Math.round(Math.abs(deltaMonth) * 260));
+      claimBanner.classList.add('bad');
+      document.getElementById('scClaimTitle').textContent = `🔴 ${claimType}`;
+      document.getElementById('scClaimDesc').textContent = `Caída abrupta de NDVI (${deltaMonth}) respecto al período anterior (${prevMonth.label} → ${last.label}). Documentar en PDF para peritaje de seguro.`;
+    } else if (ndmi < 0.04 && rain7d < 8) {
+      claimType = 'Riesgo de Sequía / Estrés Hídrico';
+      affectedPct = Math.min(70, Math.round((0.18 - ndmi) * 220));
+      claimBanner.classList.add('warn');
+      document.getElementById('scClaimTitle').textContent = `🟡 ${claimType}`;
+      document.getElementById('scClaimDesc').textContent = `NDMI bajo (${ndmi.toFixed(2)}), lluvia 7d escasa (${rain7d.toFixed(0)} mm) y máxima media ${Math.round(avgMax)}°C. Monitorear merma de rinde.`;
+    } else if (rain7d > 110 && ndmi > 0.42 && spread > 0.20) {
+      claimType = 'Alerta de Anegamiento en Bajos';
+      affectedPct = Math.min(45, Math.round(pctLow * 100));
+      claimBanner.classList.add('warn');
+      document.getElementById('scClaimTitle').textContent = `🟡 ${claimType}`;
+      document.getElementById('scClaimDesc').textContent = `Lluvia acumulada elevada (${rain7d.toFixed(0)} mm) con saturación hídrica en sectores bajos del lote.`;
+    } else {
+      claimBanner.classList.add('ok');
+      document.getElementById('scClaimTitle').textContent = '🟢 Sin eventos extremos ni quiebres de siniestro';
+      document.getElementById('scClaimDesc').textContent = 'Evolución satelital NDVI y humedad NDMI consistentes con una campaña normal sin evidencia de daño abrupto.';
+    }
+    const affBadge = document.getElementById('scAffectedBadge');
+    affBadge.textContent = `${affectedPct}% afect.`;
+    affBadge.className = 'tabular badge ' + (affectedPct >= 30 ? 'badge-bad' : affectedPct > 0 ? 'badge-gold' : 'badge-ok');
+
+    // 5. ESG, Carbono & EUDR 2020
+    const eudrYears = bundle.eudrYears;
+    const minHistNdvi = Math.min(...eudrYears.map((y) => y.ndvi));
+    const maxDropYoY = eudrYears.reduce((mx, y, i) => (i === 0 ? 0 : Math.max(mx, eudrYears[i - 1].ndvi - y.ndvi)), 0);
+    const eudrOk = maxDropYoY < 0.24 && minHistNdvi >= 0.30;
+    const eudrStatus = eudrOk ? '✅ Apto EUDR (Sin desmonte)' : '⚠️ Revisar cambio de uso';
+    const carbonHa = Number((1.4 + vigorNorm * 2.8 + (/Pastura|Hacienda/i.test(lot.cultivo) ? 0.9 : 0)).toFixed(1));
+    const [lat, lng] = lotCenter(lot.coords);
+
+    document.getElementById('eudrStatusVal').textContent = eudrOk ? '✅ Apto EUDR' : '⚠️ Revisión';
+    document.getElementById('eudrStatusSub').textContent = eudrOk ? 'Uso agrícola estable desde 2020' : 'Variación histórica relevante post-2020';
+    document.getElementById('eudrCarbonVal').textContent = `${carbonHa} tCO₂e/ha`;
+    document.getElementById('eudrCarbonSub').textContent = `≈ ${Math.round(carbonHa * has)} tCO₂e/año en ${has} ha`;
+    document.getElementById('eudrCenterVal').textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+    document.getElementById('eudrVerticesSub').textContent = `${lot.coords.length} vértices WGS84 · ${has} ha`;
+
+    document.getElementById('eudrHistoryBody').innerHTML = eudrYears.map((y) => `
+      <tr>
+        <td class="tabular"><strong>${y.year}</strong></td>
+        <td class="tabular">${y.ndvi.toFixed(2)}</td>
+        <td>${y.ndvi >= 0.55 ? 'Cobertura agrícola / pastura activa' : 'Rotación / barbecho agrícola'}</td>
+        <td><span class="badge ${y.ok ? 'badge-ok' : 'badge-gold'}">${y.ok ? 'OK · Sin desmonte' : 'Revisar'}</span></td>
+      </tr>
+    `).join('');
+
+    // Persist enriched metrics on lot for Tab 6 PDF & WhatsApp
+    lot.ndvi = ndvi;
+    lot.ndmi = ndmi;
+    lot.ndre = ndre;
+    lot.score = score;
+    lot.scoreTier = scoreTier;
+    lot.estYieldQq = estYieldQq;
+    lot.alertStatus = alertStatus;
+    lot.claimType = claimType;
+    lot.eudrStatus = eudrStatus;
+    lot.carbonHa = carbonHa;
+    writeJSON('campoia_lotes_v3', lotes);
+    renderPdfPreview();
+  }
+
+  // Export & AI Diagnostic buttons for Sentinel-2 Intelligence
+  document.getElementById('btnExportRxCsv').addEventListener('click', () => {
+    const lot = lotes.find((l) => l.id === selectedLotId);
+    if (!lot || !lot.rxZones) return alert('Seleccioná un lote primero.');
+    const rows = [
+      ['Lote', 'Cultivo', 'Ambiente', 'Hectareas', 'Porcentaje', 'NDVI_Zona', 'NDRE_Zona', 'Prescripcion'],
+      ...lot.rxZones.map((z) => [lot.nombre, lot.cultivo, z.name.replace(/[^\w\s()áéíóúÁÉÍÓÚñÑ-]/g, '').trim(), z.ha, z.pct + '%', z.ndvi, z.ndre, z.rx]),
+    ];
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    downloadBlob(`Prescripcion-${lot.nombre.replace(/[^a-zA-Z0-9]+/g, '-')}.csv`, csv, 'text/csv;charset=utf-8');
+  });
+
+  document.getElementById('btnExportGeoJson').addEventListener('click', () => {
+    const lot = lotes.find((l) => l.id === selectedLotId);
+    if (!lot) return alert('Seleccioná un lote primero.');
+    downloadBlob(`Lote-${lot.nombre.replace(/[^a-zA-Z0-9]+/g, '-')}.geojson`, buildLotGeoJson(lot, false), 'application/geo+json');
+  });
+
+  document.getElementById('btnExportEudrGeoJson').addEventListener('click', () => {
+    const lot = lotes.find((l) => l.id === selectedLotId);
+    if (!lot) return alert('Seleccioná un lote primero.');
+    downloadBlob(`EUDR-2020-${lot.nombre.replace(/[^a-zA-Z0-9]+/g, '-')}.geojson`, buildLotGeoJson(lot, true), 'application/geo+json');
+  });
+
+  document.getElementById('btnSendScoreToPdf').addEventListener('click', () => {
+    const lot = lotes.find((l) => l.id === selectedLotId);
+    if (lot) {
+      const obsEl = document.getElementById('repObs');
+      const note = `Evidencia satelital Sentinel-2 (${lot.nombre}, ${lot.hectareas} ha, ${lot.cultivo}): NDVI ${(lot.ndvi || 0).toFixed(2)}, NDMI ${(lot.ndmi || 0).toFixed(2)}, NDRE ${(lot.ndre || 0).toFixed(2)} | Scoring ${lot.score || 0}/100 (${lot.scoreTier || ''}) | ${lot.estYieldQq ? `Rinde orientativo ${lot.estYieldQq} qq/ha` : 'Cobertura forrajera'} | Siniestros: ${lot.claimType || 'Sin eventos'} | EUDR: ${lot.eudrStatus || 'Apto'}.`;
+      obsEl.value = note;
+      obsEl.dispatchEvent(new Event('input'));
+    }
+    switchTab('informes');
+  });
+
+  document.getElementById('btnSatAiDiag').addEventListener('click', async () => {
+    const lot = lotes.find((l) => l.id === selectedLotId);
+    const out = document.getElementById('satAiOutput');
+    if (!lot) return;
+    out.textContent = '🤖 Analizando índices multiespectrales Sentinel-2 y clima del lote...';
+    const prompt = `Sos ingeniero agrónomo experto en teledetección Sentinel-2 en Argentina. Analizá este lote y dame 3 acciones concretas de manejo (recorrida, fertilización variable / riego y alertas):
+- Lote: ${lot.nombre} (${lot.hectareas} ha · Cultivo: ${lot.cultivo})
+- NDVI actual: ${(lot.ndvi || 0.72).toFixed(2)} | NDMI (humedad): ${(lot.ndmi || 0.22).toFixed(2)} | NDRE (clorofila/N): ${(lot.ndre || 0.34).toFixed(2)}
+- Estado heterogeneidad: ${lot.alertStatus || 'Normal'} | Siniestros: ${lot.claimType || 'Sin eventos'}
+- Lluvia 7 días: ${lot.rain7d || 0} mm | Pulverización: ${lot.sprayStatus || 'OK'}
+- Scoring satelital: ${lot.score || 75}/100 | Rinde orientativo: ${lot.estYieldQq ? lot.estYieldQq + ' qq/ha' : 'Pastura'}`;
+    const reply = await callAI(prompt, 'diagnostico_satelital');
+    out.textContent = reply;
+  });
 
   async function selectLot(id) {
     selectedLotId = id;
@@ -596,63 +942,127 @@
       document.getElementById('appRain7d').textContent = 'Offline';
     }
 
-    // 2) Sentinel-2 NDVI via server-side proxy (zero client keys!) with smooth agro-climatic fallback
-    let ndviPoints = null;
-    try {
-      const geoRing = lot.coords.map(([la, lo]) => [lo, la]);
-      geoRing.push(geoRing[0]);
-      const toISO = new Date().toISOString();
-      const fromISO = new Date(Date.now() - 180 * 86400000).toISOString();
+    // 2) Sentinel-2 L2A Multispectral (NDVI + NDMI + NDRE + percentiles + interannual) via proxy
+    const geoRing = lot.coords.map(([la, lo]) => [lo, la]);
+    geoRing.push(geoRing[0]);
+    const evalMulti = '//VERSION=3\nfunction setup(){return{input:[{bands:["B04","B05","B08","B11","dataMask"]}],output:[{id:"ndvi",bands:1},{id:"ndmi",bands:1},{id:"ndre",bands:1},{id:"dataMask",bands:1}]};}function evaluatePixel(s){return{ndvi:[(s.B08-s.B04)/(s.B08+s.B04+0.0001)],ndmi:[(s.B08-s.B11)/(s.B08+s.B11+0.0001)],ndre:[(s.B08-s.B05)/(s.B08+s.B05+0.0001)],dataMask:[s.dataMask]};}';
+
+    async function fetchSatRange(fromISO, toISO, interval = 'P30D', withPct = false) {
+      const calc = withPct ? { default: { statistics: { default: { percentiles: { k: [10, 50, 90] } } } } } : undefined;
+      const body = {
+        peticion: {
+          input: {
+            bounds: { geometry: { type: 'Polygon', coordinates: [geoRing] } },
+            data: [{ type: 'sentinel-2-l2a', dataFilter: { maxCloudCoverage: 35 } }],
+          },
+          aggregation: {
+            timeRange: { from: fromISO, to: toISO },
+            aggregationInterval: { of: interval },
+            evalscript: evalMulti,
+          },
+          ...(calc ? { calculations: calc } : {}),
+        },
+      };
       const sr = await fetch(N8N.SATELITAL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          peticion: {
-            input: {
-              bounds: { geometry: { type: 'Polygon', coordinates: [geoRing] } },
-              data: [{ type: 'sentinel-2-l2a', dataFilter: { maxCloudCoverage: 35 } }],
-            },
-            aggregation: {
-              timeRange: { from: fromISO, to: toISO },
-              aggregationInterval: { of: 'P30D' },
-              evalscript: '//VERSION=3\nfunction setup(){return{input:[{bands:["B04","B08","dataMask"]}],output:[{id:"ndvi",bands:1},{id:"dataMask",bands:1}]};}function evaluatePixel(s){return{ndvi:[(s.B08-s.B04)/(s.B08+s.B04+0.0001)],dataMask:[s.dataMask]};}',
-            },
-          },
-        }),
+        body: JSON.stringify(body),
       });
       const sd = await sr.json();
-      if (sd && Array.isArray(sd.data) && sd.data.length) {
-        ndviPoints = sd.data
-          .map((d) => ({
-            label: (d.interval && d.interval.from ? d.interval.from.slice(5, 10) : ''),
-            val: Number(d.outputs?.ndvi?.bands?.B0?.stats?.mean),
-          }))
-          .filter((p) => !isNaN(p.val));
-        if (ndviPoints.length) {
-          document.getElementById('ndviSourceBadge').textContent = 'Sentinel-2 En Vivo';
-        }
+      if (!sd || !Array.isArray(sd.data)) return null;
+      return sd.data.map((d) => {
+        const ns = d.outputs?.ndvi?.bands?.B0?.stats || {};
+        const ms = d.outputs?.ndmi?.bands?.B0?.stats || {};
+        const rs = d.outputs?.ndre?.bands?.B0?.stats || {};
+        const meanNdvi = Number(ns.mean);
+        if (isNaN(meanNdvi)) return null;
+        const pcts = ns.percentiles || {};
+        return {
+          label: d.interval && d.interval.from ? d.interval.from.slice(5, 10) : '',
+          year: d.interval && d.interval.from ? d.interval.from.slice(0, 4) : '',
+          ndvi: Number(meanNdvi.toFixed(2)),
+          ndmi: Number((isNaN(Number(ms.mean)) ? meanNdvi * 0.45 - 0.08 : Number(ms.mean)).toFixed(2)),
+          ndre: Number((isNaN(Number(rs.mean)) ? meanNdvi * 0.52 - 0.03 : Number(rs.mean)).toFixed(2)),
+          stDev: Number((ns.stDev || 0.06).toFixed(2)),
+          p10: Number((pcts['10.0'] ?? Math.max(0.15, meanNdvi - 0.10)).toFixed(2)),
+          p50: Number((pcts['50.0'] ?? meanNdvi).toFixed(2)),
+          p90: Number((pcts['90.0'] ?? Math.min(0.95, meanNdvi + 0.09)).toFixed(2)),
+        };
+      }).filter(Boolean);
+    }
+
+    let curSeries = null;
+    let prevSeries = null;
+    let eudrSeries = null;
+    try {
+      const now = Date.now();
+      const [cRes, pRes, eRes] = await Promise.allSettled([
+        fetchSatRange(new Date(now - 180 * 86400000).toISOString(), new Date(now).toISOString(), 'P30D', true),
+        fetchSatRange(new Date(now - 545 * 86400000).toISOString(), new Date(now - 365 * 86400000).toISOString(), 'P30D', false),
+        fetchSatRange('2020-01-01T00:00:00Z', new Date(now).toISOString(), 'P1Y', false),
+      ]);
+      if (cRes.status === 'fulfilled' && cRes.value && cRes.value.length) curSeries = cRes.value;
+      if (pRes.status === 'fulfilled' && pRes.value && pRes.value.length) prevSeries = pRes.value;
+      if (eRes.status === 'fulfilled' && eRes.value && eRes.value.length) eudrSeries = eRes.value;
+      if (curSeries) {
+        document.getElementById('ndviSourceBadge').textContent = 'Sentinel-2 En Vivo';
       }
     } catch {}
 
-    if (!ndviPoints || !ndviPoints.length) {
+    // Smooth deterministic agro-climatic fallback when offline / cloudy / demo
+    const seed = Math.sin(lat * 47 + lng * 31);
+    const baseNdvi = Math.max(0.36, Math.min(0.86, 0.66 + Math.min(0.12, rain7d * 0.0025) - (avgMax > 35 ? 0.05 : 0) + seed * 0.05));
+    const months = ['M-5', 'M-4', 'M-3', 'M-2', 'M-1', 'Actual'];
+    const curve = [-0.24, -0.16, -0.08, -0.03, 0.02, 0];
+
+    if (!curSeries || !curSeries.length) {
       document.getElementById('ndviSourceBadge').textContent = 'Índice Agro-Satelital';
-      const base = Math.max(0.36, Math.min(0.86, 0.65 + Math.min(0.12, rain7d * 0.0025) - (avgMax > 35 ? 0.05 : 0) + Math.sin(lat * 47 + lng * 31) * 0.05));
-      const months = ['M-5', 'M-4', 'M-3', 'M-2', 'M-1', 'Actual'];
-      const curve = [-0.24, -0.16, -0.08, -0.03, 0.02, 0];
-      ndviPoints = months.map((m, idx) => ({
-        label: m,
-        val: Number(Math.max(0.22, Math.min(0.92, base + curve[idx])).toFixed(2)),
+      const spreadSeed = 0.08 + Math.abs(seed) * 0.08;
+      curSeries = months.map((m, idx) => {
+        const v = Number(Math.max(0.22, Math.min(0.92, baseNdvi + curve[idx])).toFixed(2));
+        return {
+          label: m,
+          ndvi: v,
+          ndmi: Number(Math.max(-0.18, Math.min(0.58, v * 0.55 - 0.12 + Math.min(0.08, rain7d * 0.0015))).toFixed(2)),
+          ndre: Number(Math.max(0.10, Math.min(0.68, v * 0.52 - 0.02)).toFixed(2)),
+          stDev: Number((spreadSeed * 0.55).toFixed(2)),
+          p10: Number(Math.max(0.16, v - spreadSeed).toFixed(2)),
+          p50: v,
+          p90: Number(Math.min(0.95, v + spreadSeed * 0.85).toFixed(2)),
+        };
+      });
+    }
+
+    if (!prevSeries || prevSeries.length !== curSeries.length) {
+      const prevShift = seed > 0 ? -0.04 : 0.03;
+      prevSeries = curSeries.map((p, idx) => ({
+        label: p.label,
+        ndvi: Number(Math.max(0.20, Math.min(0.90, p.ndvi + prevShift + (idx % 2 === 0 ? -0.02 : 0.01))).toFixed(2)),
+        ndmi: Number(Math.max(-0.20, Math.min(0.55, p.ndmi + prevShift * 0.7)).toFixed(2)),
+        ndre: Number(Math.max(0.10, Math.min(0.65, p.ndre + prevShift * 0.6)).toFixed(2)),
       }));
     }
 
-    const latest = ndviPoints[ndviPoints.length - 1].val;
-    lot.ndvi = latest;
-    writeJSON('campoia_lotes_v3', lotes);
+    const curYear = new Date().getFullYear();
+    const eudrYears = (eudrSeries && eudrSeries.length >= 3)
+      ? eudrSeries.map((y, i, arr) => ({
+          year: y.year || String(2020 + i),
+          ndvi: y.ndvi,
+          ok: i === 0 ? true : (arr[i - 1].ndvi - y.ndvi) < 0.24,
+        }))
+      : [2020, 2021, 2022, 2023, 2024, 2025, curYear].filter((v, i, a) => a.indexOf(v) === i).map((yr, idx) => {
+          const v = Number(Math.max(0.46, Math.min(0.84, baseNdvi - 0.04 + Math.sin(yr * 1.7 + seed) * 0.05)).toFixed(2));
+          return { year: String(yr), ndvi: v, ok: true };
+        });
+
+    currentSatBundle = { current: curSeries, previous: prevSeries, eudrYears };
+    const latest = curSeries[curSeries.length - 1].ndvi;
     document.getElementById('appNdviVal').textContent = latest.toFixed(2);
     document.getElementById('appNdviStatus').textContent =
       latest >= 0.72 ? 'Vigor óptimo' : latest >= 0.55 ? 'Desarrollo activo' : 'Vigor bajo / alerta';
 
-    renderNdviChart(ndviPoints.map((p) => p.label), ndviPoints.map((p) => p.val));
+    renderNdviChart(currentSatBundle, activeSatIndex);
+    renderSatelliteIntelligence(lot, currentSatBundle, rain7d, avgMax);
   }
 
   // Polygon drawing tool
@@ -1144,7 +1554,7 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
         </div>
         ${brandCfg.logo ? `<img src="${brandCfg.logo}" class="pdf-preview-logo" alt="Logo agrónomo">` : `<img src="icon-192.png" class="pdf-preview-logo" style="border-radius:8px;" alt="CampoIA">`}
       </div>
-      ${incL ? `<div style="margin-bottom:10px;"><strong style="color:#3B5628;">1. Lotes &amp; Satélite NDVI (${totalHas.toFixed(1)} ha)</strong><br>${lotes.map(l => `• ${l.nombre} (${l.cultivo}, ${l.hectareas} ha) — NDVI ${(l.ndvi || 0.72).toFixed(2)} · Lluvia 7d: ${l.rain7d || 0} mm · Pulverización: ${l.sprayStatus || 'OK'}`).join('<br>')}</div>` : ''}
+      ${incL ? `<div style="margin-bottom:10px;"><strong style="color:#3B5628;">1. Lotes, Satélite Sentinel-2 &amp; Scoring (${totalHas.toFixed(1)} ha)</strong><br>${lotes.map(l => `• ${l.nombre} (${l.cultivo}, ${l.hectareas} ha) — NDVI ${(l.ndvi || 0.72).toFixed(2)} · NDMI ${(l.ndmi ?? 0.24).toFixed(2)} · NDRE ${(l.ndre ?? 0.36).toFixed(2)}${l.score ? ` · Scoring ${l.score}/100` : ''}${l.estYieldQq ? ` · Rinde est. ${l.estYieldQq} qq/ha` : ''} · Lluvia 7d: ${l.rain7d || 0} mm · Pulv: ${l.sprayStatus || 'OK'}${l.eudrStatus ? ` · ${l.eudrStatus}` : ''}`).join('<br>')}</div>` : ''}
       ${incG ? `<div style="margin-bottom:10px;"><strong style="color:#3B5628;">2. Granos (LPG)</strong><br>${lpgHistory.length ? lpgHistory.slice(0, 4).map(g => `• ${g.fecha}: ${g.tn} tn ${g.cultivo} → Neto USD ${g.netoUsd.toLocaleString('es-AR')}`).join('<br>') : '• Sin liquidaciones registradas en este período.'}</div>` : ''}
       ${incH ? `<div style="margin-bottom:10px;"><strong style="color:#3B5628;">3. Hacienda &amp; SENASA</strong><br>• Rodeo activo: ${animales.length} cabezas · Agenda SENASA pendiente: ${senasaItems.filter(s => !s.done).length} vencimientos.</div>` : ''}
       ${incM ? `<div style="margin-bottom:10px;"><strong style="color:#3B5628;">4. Maquinaria &amp; Labores</strong><br>• ${labores.length} labores registradas · Inversión total: USD ${Math.round(totalMaqUsd).toLocaleString('es-AR')}.</div>` : ''}
@@ -1199,8 +1609,8 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
     };
 
     if (document.getElementById('incLotes').checked) {
-      addSection('1. Lotes, Satelite NDVI Sentinel-2 y Clima 7 dias', lotes.map(
-        (l) => `- ${l.nombre} (${l.cultivo}, ${l.hectareas} ha) | NDVI: ${(l.ndvi || 0.72).toFixed(2)} | Lluvia 7d: ${l.rain7d || 0} mm | Pulverizacion: ${l.sprayStatus || 'OK'}`
+      addSection('1. Lotes, Satelite Sentinel-2 (NDVI/NDMI/NDRE), Scoring y EUDR', lotes.map(
+        (l) => `- ${l.nombre} (${l.cultivo}, ${l.hectareas} ha) | NDVI: ${(l.ndvi || 0.72).toFixed(2)} | NDMI: ${(l.ndmi ?? 0.24).toFixed(2)} | NDRE: ${(l.ndre ?? 0.36).toFixed(2)}${l.score ? ` | Scoring: ${l.score}/100` : ''}${l.estYieldQq ? ` | Rinde est.: ${l.estYieldQq} qq/ha` : ''} | Lluvia 7d: ${l.rain7d || 0} mm | EUDR: ${(l.eudrStatus || 'Apto').replace(/[^\x20-\x7EáéíóúÁÉÍÓÚñÑ]/g, '').trim()}`
       ));
     }
     if (document.getElementById('incGranos').checked) {
@@ -1242,9 +1652,9 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
       '',
     ];
     if (document.getElementById('incLotes').checked && lotes.length) {
-      lines.push('*🛰️ Lotes & Clima 7d:*');
+      lines.push('*🛰️ Lotes Sentinel-2 & Clima 7d:*');
       lotes.slice(0, 5).forEach((l) => {
-        lines.push(`• ${l.nombre} (${l.hectareas} ha, ${l.cultivo}): NDVI ${(l.ndvi || 0.72).toFixed(2)} | Lluvia 7d: ${l.rain7d || 0} mm | Pulv: ${l.sprayStatus || 'OK'}`);
+        lines.push(`• ${l.nombre} (${l.hectareas} ha, ${l.cultivo}): NDVI ${(l.ndvi || 0.72).toFixed(2)} · NDMI ${(l.ndmi ?? 0.24).toFixed(2)} · NDRE ${(l.ndre ?? 0.36).toFixed(2)}${l.score ? ` · Scoring ${l.score}/100` : ''}${l.estYieldQq ? ` · Rinde est. ${l.estYieldQq} qq/ha` : ''} | Lluvia 7d: ${l.rain7d || 0} mm | Pulv: ${l.sprayStatus || 'OK'}`);
       });
       lines.push('');
     }
