@@ -1,53 +1,203 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Términos, Condiciones y Privacidad Cero-Logs — CampoIA</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://vps-6064485-x.dattaweb.com; base-uri 'self'; object-src 'none'">
+<title>Términos de Uso y Política de Privacidad — CampoIA Argentina</title>
+<meta name="description" content="Términos de uso y política de privacidad cero-logs de CampoIA, gestor agropecuario con inteligencia artificial desarrollado por LABStudio.pna en Argentina.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://labstudiopna.github.io/CampoIA/terminos.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#3B5628">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="campo-design.css">
+<meta name="theme-color" content="#1A2911">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#3F7D20;--heading:#1D3514;--amber:#C8921F;
+  --border:#DCE4D6;--text:#172213;--mid:#465341;--dim:#768470;
+  --bg-page:#F7F8F5;--surface:#FFFFFF;--surface-2:#EFF2EB;
+  --sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+[data-theme="dark"]{
+  --border:rgba(255,255,255,.12);--text:#E7EFE4;--mid:#A4B69D;--dim:#73876C;
+  --heading:#F2F7F0;--bg-page:#0B1209;--surface:#131E10;--surface-2:#192815;
+}
+body{font-family:var(--sans);color:var(--text);background:var(--bg-page);line-height:1.7;transition:background .2s,color .2s}
+header{position:sticky;top:0;z-index:100;background:var(--bg-page);border-bottom:1px solid var(--border);padding:0 24px}
+.nav{max-width:900px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:'Playfair Display',serif;font-weight:800;font-size:20px;color:var(--heading);text-decoration:none}
+.logo img{width:28px;height:28px;border-radius:7px}
+.logo em{font-style:normal;color:var(--brand)}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{color:var(--mid);text-decoration:none;font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--heading)}
+#theme-toggle{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+.container{max-width:800px;margin:0 auto;padding:60px 24px 100px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--heading);margin-bottom:8px}
+.subtitulo{color:var(--dim);font-size:14px;margin-bottom:44px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:44px}
+.toc h3{font-size:13px;color:var(--heading);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.toc ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.toc a{color:var(--mid);text-decoration:none;font-size:14px}
+.toc a:hover{color:var(--brand)}
+section{margin-bottom:42px;scroll-margin-top:80px}
+h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--heading);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+h3{font-size:16px;font-weight:700;color:var(--heading);margin:18px 0 8px}
+p{color:var(--mid);margin-bottom:14px;font-size:15px}
+ul,ol{color:var(--mid);margin:0 0 14px 22px;font-size:15px}
+li{margin-bottom:6px}
+strong{color:var(--text);font-weight:600}
+.highlight{background:var(--surface);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:16px 20px;margin:16px 0}
+.highlight p{margin:0;color:var(--text);font-size:14px}
+.warning{background:rgba(200,146,31,.10);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:16px 20px;margin:16px 0}
+.warning p{margin:0;color:var(--text);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;background:var(--surface)}
+th{background:var(--surface-2);color:var(--heading);text-align:left;padding:10px 12px;border:1px solid var(--border)}
+td{padding:10px 12px;border:1px solid var(--border);color:var(--mid)}
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--dim);font-size:13px}
+footer a{color:var(--brand);text-decoration:none}
+@media(max-width:640px){.container{padding:40px 16px 60px}.nav-links a:not(.keep){display:none}}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <nav class="nav-bar">
-    <a href="index.html" class="brand-link">
-      <img src="icon-192.png" alt="CampoIA">
-      <span class="brand-wordmark">Campo<em>IA</em></span>
-    </a>
-    <div class="nav-actions">
-      <a href="index.html" class="btn btn-outline nav-cta">← Inicio</a>
-      <a href="agente-campo.html" class="btn btn-primary nav-cta">Abrir PWA →</a>
-    </div>
-  </nav>
-</header>
-
-<main class="container" style="padding-top:112px;padding-bottom:80px;max-width:860px;">
-  <span class="eyebrow">LABStudio.pna · Paraná, Entre Ríos, Argentina</span>
-  <h1 class="display-title" style="font-size:clamp(30px,3.8vw,44px);">Términos de Uso y Privacidad Cero-Logs</h1>
-  <p style="color:var(--text-muted);margin-bottom:32px;">Última actualización: Diciembre 2026</p>
-
-  <div class="glass-card" style="padding:32px;display:flex;flex-direction:column;gap:20px;color:var(--text-secondary);">
-    <div>
-      <h2 style="font-size:20px;margin-bottom:8px;">1. Arquitectura Privacidad Cero-Logs</h2>
-      <p>CampoIA procesa tus documentos PDF (Liquidaciones Primarias de Granos, Cartas de Porte, contratos rurales) localmente en tu navegador. Los datos de tus lotes, rodeos RFID, vencimientos SENASA, maquinaria y logo de informes se almacenan exclusivamente en el <code>localStorage</code> de tu dispositivo para permitir trabajo 100% offline. Las consultas enviadas al proxy de IA de LABStudio.pna se transmiten cifradas en memoria a la API de Anthropic y nunca se guardan en bases de datos ni se utilizan para entrenar modelos.</p>
-    </div>
-    <div>
-      <h2 style="font-size:20px;margin-bottom:8px;">2. Naturaleza Informativa y Asistencia Profesional</h2>
-      <p>CampoIA es una herramienta de apoyo agronómico, comercial y administrativo. Los cálculos de granos, estimaciones NDVI satelitales, ventanas de pulverización (Open-Meteo) y borradores o auditorías de contratos rurales (Ley 13.246) no sustituyen el criterio profesional de un ingeniero agrónomo matriculado, contador público, corredor de granos ni abogado agrarista.</p>
-    </div>
-    <div>
-      <h2 style="font-size:20px;margin-bottom:8px;">3. Suscripción, Prueba Gratuita y Cobros</h2>
-      <p>Al ingresar con Google accedés a una prueba gratuita de 5 días sin tarjeta (hasta 50 consultas IA). La suscripción paga (Plan Productor Pro USD 89/mes o Pack Campaña USD 490 por 6 meses) se cobra en pesos argentinos al tipo de cambio Dólar Oficial venta del día mediante Mercado Pago, sin renovación forzada oculta y con cancelación libre.</p>
-    </div>
-    <div>
-      <h2 style="font-size:20px;margin-bottom:8px;">4. Contacto y Soporte</h2>
-      <p>LABStudio.pna — Paraná, Entre Ríos, Argentina. Soporte directo vía WhatsApp: <a href="https://wa.me/5493435344597" style="color:var(--accent-bright);text-decoration:underline;">+54 9 3435 344597</a>.</p>
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><img src="icon.svg" alt="CampoIA">Campo<em>IA</em></a>
+    <div class="nav-links">
+      <a href="index.html">← Inicio</a>
+      <a href="guia-completa.html">Guía Completa</a>
+      <a href="agente-campo.html" class="keep">Abrir App</a>
+      <button id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
     </div>
   </div>
-</main>
+</header>
+
+<div class="container">
+  <h1>Términos de Uso y Política de Privacidad</h1>
+  <p class="subtitulo">Última actualización: diciembre de 2026</p>
+
+  <div class="toc">
+    <h3>Contenido</h3>
+    <ul>
+      <li><a href="#que-es">1. Qué es CampoIA</a></li>
+      <li><a href="#como-funciona">2. Cómo funciona técnicamente (arquitectura cero-logs)</a></li>
+      <li><a href="#privacidad">3. Privacidad y tratamiento de datos</a></li>
+      <li><a href="#cuenta">4. Tu cuenta</a></li>
+      <li><a href="#cupo">5. Clave personal de acceso y cupo de uso</a></li>
+      <li><a href="#responsabilidad">6. Responsabilidad agronómica, fiscal y legal</a></li>
+      <li><a href="#planes">7. Planes y pagos</a></li>
+      <li><a href="#uso-aceptable">8. Uso aceptable</a></li>
+      <li><a href="#cambios">9. Cambios a este documento</a></li>
+      <li><a href="#contacto">10. Contacto</a></li>
+    </ul>
+  </div>
+
+  <section id="que-es">
+    <h2>1. Qué es CampoIA</h2>
+    <p>CampoIA es una aplicación web progresiva (PWA) desarrollada por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina) que utiliza inteligencia artificial e información satelital/climática para asistir a productores, ingenieros agrónomos y administradores rurales en gestión de lotes NDVI, análisis de Liquidaciones Primarias de Granos (LPG), contratos de arrendamiento rural, hacienda SENASA, maquinaria e informes ejecutivos.</p>
+    <p>CampoIA es una <strong>herramienta de asistencia técnica</strong>; no reemplaza la prescripción de un ingeniero agrónomo matriculado, el asesoramiento jurídico de un abogado ni el control fiscal de un contador.</p>
+  </section>
+
+  <section id="como-funciona">
+    <h2>2. Cómo funciona técnicamente</h2>
+    <h3>2.1 Análisis de documentos, satélite e IA</h3>
+    <p>Cuando subís una LPG, un contrato de arrendamiento o realizás una consulta técnica, la solicitud viaja cifrada por HTTPS a través del <strong>proxy privado de CampoIA</strong> hacia la API comercial de IA con <strong>almacenamiento de ejecuciones y registros desactivado</strong>. Tus archivos nunca se guardan en disco ni se utilizan para entrenar modelos.</p>
+    <h3>2.2 Almacenamiento local en tu dispositivo</h3>
+    <p>Tus lotes, liquidaciones, contratos, rodeos y maquinaria se almacenan localmente en tu navegador, permitiendo consulta offline en el campo y exportación manual de respaldos cuando lo desees.</p>
+    <h3>2.3 Cuenta de usuario</h3>
+    <p>El acceso se realiza mediante «Iniciar sesión con Google», registrando únicamente los datos mínimos de suscripción detallados en la sección 3.</p>
+    <div class="highlight">
+      <p><strong>En resumen:</strong> tus liquidaciones de granos, contratos, hacienda y lotes permanecen en tu dispositivo. LABStudio solo registra tu email, nombre, plan, fecha de vencimiento y contador de consultas.</p>
+    </div>
+  </section>
+
+  <section id="privacidad">
+    <h2>3. Privacidad y tratamiento de datos</h2>
+    <h3>3.1 Qué datos recolecta LABStudio</h3>
+    <table>
+      <tr><th>Dato</th><th>Para qué</th><th>Dónde se guarda</th></tr>
+      <tr><td>Email y nombre (cuenta Google)</td><td>Identificarte y asociar tu plan</td><td>Base de datos de LABStudio</td></tr>
+      <tr><td>Fecha de alta y último ingreso</td><td>Soporte y control de servicio</td><td>Base de datos de LABStudio</td></tr>
+      <tr><td>Plan, vencimiento, clave y cupo</td><td>Habilitar acceso y controlar consultas mensuales</td><td>Base de datos de LABStudio</td></tr>
+    </table>
+    <h3>3.2 Qué datos NO recolecta LABStudio</h3>
+    <ul>
+      <li>Liquidaciones Primarias de Granos, Cartas de Porte, contratos rurales ni precios privados</li>
+      <li>Stock de hacienda, caravanas RFID ni datos de establecimientos o clientes</li>
+      <li>Contraseñas de Google ni datos de tarjetas (los cobros se realizan en Mercado Pago)</li>
+    </ul>
+    <h3>3.3 Terceros que procesan consultas</h3>
+    <ul>
+      <li><strong>Proveedor de IA (Anthropic Claude API):</strong> procesa la consulta bajo políticas comerciales de no entrenamiento.</li>
+      <li><strong>Servicios satelitales y meteorológicos:</strong> reciben únicamente las coordenadas de consulta del lote para devolver NDVI y pronóstico.</li>
+    </ul>
+    <h3>3.4 Tus derechos</h3>
+    <p>Conforme a la Ley 25.326 de Protección de Datos Personales, podés solicitar la rectificación o eliminación de tu cuenta y datos asociados escribiendo a los canales de la sección 10.</p>
+  </section>
+
+  <section id="cuenta">
+    <h2>4. Tu cuenta</h2>
+    <p>El acceso se gestiona con tu cuenta de Google. LABStudio nunca accede a tu contraseña de Google. Sos responsable de mantener seguro el dispositivo desde el cual operás.</p>
+  </section>
+
+  <section id="cupo">
+    <h2>5. Clave personal de acceso y cupo de uso</h2>
+    <p>La IA y los servicios satelitales están incluidos en tu acceso sin requerir API keys externas. Cada cuenta dispone de <strong>50 consultas IA durante la prueba de 5 días</strong> y <strong>1.000 consultas IA mensuales</strong> en el Plan Productor Pro.</p>
+  </section>
+
+  <section id="responsabilidad">
+    <h2>6. Responsabilidad agronómica, fiscal y legal</h2>
+    <div class="warning">
+      <p><strong>Importante:</strong> las estimaciones de NDVI, ventanas climáticas, cálculos de LPG, análisis de contratos y recordatorios SENASA son orientativos y pueden contener variaciones o errores de lectura. Toda decisión productiva, aplicación fitosanitaria, firma contractual o presentación oficial debe ser verificada por el profesional correspondiente.</p>
+    </div>
+    <p>LABStudio no responde por pérdidas de cosecha, desvíos climáticos, sanciones sanitarias o decisiones comerciales tomadas sin validación técnica profesional.</p>
+  </section>
+
+  <section id="planes">
+    <h2>7. Planes y pagos</h2>
+    <p>CampoIA ofrece una <strong>Prueba Gratuita de 5 días corridos</strong> (50 consultas IA, sin tarjeta), un <strong>Plan Productor Pro de USD 89/mes</strong> y un <strong>Plan Semestral de USD 490 cada 6 meses</strong> (USD 81,6/mes), abonables en pesos argentinos al Dólar Oficial del día a través de Mercado Pago.</p>
+    <p>No aplicamos débito automático sorpresa: si renovás antes del vencimiento, los días se acumulan; si pausás, tus datos locales quedan intactos.</p>
+  </section>
+
+  <section id="uso-aceptable">
+    <h2>8. Uso aceptable</h2>
+    <ul>
+      <li>No emplear la herramienta para fines ilícitos o fraudulentos</li>
+      <li>No intentar vulnerar la seguridad ni abusar de los cupos automatizados</li>
+      <li>No revender ni redistribuir el acceso de tu cuenta sin autorización de LABStudio</li>
+    </ul>
+  </section>
+
+  <section id="cambios">
+    <h2>9. Cambios a este documento</h2>
+    <p>Podemos actualizar estos términos para reflejar mejoras técnicas o cambios normativos. El uso continuado de CampoIA implica la aceptación de la versión vigente.</p>
+  </section>
+
+  <section id="contacto">
+    <h2>10. Contacto</h2>
+    <ul>
+      <li>Email: <a href="mailto:labstudio.pna@gmail.com" style="color:var(--brand)">labstudio.pna@gmail.com</a></li>
+      <li>WhatsApp: <a href="https://wa.me/5493435344597" style="color:var(--brand)">+54 9 3435 344597</a></li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <p>CampoIA — Desarrollado por <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">LABStudio.pna</a> · Paraná, Entre Ríos, Argentina</p>
+</footer>
+
+<script>
+  function applyTheme(t){if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');const b=document.getElementById('theme-toggle');if(b)b.textContent=t==='dark'?'☀️':'🌙';}
+  function toggleTheme(){const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem('campoia_guide_theme',n);applyTheme(n);}
+  document.addEventListener('DOMContentLoaded',()=>applyTheme(localStorage.getItem('campoia_guide_theme')||'light'));
+</script>
+<script src="tracker.js" defer></script>
+<script src="bot-widget.js" defer></script>
 </body>
 </html>
