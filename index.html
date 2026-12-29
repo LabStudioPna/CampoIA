@@ -312,7 +312,7 @@
 
           <div style="margin-top:auto; padding-top:8px; display:flex; flex-direction:column; gap:10px;">
             <a id="hookLaunchBtn" href="agente-campo.html?lat=-31.765&lng=-60.455&zona=Paran%C3%A1" class="btn btn-primary" style="width:100%;">
-              Abrir este lote en CampoIA (NDVI histórico + Informe PDF) →
+              Abrir este lote en CampoIA (NDVI/NDMI/NDRE + Prescripción + EUDR) →
             </a>
             <small style="text-align:center;color:var(--text-muted);font-size:12.5px;">
               Sin tarjetas · Sin API keys · Funciona offline como app en tu celular
@@ -343,12 +343,12 @@
             </div>
             <span class="module-num">01 / SATÉLITE + CLIMA</span>
           </div>
-          <h3>Lotes, NDVI Sentinel-2 y Clima 7 días</h3>
-          <p>Dibujá tus polígonos sobre imagen satelital, seguí la curva NDVI del cultivo y decidí cuándo pulverizar con pronóstico gratis de Open-Meteo.</p>
+          <h3>Lotes, Sentinel-2 Multiespectral, Scoring y EUDR</h3>
+          <p>Dibujá tus polígonos sobre imagen satelital, seguí NDVI/NDMI/NDRE contra la campaña anterior, armá prescripciones variables, detectá siniestros y exportá polígonos EUDR.</p>
           <ul class="module-list">
-            <li>Proxy satelital Copernicus integrado (0 claves)</li>
-            <li>Lluvia 7 días en mm + semáforo de pulverización</li>
-            <li>Cálculo automático de hectáreas y carga EV/ha</li>
+            <li>Índices NDVI, NDMI (agua) y NDRE (nitrógeno) vía Copernicus (0 claves)</li>
+            <li>Prescripción variable 3 zonas (CSV/GeoJSON) + Scoring 0–100 y rinde</li>
+            <li>Lluvia 7 días, semáforo de pulverización y chequeo EUDR 2020</li>
           </ul>
         </article>
 
@@ -423,14 +423,48 @@
             </div>
             <span class="module-num">06 / REPORTES CLIENTE</span>
           </div>
-          <h3>Informes PDF con Logo del Agrónomo</h3>
-          <p>Armá un reporte ejecutivo con tu logo, matrícula, NDVI, lluvia 7 días, granos y hacienda en 1 clic, y mandalo directo al WhatsApp del cliente.</p>
+          <h3>Informes PDF con Logo, Scoring y EUDR</h3>
+          <p>Armá un reporte ejecutivo con tu logo, matrícula, NDVI/NDMI/NDRE, Scoring 0–100, rinde estimado, granos y hacienda en 1 clic, listo para WhatsApp.</p>
           <ul class="module-list">
             <li>Membrete y logo propio del estudio o ingeniero</li>
-            <li>Exportación PDF profesional instantánea</li>
+            <li>Evidencia satelital para bancos, seguros y dueños</li>
             <li>Resumen listo para compartir por WhatsApp</li>
           </ul>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUEVA INTELIGENCIA SATELITAL SENTINEL-2 MULTIESPECTRAL -->
+  <section class="section ambient-stage" id="sentinel2-inteligencia">
+    <div class="ambient-orb ambient-orb--green" style="top:-80px; right:10%;"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">🛰️ Nuevo · Inteligencia Satelital Sentinel-2 (10–20 m · Copernicus)</span>
+        <h2 class="section-title">Mucho más que un mapa verde: qué es y qué podés hacer con Sentinel-2 en CampoIA</h2>
+        <p class="section-lead">
+          Aprovechamos las bandas multiespectrales de alta resolución y revisita frecuente del satélite europeo <strong>Sentinel-2 L2A</strong> para convertir cada polígono de tu campo en alertas agronómicas tempranas, prescripciones variables, evidencia de siniestros y trazabilidad EUDR — sin configurar ninguna clave técnica.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="glass-card pillar-card">
+          <h3>🌱 AgTech, Alertas y Prescripción Variable</h3>
+          <p>Medí <strong>NDVI</strong> (vigor), <strong>NDMI</strong> (estrés hídrico antes de que caiga la hoja) y <strong>NDRE</strong> (nitrógeno en cultivos cerrados). Compará la campaña actual contra la anterior, detectá zonas rezagadas por compactación o plagas, pedile diagnóstico a la IA y descargá la ambientación en <strong>3 zonas (CSV y GeoJSON)</strong>.</p>
+        </div>
+        <div class="glass-card pillar-card">
+          <h3>🛡️ Seguros, Siniestros, Rinde y Scoring</h3>
+          <p>Obtené un <strong>Scoring satelital de lote (0–100)</strong>, verificación objetiva de siembra y <strong>rinde orientativo en qq/ha</strong> según cultivo. El detector cruza quiebres de NDVI y agua para documentar sequía, granizo o anegamiento y volcar la evidencia directo a tu <strong>Informe PDF</strong> para bancos o aseguradoras.</p>
+        </div>
+        <div class="glass-card pillar-card">
+          <h3>🌍 ESG, Carbono y Cumplimiento EUDR 2020</h3>
+          <p>Chequeá la serie histórica satelital desde <strong>2020 hasta hoy</strong> para validar continuidad agrícola libre de desmonte (corte 31/12/2020 de la UE para soja y carne), estimá captura orientativa de carbono (<strong>tCO₂e/ha</strong>) y descargá en 1 clic el <strong>polígono oficial EUDR <code>.geojson</code> (WGS84)</strong>.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px;">
+        <a href="agente-campo.html" class="btn btn-primary">🛰️ Probar Inteligencia Sentinel-2 en tu lote →</a>
+        <a href="guia-completa.html#sentinel2" class="btn btn-outline">📚 Ver guía detallada paso a paso</a>
       </div>
     </div>
   </section>

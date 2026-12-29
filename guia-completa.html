@@ -201,8 +201,8 @@
       <nav class="top-links" aria-label="Navegación de la guía">
         <a href="#roadmap">Roadmap 5 días</a>
         <a href="#pestanas">Las 6 pestañas</a>
+        <a href="#sentinel2">Sentinel-2 IA</a>
         <a href="#prompts">Prompts IA</a>
-        <a href="#planes">Planes</a>
         <a href="#faq">Ayuda</a>
       </nav>
       <div class="top-actions">
@@ -217,15 +217,15 @@
     <div class="hero-inner">
       <span class="hero-eyebrow">Manual Oficial · CampoIA Argentina</span>
       <h1>Guía Completa y Roadmap para Dominar CampoIA desde Cero</h1>
-      <p>Aprendé a monitorear lotes con NDVI Sentinel-2 y clima de 7 días, controlar liquidaciones de granos (LPG), revisar contratos de arrendamiento rural, gestionar hacienda SENASA y exportar informes PDF con tu logo.</p>
+      <p>Aprendé a usar la inteligencia satelital Sentinel-2 (NDVI, NDMI, NDRE, prescripción variable, scoring/siniestros y EUDR 2020), controlar liquidaciones de granos (LPG), revisar contratos rurales, gestionar hacienda SENASA y exportar informes PDF con tu logo.</p>
       <div class="search-wrap">
         <span class="search-ico">🔍</span>
-        <input type="search" class="search-input" placeholder="Buscar en la guía (ej: NDVI, LPG, retenciones, arrendamiento, RFID, SENASA, Modo Sol...)" oninput="filtrarGuia(this.value)" aria-label="Buscar en la guía">
+        <input type="search" class="search-input" placeholder="Buscar en la guía (ej: NDVI, NDMI, NDRE, prescripción, scoring, EUDR, GeoJSON, LPG, SENASA...)" oninput="filtrarGuia(this.value)" aria-label="Buscar en la guía">
       </div>
       <div class="hero-ctas">
         <a href="agente-campo.html" class="btn btn-hero-gold">🌾 Abrir CampoIA (5 días gratis)</a>
-        <a href="#roadmap" class="btn btn-hero-ghost">🗺️ Empezar Roadmap de 5 días</a>
-        <a href="index.html" class="btn btn-hero-ghost">← Volver al inicio</a>
+        <a href="#sentinel2" class="btn btn-hero-ghost">🛰️ Qué es Sentinel-2 en CampoIA</a>
+        <a href="#roadmap" class="btn btn-hero-ghost">🗺️ Roadmap de 5 días</a>
       </div>
     </div>
   </section>
@@ -238,11 +238,12 @@
         <li><a href="#primer-acceso">2. Primer acceso (1 min)</a></li>
         <li><a href="#roadmap">3. Roadmap en 5 días</a></li>
         <li><a href="#pestanas">4. Las 6 pestañas</a></li>
-        <li><a href="#pwa-campo">5. PWA Offline + Modo Sol</a></li>
-        <li><a href="#prompts">6. Prompts agronómicos</a></li>
-        <li><a href="#planes">7. Planes y Mercado Pago</a></li>
-        <li><a href="#faq">8. ¿Qué hago si...?</a></li>
-        <li><a href="#glosario">9. Glosario agropecuario</a></li>
+        <li><a href="#sentinel2">5. 🛰️ Sentinel-2: qué es y qué hacer</a></li>
+        <li><a href="#pwa-campo">6. PWA Offline + Modo Sol</a></li>
+        <li><a href="#prompts">7. Prompts agronómicos</a></li>
+        <li><a href="#planes">8. Planes y Mercado Pago</a></li>
+        <li><a href="#faq">9. ¿Qué hago si...?</a></li>
+        <li><a href="#glosario">10. Glosario agropecuario</a></li>
       </ul>
       <div class="sidebar-progress">
         <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--text);">
@@ -434,12 +435,51 @@
           <div class="tab-guide-card">
             <span class="tab-pill">6. Informes PDF</span>
             <h3>Reportes ejecutivos con tu marca</h3>
-            <p>Consolidá lotes, NDVI, clima, granos y hacienda en un informe profesional con tu logo y matrícula.</p>
+            <p>Consolidá lotes, NDVI/NDMI/NDRE, Scoring 0–100, rinde estimado, EUDR, clima, granos y hacienda en un informe profesional con tu logo y matrícula.</p>
             <ul>
-              <li>Exportación en 1 clic a PDF limpio.</li>
-              <li>Resumen ejecutivo listo para enviar por WhatsApp al dueño o inversor.</li>
+              <li>Exportación en 1 clic a PDF limpio para bancos, aseguradoras o dueños.</li>
+              <li>Resumen ejecutivo listo para enviar por WhatsApp.</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section id="sentinel2" class="searchable-sec">
+        <span class="sec-eyebrow">🛰️ Innovación satelital · Copernicus Sentinel-2 L2A (10–20 m)</span>
+        <h2>Inteligencia Satelital Sentinel-2: qué es y qué podés hacer en CampoIA</h2>
+        <p class="lead-p"><strong>¿Qué es?</strong> Sentinel-2 es la constelación satelital europea de observación terrestre (programa Copernicus) con bandas multiespectrales de 10 a 20 metros de resolución y revisita frecuente. CampoIA se conecta automáticamente mediante proxy seguro — sin que necesites crear cuentas ni pagar claves — y transforma cada polígono de tu campo en diagnósticos accionables.</p>
+
+        <h3>1. Los 3 índices espectrales en vivo (y cómo leer cada uno)</h3>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table>
+            <thead>
+              <tr><th>Índice</th><th>Bandas Sentinel-2</th><th>Qué mide</th><th>Para qué decisión te sirve</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>NDVI</strong> (Vigor)</td><td><code>B08</code> y <code>B04</code> (10 m)</td><td>Vigor y densidad de biomasa verde del cultivo.</td><td>Seguir evolución de la campaña, comparar contra el año pasado y estimar rinde orientativo.</td></tr>
+              <tr><td><strong>NDMI</strong> (Agua)</td><td><code>B08</code> y <code>B11</code> (20 m)</td><td>Contenido de humedad foliar y estrés hídrico.</td><td>Detectar sequía o anegamiento en bajos <strong>antes</strong> de que el cultivo amarillee o caiga el NDVI.</td></tr>
+              <tr><td><strong>NDRE</strong> (Nitrógeno)</td><td><code>B08</code> y <code>B05</code> (20 m)</td><td>Clorofila y estado nutricional en canopeos cerrados.</td><td>Guiar refertilización nitrogenada en maíz y trigo cuando el NDVI ya se saturó (&gt;0.75).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Qué podés hacer en las 3 sub-vistas de Inteligencia Sentinel-2 (Tab 1)</h3>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🌱 Alertas &amp; Prescripción</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">Superponé la <strong>Campaña Actual vs. Campaña Anterior</strong>, detectá lotes desparejos por dispersión interna (<code>p90 − p10</code> y <code>σ</code>), pedile un <strong>diagnóstico IA en 1 clic</strong> y descargá la ambientación en <strong>3 zonas (Alta / Media / Baja)</strong> en formato <strong>CSV</strong> o <strong>GeoJSON</strong> para fertilización/riego variable.</p>
+          </div>
+          <div class="card">
+            <h3>🛡️ Siniestros, Rinde &amp; Scoring</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">Calculá automáticamente el <strong>Scoring del lote (0–100)</strong>, el <strong>rinde orientativo en qq/ha</strong> según cultivo, la verificación de siembra activa y un <strong>detector de siniestros</strong> (sequía, granizo o anegamiento). Con un clic llevás toda la evidencia al <strong>Informe PDF</strong> para bancos o aseguradoras.</p>
+          </div>
+          <div class="card">
+            <h3>🌍 ESG, Carbono &amp; EUDR 2020</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">Auditá la serie anual del lote desde <strong>2020 hasta hoy</strong> para validar continuidad agrícola libre de desmonte (Reglamento UE EUDR post 31/12/2020), obtené una estimación orientativa de biomasa/carbono (<code>tCO₂e/ha</code>) y descargá el <strong>polígono oficial EUDR <code>.geojson</code> (WGS84)</strong>.</p>
+          </div>
+        </div>
+        <div class="callout callout-green">
+          <strong>Tip práctico:</strong> si trabajás con acopios o frigoríficos exportadores que te piden la geolocalización EUDR de tus lotes, simplemente dibujá el lote en Tab 1, abrí la sub-vista <strong>🌍 ESG, Carbono &amp; EUDR</strong> y tocá <strong>Descargar Polígono Oficial EUDR (.geojson)</strong>.
         </div>
       </section>
 
@@ -502,8 +542,8 @@
           <table>
             <thead><tr><th>Plan</th><th>Valor</th><th>Incluye</th></tr></thead>
             <tbody>
-              <tr><td><strong>Prueba Gratuita</strong></td><td>USD 0 / 5 días</td><td>6 pestañas completas, 50 consultas IA, NDVI + Clima 7 días, PWA offline e informes PDF.</td></tr>
-              <tr><td><strong>Plan Productor Pro</strong></td><td>USD 89 / mes</td><td>1.000 consultas IA mensuales (0 API keys), satélite, LPG, contratos, hacienda, maquinaria y soporte WhatsApp.</td></tr>
+              <tr><td><strong>Prueba Gratuita</strong></td><td>USD 0 / 5 días</td><td>6 pestañas completas, 50 consultas IA, Sentinel-2 multiespectral + Clima 7 días, PWA offline e informes PDF.</td></tr>
+              <tr><td><strong>Plan Productor Pro</strong></td><td>USD 89 / mes</td><td>1.000 consultas IA mensuales (0 API keys), satélite Sentinel-2 completo, LPG, contratos, hacienda, maquinaria y soporte WhatsApp.</td></tr>
               <tr><td><strong>Plan Semestral Pro</strong></td><td>USD 490 / 6 meses</td><td>Equivale a USD 81,6/mes (ahorrás USD 44), acceso completo por 180 días corridos.</td></tr>
             </tbody>
           </table>
@@ -516,21 +556,27 @@
       <section id="faq" class="searchable-sec">
         <span class="sec-eyebrow">Resolución rápida</span>
         <h2>🛠️ ¿Qué hago si...? (Respuestas rápidas)</h2>
-        <details class="faq"><summary>¿Necesito API keys de Anthropic o Copernicus para el satélite?</summary><p>No. Toda la inteligencia artificial y las consultas satelitales/climáticas vienen integradas con tu inicio de sesión con Google.</p></details>
+        <details class="faq"><summary>¿Necesito API keys de Anthropic o Copernicus para el satélite?</summary><p>No. Toda la inteligencia artificial y las consultas satelitales Sentinel-2 (NDVI, NDMI, NDRE y serie histórica EUDR) vienen integradas con tu inicio de sesión con Google.</p></details>
+        <details class="faq"><summary>¿Cuándo miro NDMI o NDRE en vez de NDVI?</summary><p>Usá <strong>NDMI</strong> para detectar falta de agua o anegamiento temprano (baja antes que el NDVI) y <strong>NDRE</strong> cuando el maíz o el trigo ya cubrieron todo el surco y querés evaluar nitrógeno/clorofila sin saturación.</p></details>
+        <details class="faq"><summary>¿Para qué sirve el archivo EUDR <code>.geojson</code> que descarga CampoIA?</summary><p>El Reglamento Europeo contra la Deforestación (EUDR) exige a exportadores de soja y carne presentar el polígono georreferenciado WGS84 de cada parcela verificando que no hubo desmonte posterior al 31/12/2020. CampoIA genera ese archivo RFC 7946 en 1 clic.</p></details>
         <details class="faq"><summary>¿Qué pasa si recorro un lote sin señal 4G?</summary><p>Podés consultar tus datos guardados, cargar notas de lote, revisar hacienda y maquinaria offline en la PWA; cuando recuperás señal hacés las consultas IA y sincronizás satélite/clima.</p></details>
         <details class="faq"><summary>¿Mis LPGs y contratos quedan guardados en servidores externos?</summary><p>No. El proxy de IA opera en modo cero-logs (no almacena documentos ni entrena modelos con tus datos). Tu información vive localmente en tu navegador.</p></details>
-        <details class="faq"><summary>¿Sirve para estudios agronómicos con varios clientes?</summary><p>Sí. Podés organizar múltiples establecimientos y exportar reportes ejecutivos en PDF con tu logo y matrícula profesional para cada productor.</p></details>
-        <details class="faq"><summary>¿Reemplaza al ingeniero agrónomo o al asesor contable/legal?</summary><p>No. CampoIA es una herramienta de asistencia y control rápido; las prescripciones agronómicas, firmas legales y liquidaciones fiscales definitivas deben ser validadas por el profesional matriculado.</p></details>
+        <details class="faq"><summary>¿Sirve para estudios agronómicos con varios clientes?</summary><p>Sí. Podés organizar múltiples establecimientos y exportar reportes ejecutivos en PDF con tu logo, matrícula, Scoring satelital y estado EUDR para cada productor.</p></details>
+        <details class="faq"><summary>¿Reemplaza al ingeniero agrónomo o al perito de seguros?</summary><p>No. CampoIA acelera el diagnóstico satelital, las prescripciones y la evidencia preliminar; toda aplicación fitosanitaria, peritaje formal, firma legal o certificación EUDR definitiva debe ser validada por el profesional habilitado.</p></details>
       </section>
 
       <section id="glosario" class="searchable-sec">
         <span class="sec-eyebrow">Vocabulario del rubro</span>
-        <h2>📚 Glosario agropecuario rápido</h2>
+        <h2>📚 Glosario agropecuario y satelital rápido</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Término</th><th>Significado práctico dentro de CampoIA</th></tr></thead>
             <tbody>
-              <tr><td><strong>NDVI (Sentinel-2)</strong></td><td>Índice de Vegetación de Diferencia Normalizada que mide el vigor del cultivo mediante imágenes satelitales para detectar zonas con estrés.</td></tr>
+              <tr><td><strong>NDVI (Sentinel-2)</strong></td><td>Índice de Vegetación de Diferencia Normalizada (10 m) que mide el vigor del cultivo para seguir la campaña y detectar zonas rezagadas.</td></tr>
+              <tr><td><strong>NDMI (Humedad)</strong></td><td>Índice de Humedad Diferencia Normalizada (banda infrarroja SWIR <code>B11</code>) que anticipa estrés hídrico por sequía o exceso de agua.</td></tr>
+              <tr><td><strong>NDRE (Clorofila / N)</strong></td><td>Índice Red-Edge (banda <code>B05</code>) que evalúa nivel de nitrógeno en cultivos densos donde el NDVI ya se satura.</td></tr>
+              <tr><td><strong>Scoring Satelital (0–100)</strong></td><td>Puntaje sintético de salud y estabilidad del lote combinando vigor, humedad, homogeneidad interna y ausencia de caídas bruscas.</td></tr>
+              <tr><td><strong>EUDR 2020 / GeoJSON</strong></td><td>Normativa europea libre de deforestación post 31/12/2020 y archivo estándar WGS84 (RFC 7946) con los vértices del lote requerido por exportadores.</td></tr>
               <tr><td><strong>LPG / CPE</strong></td><td>Liquidación Primaria de Granos y Carta de Porte Electrónica; documentos base de comercialización y traslado de cereales y oleaginosas.</td></tr>
               <tr><td><strong>Ley 13.246</strong></td><td>Régimen legal argentino de arrendamientos y aparcerías rurales que fija plazos mínimos y reglas contractuales.</td></tr>
               <tr><td><strong>RENSPA / DTe</strong></td><td>Registro Nacional Sanitario de Productores Agropecuarios y Documento de Tránsito Electrónico emitidos ante SENASA.</td></tr>
