@@ -1,12 +1,13 @@
 /* CampoIA PWA Service Worker v3.0 — Offline-First Field Mode & Zero-Logs Privacy
    Caches static app shell for pickup-truck offline use; NEVER caches webhooks, AI responses, or auth tokens. */
-const CACHE_NAME = 'campoia-fisco-ws-v5';
+const CACHE_NAME = 'campoia-fisco-light-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './agente-campo.html',
   './fisco-style-mobile.css',
   './fisco-style-mobile.js',
+  './saas-gate.js',
   './guia-completa.html',
   './terminos.html',
   './campo-design.css',
