@@ -88,7 +88,7 @@
 
     document.body.appendChild(drawer);
 
-    const secondaryIds = ['netStatusPill', 'appThemeBtn', 'appInstallPwaBtn'];
+    const secondaryIds = ['netStatusPill', 'appThemeBtn'];
     const originalAnchor = toggle;
 
     function syncPlacement() {
