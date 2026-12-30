@@ -1,6 +1,6 @@
 /* CampoIA PWA Service Worker v3.0 — Offline-First Field Mode & Zero-Logs Privacy
    Caches static app shell for pickup-truck offline use; NEVER caches webhooks, AI responses, or auth tokens. */
-const CACHE_NAME = 'campoia-pwa-v3.0';
+const CACHE_NAME = 'campoia-pwa-v3.0-pwa-hardened-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS).catch(() => {}))
+      .then((cache) => Promise.allSettled(STATIC_ASSETS.map((u) => cache.add(u).catch(() => {}))).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
