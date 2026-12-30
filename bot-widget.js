@@ -46,8 +46,14 @@ window.addEventListener('beforeinstallprompt', (e) => {
       alert('CampoIA ya está instalada como aplicación en este dispositivo.');
       return;
     }
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
+    const pEvt = deferredPrompt || window.__labDeferredPrompt;
+    if (pEvt) {
+      pEvt.prompt();
+      try { await pEvt.userChoice; } catch (_) {}
+      deferredPrompt = null; window.__labDeferredPrompt = null;
+      return;
+    }
+    if (false) {
       try { await deferredPrompt.userChoice; } catch (_) {}
       deferredPrompt = null;
       return;
@@ -60,7 +66,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   };
 
   document.addEventListener('click', (e) => {
-    if (e.target && (e.target.id === 'landingInstallPwaBtn' || e.target.id === 'appInstallPwaBtn')) {
+    if (e.target && (e.target.closest('[data-install-pwa], #landingInstallPwaBtn, #appInstallPwaBtn'))) {
       window.campoTriggerPwaInstall();
     }
   });
