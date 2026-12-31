@@ -1136,7 +1136,15 @@
     const qInput = document.getElementById('mapQuickSearch');
     const qBtn = document.getElementById('btnMapQuickSearch');
     const statusEl = document.getElementById('mapLocatorStatus');
+    const togBtn = document.getElementById('btnToggleCascade');
+    const drawer = document.getElementById('mapLocatorDrawer');
     if (!provSel || !deptoSel || !citySel) return;
+
+    togBtn?.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      togBtn.setAttribute('aria-expanded', String(open));
+      togBtn.textContent = open ? '🗺️ Ocultar ▴' : '🗺️ Prov./Ciudad ▾';
+    });
 
     const GEOREF = 'https://apis.datos.gob.ar/georef/api';
     let locatorMarker = null;
@@ -1338,6 +1346,11 @@
       const cObj = currentCiudades.find((c) => c.nombre === cName);
       if (cObj && cObj.lat && cObj.lon) {
         flyToLocation(cObj.lat, cObj.lon, 13, `${cObj.nombre}, ${deptoSel.value}, ${provSel.value}`);
+        drawer?.classList.remove('open');
+        if (togBtn) {
+          togBtn.setAttribute('aria-expanded', 'false');
+          togBtn.textContent = `🗺️ ${cObj.nombre.slice(0, 14)} ▾`;
+        }
       }
     });
 

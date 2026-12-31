@@ -130,30 +130,35 @@
 
     <div class="grid-2-wide">
       <div class="card" style="display:flex;flex-direction:column;gap:14px;">
-        <!-- Buscador de Campo / Lote: GPS + Provincia / Departamento / Ciudad -->
+        <!-- Buscador compacto de Campo / Lote: GPS + búsqueda + desplegable Provincia/Depto/Ciudad -->
         <div class="map-locator-box" aria-label="Buscador de ubicación del lote o campo">
           <div class="map-locator-top">
-            <button type="button" class="btn btn-primary map-gps-btn" id="btnLocateGps" title="Centrar el mapa usando el GPS de tu celular o PC">
-              📍 Usar mi GPS
+            <button type="button" class="btn btn-primary map-gps-btn" id="btnLocateGps" title="Centrar el mapa usando tu GPS">
+              📍 GPS
             </button>
             <div class="map-search-wrap">
-              <input id="mapQuickSearch" type="text" placeholder="Buscar ciudad, paraje o Lat, Lon (ej: María Grande o -31.66, -59.90)" autocomplete="off">
+              <input id="mapQuickSearch" type="text" placeholder="Ciudad o Lat, Lon (ej: María Grande)" autocomplete="off">
               <button type="button" class="btn btn-outline map-go-btn" id="btnMapQuickSearch">Ir</button>
             </div>
+            <button type="button" class="map-toggle-btn" id="btnToggleCascade" aria-expanded="false" aria-controls="mapLocatorDrawer">
+              🗺️ Prov./Ciudad ▾
+            </button>
           </div>
-          <div class="map-locator-cascade">
-            <select id="locProvinciaSelect" aria-label="Seleccionar provincia">
-              <option value="">Provincia (Argentina)...</option>
-            </select>
-            <select id="locDeptoSelect" aria-label="Seleccionar departamento o partido" disabled>
-              <option value="">Departamento / Partido...</option>
-            </select>
-            <select id="locCiudadSelect" aria-label="Seleccionar ciudad o localidad" disabled>
-              <option value="">Ciudad / Localidad...</option>
-            </select>
-          </div>
-          <div class="map-locator-status" id="mapLocatorStatus">
-            Elegí Provincia → Departamento → Ciudad o tocá «📍 Usar mi GPS» para ir directo a tu campo sin arrastrar el mapa.
+          <div class="map-locator-drawer" id="mapLocatorDrawer">
+            <div class="map-locator-cascade">
+              <select id="locProvinciaSelect" aria-label="Seleccionar provincia">
+                <option value="">Provincia...</option>
+              </select>
+              <select id="locDeptoSelect" aria-label="Seleccionar departamento o partido" disabled>
+                <option value="">Depto / Partido...</option>
+              </select>
+              <select id="locCiudadSelect" aria-label="Seleccionar ciudad o localidad" disabled>
+                <option value="">Ciudad / Localidad...</option>
+              </select>
+            </div>
+            <div class="map-locator-status" id="mapLocatorStatus">
+              Elegí Provincia → Depto → Ciudad o buscá arriba.
+            </div>
           </div>
         </div>
 
