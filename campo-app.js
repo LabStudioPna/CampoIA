@@ -862,7 +862,7 @@
     const lot = lotes.find((l) => l.id === selectedLotId);
     const out = document.getElementById('satAiOutput');
     if (!lot) return;
-    out.textContent = '🤖 Analizando índices multiespectrales Sentinel-2 y clima del lote...';
+    out.textContent = 'Analizando índices multiespectrales Sentinel-2 y clima del lote...';
     const prompt = `Sos ingeniero agrónomo experto en teledetección Sentinel-2 en Argentina. Analizá este lote y dame 3 acciones concretas de manejo (recorrida, fertilización variable / riego y alertas):
 - Lote: ${lot.nombre} (${lot.hectareas} ha · Cultivo: ${lot.cultivo})
 - NDVI actual: ${(lot.ndvi || 0.72).toFixed(2)} | NDMI (humedad): ${(lot.ndmi || 0.22).toFixed(2)} | NDRE (clorofila/N): ${(lot.ndre || 0.34).toFixed(2)}
@@ -1540,7 +1540,7 @@
     const txt = document.getElementById('lpgPromptText').value.trim();
     if (!txt) return alert('Subí un PDF o pegá los datos de tu LPG / Carta de Porte.');
     const out = document.getElementById('lpgAiOutput');
-    out.textContent = '🤖 Auditando LPG / Carta de Porte con IA agronómica cero-logs...';
+    out.textContent = 'Auditando LPG / Carta de Porte con IA agronómica cero-logs...';
     out.textContent = await callCampoIA(
       txt,
       'Sos un corredor de granos e ingeniero agrónomo auditor de Liquidaciones Primarias de Granos (LPG) y Cartas de Porte Electrónicas (CPE) en Argentina. Detectá descuentos abusivos en comisión, paritaria, secada/humedad, zaranda y flete, calculá el impacto neto en USD/ARS y sugerí puntos concretos de negociación.'

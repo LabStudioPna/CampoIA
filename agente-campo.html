@@ -276,11 +276,11 @@
     <!-- SENTINEL-2 INTELIGENCIA SATELITAL (3 SUB-VISTAS: AGTECH · SEGUROS/SCORING · ESG/EUDR) -->
     <div class="card" style="margin-top:16px;" id="satIntelCard">
       <div class="card-title" style="flex-wrap:wrap;gap:10px;">
-        <span>🛰️ Inteligencia Sentinel-2 (10–20 m · Copernicus)</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M13 7 9 3 5 7l4 4" fill="var(--brand-bright)" fill-opacity="0.18"/><path d="m17 11 4 4-4 4-4-4" fill="var(--brand-bright)" fill-opacity="0.18"/><path d="m8 12 4 4 6-6-4-4Z" fill="var(--brand-bright)" fill-opacity="0.25"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/></svg>Inteligencia Sentinel-2 (10–20 m · Copernicus)</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;" id="satSubTabs" role="tablist">
-          <button type="button" class="btn btn-primary sat-sub-btn" data-sat-tab="agtech" style="min-height:34px;padding:0 14px;font-size:12.5px;">🌱 Alertas &amp; Prescripción</button>
-          <button type="button" class="btn btn-outline sat-sub-btn" data-sat-tab="scoring" style="min-height:34px;padding:0 14px;font-size:12.5px;">🛡️ Siniestros, Rinde &amp; Scoring</button>
-          <button type="button" class="btn btn-outline sat-sub-btn" data-sat-tab="eudr" style="min-height:34px;padding:0 14px;font-size:12.5px;">🌍 ESG, Carbono &amp; EUDR</button>
+          <button type="button" class="btn btn-primary sat-sub-btn" data-sat-tab="agtech" style="min-height:34px;padding:0 14px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M12 20v-9"/><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7z" fill="currentColor" fill-opacity="0.22"/><path d="M12 13c0-3.5-2.5-6-7-6 0 4.5 2.5 7 7 6z" fill="currentColor" fill-opacity="0.16"/></svg>Alertas &amp; Prescripción</button>
+          <button type="button" class="btn btn-outline sat-sub-btn" data-sat-tab="scoring" style="min-height:34px;padding:0 14px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.18"/><path d="m9 12 2 2 4-4"/></svg>Siniestros, Rinde &amp; Scoring</button>
+          <button type="button" class="btn btn-outline sat-sub-btn" data-sat-tab="eudr" style="min-height:34px;padding:0 14px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M2 12h20"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>ESG, Carbono &amp; EUDR</button>
         </div>
       </div>
 
@@ -297,9 +297,9 @@
               <span class="tabular badge badge-ok" id="satSpreadBadge">Δ —</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="btnSatAiDiag" style="min-height:38px;font-size:13px;">🤖 Diagnosticar zonas rezagadas con IA</button>
-              <button type="button" class="btn btn-outline" id="btnExportRxCsv" style="min-height:38px;font-size:13px;">⬇️ Prescripción CSV</button>
-              <button type="button" class="btn btn-outline" id="btnExportGeoJson" style="min-height:38px;font-size:13px;">⬇️ Polígono GeoJSON</button>
+              <button type="button" class="btn btn-primary" id="btnSatAiDiag" style="min-height:38px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" fill="currentColor" fill-opacity="0.28"/></svg>Diagnosticar zonas rezagadas con IA</button>
+              <button type="button" class="btn btn-outline" id="btnExportRxCsv" style="min-height:38px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Prescripción CSV</button>
+              <button type="button" class="btn btn-outline" id="btnExportGeoJson" style="min-height:38px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Polígono GeoJSON</button>
             </div>
             <div class="ai-output" id="satAiOutput" style="min-height:76px;font-size:13.5px;">Tocá «Diagnosticar zonas rezagadas con IA» para recibir recomendaciones agronómicas específicas según NDVI, NDMI, NDRE, heterogeneidad y lluvias de este lote.</div>
           </div>
@@ -349,7 +349,7 @@
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="btn btn-primary" id="btnSendScoreToPdf" style="min-height:38px;font-size:13px;">📄 Llevar evidencia y scoring al Informe PDF</button>
+          <button type="button" class="btn btn-primary" id="btnSendScoreToPdf" style="min-height:38px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.16"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Llevar evidencia y scoring al Informe PDF</button>
           <span style="font-size:12.5px;color:var(--text-muted);">Ideal para presentar ante bancos, aseguradoras, cooperativas o propietarios del campo.</span>
         </div>
       </div>
@@ -384,7 +384,7 @@
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="btn btn-primary" id="btnExportEudrGeoJson" style="min-height:38px;font-size:13px;">🌍 Descargar Polígono Oficial EUDR (.geojson)</button>
+          <button type="button" class="btn btn-primary" id="btnExportEudrGeoJson" style="min-height:38px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M2 12h20"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>Descargar Polígono Oficial EUDR (.geojson)</button>
           <span style="font-size:12.5px;color:var(--text-muted);">Formato estándar RFC 7946 con coordenadas WGS84 y metadatos del lote requerido por exportadores de soja y carne (UE).</span>
         </div>
       </div>
@@ -411,19 +411,19 @@
 
     <!-- SUB-NAVIGATION PILLS (Agro Reference Hub) -->
     <div class="agro-subnav" role="tablist" aria-label="Vistas de Mercados e Insumos Agro">
-      <button type="button" class="agro-pill active" data-sub="pizarra" aria-selected="true">🌾 Pizarra &amp; LPG</button>
-      <button type="button" class="agro-pill" data-sub="insumos" aria-selected="false">🧪 Insumos (+1.017)</button>
-      <button type="button" class="agro-pill" data-sub="margen" aria-selected="false">🚜 FACMA &amp; Margen Bruto</button>
-      <button type="button" class="agro-pill" data-sub="hacienda_mag" aria-selected="false">🐄 Hacienda MAG</button>
-      <button type="button" class="agro-pill" data-sub="api" aria-selected="false">🔌 API Agro (JSON/Excel)</button>
+      <button type="button" class="agro-pill active" data-sub="pizarra" aria-selected="true" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22V4"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="currentColor" fill-opacity="0.2"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor" fill-opacity="0.2"/></svg>Pizarra &amp; LPG</button>
+      <button type="button" class="agro-pill" data-sub="insumos" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 8.5V3" fill="currentColor" fill-opacity="0.16"/><path d="M7.5 14.5h9"/></svg>Insumos (+1.017)</button>
+      <button type="button" class="agro-pill" data-sub="margen" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3.5" fill="currentColor" fill-opacity="0.22"/><circle cx="18" cy="18" r="2.2" fill="currentColor" fill-opacity="0.22"/><path d="M4 13V8h6l2 4h6a2 2 0 0 1 2 2v2h-2"/><path d="M10 17h5.8"/></svg>FACMA &amp; Margen Bruto</button>
+      <button type="button" class="agro-pill" data-sub="hacienda_mag" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3 5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-7-6z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="10" r="1.8"/><path d="M9 16h6"/></svg>Hacienda MAG</button>
+      <button type="button" class="agro-pill" data-sub="api" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="currentColor" fill-opacity="0.2"/></svg>API Agro (JSON/Excel)</button>
     </div>
 
     <!-- SUB-VIEW 1: PIZARRA GRANOS BCR + CALCULADORA LPG & AUDITORÍA IA -->
     <div class="agro-subview active" id="agro-sub-pizarra">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span>🌾 Pizarra de Referencia Granos (BCR Rosario + Chicago)</span>
-          <button type="button" class="icon-btn" id="btnExportGranosCsv" style="height:30px;font-size:12px;">⬇️ CSV Excel</button>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22V4"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="var(--brand-bright)" fill-opacity="0.2"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z" fill="var(--brand-bright)" fill-opacity="0.2"/></svg>Pizarra de Referencia Granos (BCR Rosario + Chicago)</span>
+          <button type="button" class="icon-btn" id="btnExportGranosCsv" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px;"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV Excel</button>
         </div>
         <div class="pizarra-strip" id="agroPizarraGrid"></div>
       </div>
@@ -432,7 +432,7 @@
         <div class="card">
           <div class="card-title">
             <span>Calculadora LPG Instantánea (Offline)</span>
-            <button type="button" class="icon-btn" id="btnSaveLpg">💾 Guardar LPG</button>
+            <button type="button" class="icon-btn" id="btnSaveLpg" style="display:inline-flex;align-items:center;gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" fill="currentColor" fill-opacity="0.16"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar LPG</button>
           </div>
           <div class="form-grid">
             <div class="field">
@@ -518,7 +518,7 @@
             <textarea id="lpgPromptText" placeholder="Ej: Acopio me liquidó 150 tn de soja a $585.000/tn con 2,8% de secada, 2,5% comisión, 1,2% gastos administrativos y flete de $42.000/tn desde Victoria a Rosario. ¿Está en rango o me cobraron de más?"></textarea>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="btnAuditLpg">🤖 Auditar LPG / CPE con IA</button>
+            <button type="button" class="btn btn-primary" id="btnAuditLpg" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" fill="currentColor" fill-opacity="0.28"/></svg>Auditar LPG / CPE con IA</button>
             <button type="button" class="btn btn-outline" id="btnLoadSampleLpg">Cargar ejemplo real</button>
           </div>
           <div class="ai-output" id="lpgAiOutput">El análisis detallado de descuentos, mermas, flete y margen neto aparecerá aquí. Tus archivos nunca quedan guardados en servidores.</div>
@@ -530,8 +530,8 @@
     <div class="agro-subview" id="agro-sub-insumos">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span>🧪 Catálogo de Referencia Agroinsumos (+1.017 Ítems · 12 Rubros)</span>
-          <button type="button" class="icon-btn" id="btnExportInsumosCsv" style="height:30px;font-size:12px;">⬇️ Excel CSV</button>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 8.5V3" fill="var(--brand-bright)" fill-opacity="0.16"/><path d="M7.5 14.5h9"/></svg>Catálogo de Referencia Agroinsumos (+1.017 Ítems · 12 Rubros)</span>
+          <button type="button" class="icon-btn" id="btnExportInsumosCsv" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px;"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Excel CSV</button>
         </div>
         <div class="form-grid-3" style="margin-bottom:10px;">
           <div class="field">
@@ -570,7 +570,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>⚖️ Monitor Relación Insumo / Producto (¿Conviene canjear hoy?)</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7h6l-3-7z" fill="var(--brand-bright)" fill-opacity="0.18"/><path d="m19 7-3 7h6l-3-7z" fill="var(--brand-bright)" fill-opacity="0.18"/><path d="M8 21h8"/></svg>Monitor Relación Insumo / Producto (¿Conviene canjear hoy?)</span>
           <span class="badge badge-ok">vs Promedio 5 años</span>
         </div>
         <div class="table-wrap">
@@ -595,8 +595,8 @@
     <div class="agro-subview" id="agro-sub-margen">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span>📊 Calculadora de Margen Bruto Agrícola &amp; Rinde de Indiferencia (Estilo Márgenes)</span>
-          <button type="button" class="icon-btn" id="btnExportMargenCsv" style="height:30px;font-size:12px;">⬇️ CSV</button>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="var(--brand-bright)" fill-opacity="0.2"/><rect x="10" y="7" width="4" height="14" rx="1" fill="var(--brand-bright)" fill-opacity="0.2"/><rect x="17" y="3" width="4" height="18" rx="1" fill="var(--brand-bright)" fill-opacity="0.2"/></svg>Calculadora de Margen Bruto Agrícola &amp; Rinde de Indiferencia (Estilo Márgenes)</span>
+          <button type="button" class="icon-btn" id="btnExportMargenCsv" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px;"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV</button>
         </div>
         <div class="form-grid-3" style="margin-bottom:12px;">
           <div class="field">
@@ -651,8 +651,8 @@
 
       <div class="card">
         <div class="card-title">
-          <span>🚜 Tarifas Orientativas de Contratistas Rurales (FACMA / ACRER · 24 Labores)</span>
-          <button type="button" class="icon-btn" id="btnExportFacmaCsv" style="height:30px;font-size:12px;">⬇️ Excel CSV</button>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3.5" fill="var(--brand-bright)" fill-opacity="0.22"/><circle cx="18" cy="18" r="2.2" fill="var(--brand-bright)" fill-opacity="0.22"/><path d="M4 13V8h6l2 4h6a2 2 0 0 1 2 2v2h-2"/><path d="M10 17h5.8"/></svg>Tarifas Orientativas de Contratistas Rurales (FACMA / ACRER · 24 Labores)</span>
+          <button type="button" class="icon-btn" id="btnExportFacmaCsv" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px;"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Excel CSV</button>
         </div>
         <div class="table-wrap" style="max-height:480px;overflow-y:auto;">
           <table class="agro-table">
@@ -694,8 +694,8 @@
 
       <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span>🐄 Precios de Referencia Hacienda — MAG Cañuelas &amp; ROSGAN</span>
-          <button type="button" class="icon-btn" id="btnExportMagCsv" style="height:30px;font-size:12px;">⬇️ Excel CSV</button>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3 5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-7-6z" fill="var(--brand-bright)" fill-opacity="0.18"/><circle cx="12" cy="10" r="1.8"/><path d="M9 16h6"/></svg>Precios de Referencia Hacienda — MAG Cañuelas &amp; ROSGAN</span>
+          <button type="button" class="icon-btn" id="btnExportMagCsv" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px;"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Excel CSV</button>
         </div>
         <div class="table-wrap">
           <table class="agro-table">
@@ -715,7 +715,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📋 Calculadora Rápida de Arrendamiento Ganadero (kg Novillo)</span></div>
+        <div class="card-title"><span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--brand-bright)" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Calculadora Rápida de Arrendamiento Ganadero (kg Novillo)</span></div>
         <div class="form-grid-3">
           <div class="field">
             <label for="arrGanKgHa">Kilos de novillo por ha / año</label>
@@ -737,7 +737,7 @@
     <div class="agro-subview" id="agro-sub-api">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span>🔌 API de Referencia Agropecuaria CampoIA (JSON &amp; CSV · Pública + API Key)</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--brand-bright)" fill-opacity="0.2"/></svg>API de Referencia Agropecuaria CampoIA (JSON &amp; CSV · Pública + API Key)</span>
           <span class="badge badge-ok">CORS * · Excel &amp; ERP</span>
         </div>
         <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">Conectá precios de granos BCR, +1.017 agroinsumos, relación insumo/producto, tarifas FACMA, margen bruto y hacienda MAG directo en <strong>Excel (Power Query)</strong>, <strong>Google Sheets</strong>, estudios contables agropecuarios, agronomías o ERPs propios.</p>
@@ -776,13 +776,13 @@
 
         <div class="api-endpoint-pill" style="margin-bottom:12px;">
           <code id="agroApiUrlText" style="flex:1;">https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=resumen</code>
-          <button type="button" class="icon-btn" id="btnAgroApiCopyUrl" style="height:30px;font-size:12px;">📋 Copiar URL</button>
+          <button type="button" class="icon-btn" id="btnAgroApiCopyUrl" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px;"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar URL</button>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
           <button type="button" class="btn btn-primary" id="btnAgroApiTest">▶ Probar API en Vivo</button>
           <a id="btnAgroApiOpen" href="https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=resumen" target="_blank" rel="noopener" class="btn btn-outline">Abrir en pestaña ↗</a>
-          <button type="button" class="btn btn-outline" id="btnAgroApiCopySheets">📋 Copiar fórmula Google Sheets</button>
+          <button type="button" class="btn btn-outline" id="btnAgroApiCopySheets" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar fórmula Google Sheets</button>
         </div>
 
         <pre class="api-code-box" id="agroApiOutput">// Tocá "▶ Probar API en Vivo" para ver la respuesta real JSON/CSV del servidor en tiempo real.</pre>
@@ -790,13 +790,13 @@
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-title"><span>📊 Conectar en Google Sheets y Excel</span></div>
+          <div class="card-title"><span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="var(--brand-bright)" fill-opacity="0.2"/><rect x="10" y="7" width="4" height="14" rx="1" fill="var(--brand-bright)" fill-opacity="0.2"/><rect x="17" y="3" width="4" height="18" rx="1" fill="var(--brand-bright)" fill-opacity="0.2"/></svg>Conectar en Google Sheets y Excel</span></div>
           <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;"><strong>En Google Sheets:</strong> pegá esta fórmula en la celda <code>A1</code>:</p>
           <pre class="api-code-box" id="agroApiSheetsSnippet" style="margin-bottom:12px;">=IMPORTDATA("https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=granos&formato=csv")</pre>
           <p style="font-size:13px;color:var(--text-secondary);"><strong>En Microsoft Excel:</strong> <em>Datos → Obtener datos → Desde la Web</em> y pegá la URL con <code>&amp;formato=csv</code>.</p>
         </div>
         <div class="card">
-          <div class="card-title"><span>💻 Ejemplo JavaScript / ERP Agropecuario</span></div>
+          <div class="card-title"><span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--brand-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" fill="var(--brand-bright)" fill-opacity="0.15"/><polyline points="8 11 10 13 8 15"/><line x1="12" y1="15" x2="16" y2="15"/><line x1="8" y1="21" x2="16" y2="21"/></svg>Ejemplo JavaScript / ERP Agropecuario</span></div>
           <pre class="api-code-box" id="agroApiJsSnippet">const res = await fetch("https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=insumos&q=glifosato", {
   headers: { "x-api-key": "TU_API_KEY_OPCIONAL" }
 });
@@ -833,16 +833,16 @@ console.log(data.items);</pre>
           <textarea id="contractText" style="min-height:170px;" placeholder="Pegá aquí el contrato de arrendamiento o aparcería rural (precio en qq/ha, plazo, impuestos inmobiliarios, mejoras, rotación de cultivos, rescisión)..."></textarea>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btnAuditContract">⚖️ Auditar riesgos con IA</button>
+          <button type="button" class="btn btn-primary" id="btnAuditContract" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7h6l-3-7z" fill="currentColor" fill-opacity="0.18"/><path d="m19 7-3 7h6l-3-7z" fill="currentColor" fill-opacity="0.18"/><path d="M8 21h8"/></svg>Auditar riesgos con IA</button>
           <button type="button" class="btn btn-outline" id="btnSampleContract">Cargar contrato ejemplo</button>
         </div>
-        <div class="ai-output" id="contractAiOutput">La auditoría clasificará cláusulas en 🔴 Riesgo Alto, 🟡 Revisar y 🟢 Correcto según la Ley 13.246 de Arrendamientos y Aparcerías Rurales.</div>
+        <div class="ai-output" id="contractAiOutput">La auditoría clasificará cláusulas en Riesgo Alto, Revisar y Correcto según la Ley 13.246 de Arrendamientos y Aparcerías Rurales.</div>
       </div>
 
       <div class="card" style="display:flex;flex-direction:column;gap:14px;">
         <div class="card-title">
           <span>Generador Rápido de Borrador (Quintales/ha)</span>
-          <button type="button" class="icon-btn" id="btnCopyDraft">📋 Copiar borrador</button>
+          <button type="button" class="icon-btn" id="btnCopyDraft" style="display:inline-flex;align-items:center;gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar borrador</button>
         </div>
         <div class="form-grid">
           <div class="field">
@@ -886,8 +886,8 @@ console.log(data.items);</pre>
         <p>Importá planillas CSV/TXT del bastón RFID, seguí stock y carga EV/ha y controlá campañas obligatorias SENASA offline.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <label class="btn btn-outline" style="cursor:pointer;">
-          📥 Importar Bastón RFID (CSV/TXT)
+        <label class="btn btn-outline" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+          <svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Importar Bastón RFID (CSV/TXT)
           <input type="file" id="rfidFileInput" accept=".csv,.txt" style="display:none;">
         </label>
       </div>
@@ -1115,8 +1115,8 @@ console.log(data.items);</pre>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
-          <button type="button" class="btn btn-primary" id="btnGenPdf">📄 Descargar Informe PDF con Logo</button>
-          <button type="button" class="btn btn-gold" id="btnSendWa">💬 Enviar Resumen por WhatsApp</button>
+          <button type="button" class="btn btn-primary" id="btnGenPdf" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.16"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Descargar Informe PDF con Logo</button>
+          <button type="button" class="btn btn-gold" id="btnSendWa" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor" fill-opacity="0.18"/></svg>Enviar Resumen por WhatsApp</button>
         </div>
       </div>
 
@@ -1162,8 +1162,8 @@ console.log(data.items);</pre>
         <span id="accQuotaDisplay">Clave: — · Consultas IA: —</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <button type="button" class="btn btn-gold" id="btnPayMensual">💳 Activar Plan Pro (USD 89/mes en ARS oficial)</button>
-        <button type="button" class="btn btn-primary" id="btnPayCampana">🌾 Pack Campaña 6 meses (USD 490 en ARS oficial)</button>
+        <button type="button" class="btn btn-gold" id="btnPayMensual" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity="0.18"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Activar Plan Pro (USD 89/mes en ARS oficial)</button>
+        <button type="button" class="btn btn-primary" id="btnPayCampana" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22V4"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="currentColor" fill-opacity="0.2"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor" fill-opacity="0.2"/></svg>Pack Campaña 6 meses (USD 490 en ARS oficial)</button>
         <button type="button" class="btn btn-outline" id="btnLogout">Cerrar sesión en este dispositivo</button>
       </div>
       <small id="mpStatusMsg" style="font-size:12.5px;color:var(--text-secondary);"></small>
@@ -1180,9 +1180,9 @@ console.log(data.items);</pre>
 <script src="campo-app.js"></script>
 <script src="bot-widget.js" defer></script>
   <footer style="text-align:center;padding:14px 16px 24px;font-size:12.5px;opacity:.75;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
-    <a href="guia-completa.html" style="color:inherit;text-decoration:underline;">📚 Guía Completa</a>
-    <a href="terminos.html" style="color:inherit;text-decoration:underline;">🔒 Términos y Privacidad</a>
-    <a href="https://wa.me/5493435344597?text=Hola%2C%20necesito%20ayuda%20con%20CampoIA" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">💬 WhatsApp Soporte</a>
+    <a href="guia-completa.html" style="color:inherit;text-decoration:underline;display:inline-flex;align-items:center;gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" fill="currentColor" fill-opacity="0.16"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" fill="currentColor" fill-opacity="0.1"/></svg>Guía Completa</a>
+    <a href="terminos.html" style="color:inherit;text-decoration:underline;display:inline-flex;align-items:center;gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor" fill-opacity="0.18"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Términos y Privacidad</a>
+    <a href="https://wa.me/5493435344597?text=Hola%2C%20necesito%20ayuda%20con%20CampoIA" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;display:inline-flex;align-items:center;gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor" fill-opacity="0.18"/></svg>WhatsApp Soporte</a>
   </footer>
   <script src="tracker.js" defer></script>
   <script src="./fisco-style-mobile.js" defer></script>
