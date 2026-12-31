@@ -553,3 +553,118 @@ table.agro-table tr:last-child td {
   .app-main { padding: 16px 12px 104px; }
   .hide-mobile { display: none !important; }
 }
+
+/* ==========================================================================
+   AGRO MERCADOS, INSUMOS (+1.017), FACMA, MAG & API REFERENCE HUB
+   ========================================================================== */
+.agro-subnav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 2px 12px;
+  margin-bottom: 14px;
+}
+.agro-subnav::-webkit-scrollbar { display: none; }
+
+.agro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass-light);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+.agro-pill:hover {
+  border-color: var(--brand-bright, #8FC15E);
+  color: var(--text);
+}
+.agro-pill.active {
+  background: linear-gradient(135deg, #3B5628, #273D1A);
+  border-color: #8FC15E;
+  color: #FAFDF7 !important;
+  box-shadow: 0 4px 12px rgba(39, 61, 26, 0.28);
+}
+
+.agro-subview { display: none; }
+.agro-subview.active { display: block; animation: fadeSlide 0.2s ease; }
+
+.pizarra-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pizarra-tile {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pizarra-tile small { font-size: 11px; color: var(--text-muted); }
+.pizarra-tile strong { font-size: 15px; color: var(--text); }
+.pizarra-price { font-size: 17px; font-weight: 700; color: var(--brand-bright, #5D8438); }
+
+.sem-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sem-ok { background: rgba(34, 197, 94, 0.16); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.35); }
+.sem-warn { background: rgba(234, 179, 8, 0.16); color: #b45309; border: 1px solid rgba(234, 179, 8, 0.35); }
+.sem-bad { background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+.api-code-box {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.92);
+  color: #E2E8F0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+}
+.api-endpoint-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass-light);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .form-grid-3 { grid-template-columns: 1fr; }
+}
+

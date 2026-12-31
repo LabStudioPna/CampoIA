@@ -342,6 +342,62 @@
     </div>
   </section>
 
+  <!-- PUBLIC VIRAL MAGNET: PIZARRA GRANOS, +1.017 AGROINSUMOS, FACMA, MAG & API AGRO -->
+  <section class="section" id="mercados-agro">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Referente Público Gratuito del Campo Argentino · Sin Registro</span>
+        <h2 class="section-title">Pizarra Granos, +1.017 Agroinsumos, FACMA, MAG y API Agro</h2>
+        <p class="section-lead">
+          Cotejá al instante precios de <strong>granos BCR Rosario</strong>, <strong>1.017 agroquímicos, fertilizantes, semillas, silobolsas, gasoil, sanidad ganadera y repuestos en 12 rubros</strong> con su equivalente en quintales de soja, tarifas FACMA, hacienda MAG Cañuelas y nuestra <strong>API abierta / API Key (JSON y Excel CSV)</strong>.
+        </p>
+      </div>
+
+      <div class="glass-panel" style="padding:20px;">
+        <div id="landGranosStrip" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:16px;"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;">
+          <input type="search" id="landAgroSearch" placeholder="Buscar entre 1.017 agroinsumos (glifosato, urea, maíz, silobolsa...)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-glass-light);color:var(--text);font-size:13.5px;">
+          <select id="landAgroCat" aria-label="Filtrar por rubro agro" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-glass-light);color:var(--text);font-size:13.5px;"></select>
+          <select id="landAgroZona" aria-label="Seleccionar zona productiva" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-glass-light);color:var(--text);font-size:13.5px;"></select>
+        </div>
+
+        <div style="overflow-x:auto;max-height:380px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+              <tr style="background:var(--surface-glass-light);text-align:left;">
+                <th style="padding:10px;">Producto / Rubro</th>
+                <th style="padding:10px;">Unid.</th>
+                <th style="padding:10px;text-align:right;">USD Prom.</th>
+                <th style="padding:10px;text-align:right;">ARS Hoy</th>
+                <th style="padding:10px;text-align:right;">qq Soja</th>
+              </tr>
+            </thead>
+            <tbody id="landAgroBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <span id="landAgroSummary" style="font-size:12.5px;color:var(--text-secondary);font-weight:600;"></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="agente-campo.html#granos-insumos" class="btn btn-outline" style="min-height:38px;padding:0 14px;font-size:12.5px;">🧪 Ver +1.017 Insumos y Canje</a>
+            <a href="agente-campo.html#granos-margen" class="btn btn-outline" style="min-height:38px;padding:0 14px;font-size:12.5px;">🚜 FACMA &amp; Margen Bruto</a>
+            <a href="agente-campo.html#granos-hacienda_mag" class="btn btn-outline" style="min-height:38px;padding:0 14px;font-size:12.5px;">🐄 Hacienda MAG</a>
+          </div>
+        </div>
+
+        <div style="padding:14px 16px;border-radius:12px;border:1px solid rgba(143,193,94,0.35);background:rgba(93,132,56,0.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="flex:1;min-width:240px;">
+            <strong style="display:block;font-size:14.5px;margin-bottom:4px;">🔌 API de Referencia Agropecuaria CampoIA (JSON &amp; CSV · Pública + API Key)</strong>
+            <span style="font-size:12.5px;color:var(--text-secondary);">Recursos: <code>granos | insumos | relacion | labores | margen | hacienda</code> con CORS abierto para Excel, Google Sheets y ERPs.</span><br>
+            <code style="font-size:11.5px;color:var(--brand-bright);word-break:break-all;">https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=granos</code>
+          </div>
+          <a href="agente-campo.html#granos-api" class="btn btn-primary" style="min-height:40px;padding:0 16px;font-size:13px;">Probar API Agro →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 6 CLEAN MODULES SECTION -->
   <section class="section ambient-stage" id="modulos">
     <div class="ambient-orb ambient-orb--gold" style="top:10%; right:-180px;"></div>
@@ -376,14 +432,14 @@
             <div class="module-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
-            <span class="module-num">02 / GRANOS &amp; LPG</span>
+            <span class="module-num">02 / MERCADOS, INSUMOS &amp; API</span>
           </div>
-          <h3>Liquidación de Granos (LPG) &amp; Cartas de Porte IA</h3>
-          <p>Subí el PDF o foto de tu Liquidación Primaria o CPE: la IA controla descuentos, mermas, paritaria, flete y retenciones en segundos.</p>
+          <h3>Pizarra, +1.017 Insumos, FACMA, MAG, LPG &amp; API</h3>
+          <p>Precios de referencia de granos BCR, 1.017 agroquímicos/semillas/fertilizantes con relación insumo-producto, tarifas FACMA, margen bruto/ha, hacienda MAG, auditoría LPG IA y API JSON/CSV.</p>
           <ul class="module-list">
-            <li>Soja, Maíz, Trigo, Girasol y Sorgo con dólar en vivo</li>
-            <li>Control automático de gastos de comercialización</li>
-            <li>Chat agrónomo y comercial IA 24/7 incluido</li>
+            <li>+1.017 agroinsumos en 12 rubros con equivalencia en qq de soja/maíz</li>
+            <li>Margen Bruto + Rinde de Indiferencia + Tarifas FACMA + MAG Cañuelas</li>
+            <li>API Pública &amp; API Key lista para Excel, Google Sheets y ERPs</li>
           </ul>
         </article>
 
@@ -934,6 +990,88 @@
   });
 
   inspectLot(-31.765, -60.455, 'Paraná, Entre Ríos');
+})();
+</script>
+<script src="agro-mercados-seed.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = window.CAMPOIA_MERCADOS;
+  if (!M) return;
+  const $ = (id) => document.getElementById(id);
+  const fmtARS = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('es-AR');
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  let dolOf = M.DOLAR_DEFAULT.oficial;
+  const zSel = $('landAgroZona');
+  const cSel = $('landAgroCat');
+  const inp = $('landAgroSearch');
+  if (zSel) {
+    zSel.innerHTML = Object.keys(M.ZONAS).map(z => `<option value="${z}">${z}</option>`).join('');
+  }
+
+  function renderGranos() {
+    const strip = $('landGranosStrip');
+    if (!strip) return;
+    strip.innerHTML = M.buildGranos(dolOf).slice(0, 6).map(g => `
+      <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-glass-light);">
+        <small style="display:block;font-size:11px;color:var(--text-muted);">${g.mercado}</small>
+        <strong style="font-size:14px;">${g.nombre}</strong>
+        <div style="font-size:16px;font-weight:700;color:var(--brand-bright);margin:2px 0;">USD ${g.usdTn}/tn</div>
+        <small style="font-size:11px;color:var(--text-secondary);">${fmtARS(g.arsTn)}/tn</small>
+      </div>
+    `).join('');
+  }
+
+  function renderIns() {
+    const zona = zSel ? zSel.value : 'Entre Ríos (Paraná / Centro)';
+    const data = M.buildInsumos(zona, dolOf);
+    if (cSel && !cSel.options.length) {
+      const counts = {};
+      data.items.forEach(it => { counts[it.categoria] = (counts[it.categoria] || 0) + 1; });
+      cSel.innerHTML = `<option value="">Todos los rubros (${data.items.length.toLocaleString('es-AR')} ítems)</option>` +
+        Object.entries(counts).map(([c, n]) => `<option value="${c}">${c} (${n})</option>`).join('');
+    }
+    const q = norm(inp ? inp.value : '').trim();
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    const cat = cSel ? cSel.value : '';
+    const filtered = data.items.filter(it => {
+      if (cat && it.categoria !== cat) return false;
+      if (terms.length) {
+        const hay = norm(it.producto + ' ' + it.principio + ' ' + it.categoria + ' ' + it.referencia);
+        if (!terms.every(t => hay.includes(t))) return false;
+      }
+      return true;
+    });
+    const shown = filtered.slice(0, 40);
+    if ($('landAgroSummary')) {
+      $('landAgroSummary').textContent = `Mostrando ${shown.length} de ${filtered.length.toLocaleString('es-AR')} agroinsumos (Total: ${data.items.length.toLocaleString('es-AR')} en 12 rubros)`;
+    }
+    if ($('landAgroBody')) {
+      $('landAgroBody').innerHTML = shown.map(it => `<tr style="border-top:1px solid var(--border);">
+        <td style="padding:9px 10px;"><strong>${it.producto}</strong><br><span style="font-size:11px;color:var(--text-muted);">${it.categoria} · ${it.referencia}</span></td>
+        <td style="padding:9px 10px;color:var(--text-muted);">${it.unidad}</td>
+        <td style="padding:9px 10px;text-align:right;font-weight:700;">USD ${it.usd_prom}</td>
+        <td style="padding:9px 10px;text-align:right;">${fmtARS(it.ars_prom)}</td>
+        <td style="padding:9px 10px;text-align:right;color:var(--brand-bright);font-weight:700;">${it.qq_soja} qq</td>
+      </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--text-muted);">Sin coincidencias para tu búsqueda.</td></tr>';
+    }
+  }
+
+  inp?.addEventListener('input', renderIns);
+  cSel?.addEventListener('change', renderIns);
+  zSel?.addEventListener('change', renderIns);
+
+  renderGranos();
+  renderIns();
+
+  fetch('https://dolarapi.com/v1/dolares')
+    .then(r => r.json())
+    .then(list => {
+      const of = Array.isArray(list) ? list.find(d => d.casa === 'oficial') : null;
+      if (of && of.venta) { dolOf = Number(of.venta); renderGranos(); renderIns(); }
+    })
+    .catch(() => {});
 })();
 </script>
 <script src="bot-widget.js" defer></script>

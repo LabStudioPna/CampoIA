@@ -84,7 +84,7 @@
     </button>
     <button type="button" class="tab-btn" role="tab" data-tab="granos" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-      <span>2. Granos LPG</span>
+      <span>2. Mercados &amp; API</span>
     </button>
     <button type="button" class="tab-btn" role="tab" data-tab="contratos" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -359,109 +359,415 @@
   <!-- ======================================================================
        TAB 2: LIQUIDACIÓN PRIMARIA DE GRANOS (LPG) & CARTAS DE PORTE CON IA
        ====================================================================== -->
+  <!-- ======================================================================
+       TAB 2: MERCADOS, AGROINSUMOS (+1.017), FACMA, MAG, LPG & API AGRO
+       ====================================================================== -->
   <section class="tab-panel" id="panel-granos">
     <div class="panel-header">
       <div>
-        <h1>Liquidación Primaria de Granos (LPG) &amp; Cartas de Porte IA</h1>
-        <p>Calculá retenciones, mermas, flete y neto en USD/ARS al dólar del día, o subí el PDF de tu LPG / CPE para auditarlo con IA (cero-logs).</p>
+        <h1>Mercados, Agroinsumos (+1.017), FACMA, MAG &amp; API</h1>
+        <p>Pizarra BCR Rosario, catálogo de 1.017 agroinsumos en 12 rubros con relación insumo/producto, tarifas FACMA, margen bruto/ha, hacienda MAG Cañuelas, LPG IA y API JSON/Excel.</p>
       </div>
-      <div class="status-pill" id="dolarGranosBadge">Dólar Oficial / MEP en vivo</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <select id="agroZonaSel" aria-label="Zona productiva" style="min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-glass-light);color:var(--text);font-size:12.5px;font-weight:600;"></select>
+        <div class="status-pill" id="dolarGranosBadge">Dólar Oficial / MEP en vivo</div>
+      </div>
     </div>
 
-    <div class="grid-2">
+    <!-- SUB-NAVIGATION PILLS (Agro Reference Hub) -->
+    <div class="agro-subnav" role="tablist" aria-label="Vistas de Mercados e Insumos Agro">
+      <button type="button" class="agro-pill active" data-sub="pizarra" aria-selected="true">🌾 Pizarra &amp; LPG</button>
+      <button type="button" class="agro-pill" data-sub="insumos" aria-selected="false">🧪 Insumos (+1.017)</button>
+      <button type="button" class="agro-pill" data-sub="margen" aria-selected="false">🚜 FACMA &amp; Margen Bruto</button>
+      <button type="button" class="agro-pill" data-sub="hacienda_mag" aria-selected="false">🐄 Hacienda MAG</button>
+      <button type="button" class="agro-pill" data-sub="api" aria-selected="false">🔌 API Agro (JSON/Excel)</button>
+    </div>
+
+    <!-- SUB-VIEW 1: PIZARRA GRANOS BCR + CALCULADORA LPG & AUDITORÍA IA -->
+    <div class="agro-subview active" id="agro-sub-pizarra">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>🌾 Pizarra de Referencia Granos (BCR Rosario + Chicago)</span>
+          <button type="button" class="icon-btn" id="btnExportGranosCsv" style="height:30px;font-size:12px;">⬇️ CSV Excel</button>
+        </div>
+        <div class="pizarra-strip" id="agroPizarraGrid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Calculadora LPG Instantánea (Offline)</span>
+            <button type="button" class="icon-btn" id="btnSaveLpg">💾 Guardar LPG</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="lpgCultivo">Grano</label>
+              <select id="lpgCultivo">
+                <option value="Soja" data-ret="24">Soja (Ref. DEX 24%)</option>
+                <option value="Maíz" data-ret="9.5">Maíz (Ref. DEX 9.5%)</option>
+                <option value="Trigo" data-ret="9.5">Trigo (Ref. DEX 9.5%)</option>
+                <option value="Girasol" data-ret="5.5">Girasol (Ref. DEX 5.5%)</option>
+                <option value="Sorgo" data-ret="9.5">Sorgo (Ref. DEX 9.5%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lpgToneladas">Toneladas entregadas (tn)</label>
+              <input id="lpgToneladas" type="number" step="0.1" value="180">
+            </div>
+            <div class="field">
+              <label for="lpgPrecioUsd">Precio pizarra (USD / tn)</label>
+              <input id="lpgPrecioUsd" type="number" step="1" value="355">
+            </div>
+            <div class="field">
+              <label for="lpgDolar">Tipo de Cambio (ARS / USD)</label>
+              <input id="lpgDolar" type="number" step="1" value="1655">
+            </div>
+            <div class="field">
+              <label for="lpgMerma">Merma / Secada / Zaranda (%)</label>
+              <input id="lpgMerma" type="number" step="0.1" value="1.5">
+            </div>
+            <div class="field">
+              <label for="lpgGastos">Comisión + Paritaria + Sellados (%)</label>
+              <input id="lpgGastos" type="number" step="0.1" value="3.8">
+            </div>
+            <div class="field">
+              <label for="lpgFleteUsd">Flete corto + largo (USD / tn)</label>
+              <input id="lpgFleteUsd" type="number" step="0.5" value="25.5">
+            </div>
+            <div class="field">
+              <label for="lpgHas">Hectáreas cosechadas (opcional)</label>
+              <input id="lpgHas" type="number" step="1" value="55">
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:16px;">
+            <div class="kpi-tile">
+              <small>Bruto Pizarra</small>
+              <strong id="lpgOutBrutoUsd">USD 0</strong>
+              <span id="lpgOutBrutoArs">$0 ARS</span>
+            </div>
+            <div class="kpi-tile">
+              <small>Descuentos + Flete</small>
+              <strong id="lpgOutDescUsd" style="color:var(--warn);">USD 0</strong>
+              <span id="lpgOutDescPct">0% del bruto</span>
+            </div>
+            <div class="kpi-tile" style="border-color:rgba(143,193,94,.45);">
+              <small>Neto en Mano</small>
+              <strong id="lpgOutNetoUsd" style="color:var(--brand-bright);">USD 0</strong>
+              <span id="lpgOutNetoArs">$0 ARS · 0 USD/ha</span>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <small style="display:block;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Historial de Liquidaciones Guardadas</small>
+            <div class="table-wrap">
+              <table class="agro-table">
+                <thead><tr><th>Fecha</th><th>Grano</th><th>Tn</th><th>Neto USD</th><th></th></tr></thead>
+                <tbody id="lpgHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card-title">
+            <span>Auditoría IA de LPG / Carta de Porte (CPE)</span>
+            <span class="badge badge-ok">Claude Haiku · Cero-Logs</span>
+          </div>
+          <div class="field">
+            <label for="lpgPdfFile">Subir PDF de Liquidación Primaria o CPE (extracción local en tu navegador)</label>
+            <input id="lpgPdfFile" type="file" accept=".pdf,.txt">
+          </div>
+          <div class="field">
+            <label for="lpgPromptText">O pegá los datos de tu liquidación / hacé una consulta comercial agronómica</label>
+            <textarea id="lpgPromptText" placeholder="Ej: Acopio me liquidó 150 tn de soja a $585.000/tn con 2,8% de secada, 2,5% comisión, 1,2% gastos administrativos y flete de $42.000/tn desde Victoria a Rosario. ¿Está en rango o me cobraron de más?"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btnAuditLpg">🤖 Auditar LPG / CPE con IA</button>
+            <button type="button" class="btn btn-outline" id="btnLoadSampleLpg">Cargar ejemplo real</button>
+          </div>
+          <div class="ai-output" id="lpgAiOutput">El análisis detallado de descuentos, mermas, flete y margen neto aparecerá aquí. Tus archivos nunca quedan guardados en servidores.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 2: CATÁLOGO +1.017 AGROINSUMOS & RELACIÓN INSUMO/PRODUCTO -->
+    <div class="agro-subview" id="agro-sub-insumos">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>🧪 Catálogo de Referencia Agroinsumos (+1.017 Ítems · 12 Rubros)</span>
+          <button type="button" class="icon-btn" id="btnExportInsumosCsv" style="height:30px;font-size:12px;">⬇️ Excel CSV</button>
+        </div>
+        <div class="form-grid-3" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="agroSearchIns">Buscar agroquímico, semilla, fertilizante, repuesto...</label>
+            <input id="agroSearchIns" type="search" placeholder="Glifosato, urea, maíz VIP3, silobolsa, ivermectina...">
+          </div>
+          <div class="field">
+            <label for="agroCatIns">Rubro (12 categorías)</label>
+            <select id="agroCatIns"></select>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label>&nbsp;</label>
+            <span id="agroInsSummary" style="font-size:12.5px;color:var(--text-secondary);font-weight:600;padding:8px 0;"></span>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:520px;overflow-y:auto;">
+          <table class="agro-table">
+            <thead>
+              <tr>
+                <th>Producto / Principio Activo</th>
+                <th>Unidad</th>
+                <th class="num-col">USD Prom.</th>
+                <th class="num-col">ARS Hoy</th>
+                <th class="num-col">Equiv. qq Soja</th>
+                <th class="num-col">Equiv. qq Maíz</th>
+              </tr>
+            </thead>
+            <tbody id="agroInsumosBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <small style="color:var(--text-muted);">Precios de referencia orientativos (sin IVA) ajustados por zona logística y tipo de cambio oficial.</small>
+          <button type="button" class="btn btn-outline" id="btnAgroLoadMore" style="min-height:36px;padding:0 14px;font-size:12.5px;display:none;">Ver 100 más ↓</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">
-          <span>Calculadora LPG Instantánea (Offline)</span>
-          <button type="button" class="icon-btn" id="btnSaveLpg">💾 Guardar LPG</button>
+          <span>⚖️ Monitor Relación Insumo / Producto (¿Conviene canjear hoy?)</span>
+          <span class="badge badge-ok">vs Promedio 5 años</span>
         </div>
-        <div class="form-grid">
+        <div class="table-wrap">
+          <table class="agro-table">
+            <thead>
+              <tr>
+                <th>Insumo Clave</th>
+                <th class="num-col">Precio USD</th>
+                <th class="num-col">Hoy en Soja (qq)</th>
+                <th class="num-col">Hist. 5a (qq)</th>
+                <th class="num-col">Hoy en Maíz (qq)</th>
+                <th>Semáforo Canje</th>
+              </tr>
+            </thead>
+            <tbody id="agroRelacionBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 3: TARIFAS FACMA & MARGEN BRUTO / RINDE DE INDIFERENCIA -->
+    <div class="agro-subview" id="agro-sub-margen">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>📊 Calculadora de Margen Bruto Agrícola &amp; Rinde de Indiferencia (Estilo Márgenes)</span>
+          <button type="button" class="icon-btn" id="btnExportMargenCsv" style="height:30px;font-size:12px;">⬇️ CSV</button>
+        </div>
+        <div class="form-grid-3" style="margin-bottom:12px;">
           <div class="field">
-            <label for="lpgCultivo">Grano</label>
-            <select id="lpgCultivo">
-              <option value="Soja" data-ret="24">Soja (Ref. DEX 24%)</option>
-              <option value="Maíz" data-ret="9.5">Maíz (Ref. DEX 9.5%)</option>
-              <option value="Trigo" data-ret="9.5">Trigo (Ref. DEX 9.5%)</option>
-              <option value="Girasol" data-ret="5.5">Girasol (Ref. DEX 5.5%)</option>
-              <option value="Sorgo" data-ret="9.5">Sorgo (Ref. DEX 9.5%)</option>
+            <label for="mbCultivoSel">Cultivo / Planteo</label>
+            <select id="mbCultivoSel"></select>
+          </div>
+          <div class="field">
+            <label for="mbHasInput">Superficie (hectáreas)</label>
+            <input id="mbHasInput" type="number" min="1" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="mbRindeInput">Rinde esperado (qq/ha)</label>
+            <input id="mbRindeInput" type="number" min="1" step="1" value="34">
+          </div>
+          <div class="field">
+            <label for="mbPrecioInput">Precio Pizarra (USD/tn)</label>
+            <input id="mbPrecioInput" type="number" min="50" step="1" value="355">
+          </div>
+          <div class="field">
+            <label for="mbArrendInput">Arrendamiento (qq Soja/ha · 0 = campo propio)</label>
+            <input id="mbArrendInput" type="number" min="0" step="0.5" value="11">
+          </div>
+          <div class="field">
+            <label for="mbFleteInput">Flete a Puerto (USD/tn)</label>
+            <input id="mbFleteInput" type="number" min="0" step="0.5" value="25.5">
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="kpi-tile">
+            <small>Ingreso Neto / ha</small>
+            <strong id="mbOutIngNeto">—</strong>
+            <span id="mbOutIngSub">Bruto — · Com/Flete —</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Costos Totales / ha</small>
+            <strong id="mbOutCostos">—</strong>
+            <span id="mbOutCostosSub">Ins — · Lab — · Arr —</span>
+          </div>
+          <div class="kpi-tile" style="border-color:rgba(143,193,94,.55);">
+            <small>Margen Bruto / ha</small>
+            <strong id="mbOutMargenHa" style="color:var(--brand-bright);">—</strong>
+            <span id="mbOutMargenTotal">Total lote: —</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Rinde de Indiferencia</small>
+            <strong id="mbOutRindeIndif">—</strong>
+            <span id="mbOutRentab">Rentabilidad: —</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🚜 Tarifas Orientativas de Contratistas Rurales (FACMA / ACRER · 24 Labores)</span>
+          <button type="button" class="icon-btn" id="btnExportFacmaCsv" style="height:30px;font-size:12px;">⬇️ Excel CSV</button>
+        </div>
+        <div class="table-wrap" style="max-height:480px;overflow-y:auto;">
+          <table class="agro-table">
+            <thead>
+              <tr>
+                <th>Labor Agrícola</th>
+                <th>Unid.</th>
+                <th class="num-col">USD / unid.</th>
+                <th class="num-col">ARS Hoy</th>
+                <th class="num-col">Gasoil (L)</th>
+                <th class="num-col">Equiv. qq Soja</th>
+              </tr>
+            </thead>
+            <tbody id="agroFacmaBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 4: HACIENDA MAG CAÑUELAS + ÍNDICE ARRENDAMIENTO -->
+    <div class="agro-subview" id="agro-sub-hacienda_mag">
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="kpi-tile">
+          <small>INMAG (Índice Novillo MAG)</small>
+          <strong id="magKpiInmag">—</strong>
+          <span>ARS / kg vivo · Referencia Faena</span>
+        </div>
+        <div class="kpi-tile">
+          <small>IGMAG (Índice General MAG)</small>
+          <strong id="magKpiIgmag">—</strong>
+          <span>Promedio ponderado categorías</span>
+        </div>
+        <div class="kpi-tile" style="border-color:rgba(143,193,94,.55);">
+          <small>Índice Sugerido Arrendamiento</small>
+          <strong id="magKpiArrend" style="color:var(--brand-bright);">—</strong>
+          <span>Base contratos ganaderos Ley 13.246</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>🐄 Precios de Referencia Hacienda — MAG Cañuelas &amp; ROSGAN</span>
+          <button type="button" class="icon-btn" id="btnExportMagCsv" style="height:30px;font-size:12px;">⬇️ Excel CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="agro-table">
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                <th>Mercado</th>
+                <th class="num-col">Mínimo ARS</th>
+                <th class="num-col">Promedio ARS</th>
+                <th class="num-col">Máximo ARS</th>
+                <th class="num-col">Prom. USD</th>
+              </tr>
+            </thead>
+            <tbody id="agroMagBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📋 Calculadora Rápida de Arrendamiento Ganadero (kg Novillo)</span></div>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="arrGanKgHa">Kilos de novillo por ha / año</label>
+            <input id="arrGanKgHa" type="number" min="1" step="1" value="65">
+          </div>
+          <div class="field">
+            <label for="arrGanHas">Hectáreas arrendadas</label>
+            <input id="arrGanHas" type="number" min="1" step="1" value="250">
+          </div>
+          <div class="field">
+            <label>Cuota anual / mensual estimada</label>
+            <div id="arrGanOut" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-glass-light);font-weight:700;font-size:13.5px;">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 5: API AGRO PÚBLICA & API KEY (JSON / EXCEL / SHEETS) -->
+    <div class="agro-subview" id="agro-sub-api">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>🔌 API de Referencia Agropecuaria CampoIA (JSON &amp; CSV · Pública + API Key)</span>
+          <span class="badge badge-ok">CORS * · Excel &amp; ERP</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">Conectá precios de granos BCR, +1.017 agroinsumos, relación insumo/producto, tarifas FACMA, margen bruto y hacienda MAG directo en <strong>Excel (Power Query)</strong>, <strong>Google Sheets</strong>, estudios contables agropecuarios, agronomías o ERPs propios.</p>
+
+        <div class="form-grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="agroApiRecSel">Recurso / Endpoint</label>
+            <select id="agroApiRecSel">
+              <option value="resumen">resumen — Indicadores agro y endpoints</option>
+              <option value="granos">granos — Pizarra BCR Rosario + Chicago</option>
+              <option value="insumos">insumos — +1.017 agroquímicos, semillas y fert.</option>
+              <option value="relacion">relacion — Relación Insumo / Producto</option>
+              <option value="labores">labores — 24 Tarifas FACMA contratistas</option>
+              <option value="margen">margen — Margen bruto y rinde indiferencia</option>
+              <option value="hacienda">hacienda — MAG Cañuelas, INMAG y ROSGAN</option>
             </select>
           </div>
           <div class="field">
-            <label for="lpgToneladas">Toneladas entregadas (tn)</label>
-            <input id="lpgToneladas" type="number" step="0.1" value="180">
+            <label for="agroApiQuery">Filtro opcional (q / rubro / cultivo)</label>
+            <input id="agroApiQuery" type="text" placeholder="Ej: glifosato, urea, soja_1, silobolsa...">
           </div>
           <div class="field">
-            <label for="lpgPrecioUsd">Precio pizarra (USD / tn)</label>
-            <input id="lpgPrecioUsd" type="number" step="1" value="310">
+            <label for="agroApiFmt">Formato de salida</label>
+            <select id="agroApiFmt">
+              <option value="json" selected>JSON (Web / Apps / ERP / Python)</option>
+              <option value="csv">CSV (Excel / Google Sheets directo)</option>
+            </select>
           </div>
-          <div class="field">
-            <label for="lpgDolar">Tipo de Cambio (ARS / USD)</label>
-            <input id="lpgDolar" type="number" step="1" value="1150">
-          </div>
-          <div class="field">
-            <label for="lpgMerma">Merma / Secada / Zaranda (%)</label>
-            <input id="lpgMerma" type="number" step="0.1" value="1.5">
-          </div>
-          <div class="field">
-            <label for="lpgGastos">Comisión + Paritaria + Sellados (%)</label>
-            <input id="lpgGastos" type="number" step="0.1" value="3.8">
-          </div>
-          <div class="field">
-            <label for="lpgFleteUsd">Flete corto + largo (USD / tn)</label>
-            <input id="lpgFleteUsd" type="number" step="0.5" value="24">
-          </div>
-          <div class="field">
-            <label for="lpgHas">Hectáreas cosechadas (opcional)</label>
-            <input id="lpgHas" type="number" step="1" value="55">
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field full">
+            <label for="agroApiKeyInput">API Key opcional (vacío = acceso público de referencia; con clave Pro = sin límite de filas)</label>
+            <input id="agroApiKeyInput" type="text" placeholder="Opcional: tu clave x-api-key (ej: CAMPO-PRO-...)">
           </div>
         </div>
 
-        <div class="grid-3" style="margin-top:16px;">
-          <div class="kpi-tile">
-            <small>Bruto Pizarra</small>
-            <strong id="lpgOutBrutoUsd">USD 0</strong>
-            <span id="lpgOutBrutoArs">$0 ARS</span>
-          </div>
-          <div class="kpi-tile">
-            <small>Descuentos + Flete</small>
-            <strong id="lpgOutDescUsd" style="color:var(--warn);">USD 0</strong>
-            <span id="lpgOutDescPct">0% del bruto</span>
-          </div>
-          <div class="kpi-tile" style="border-color:rgba(143,193,94,.45);">
-            <small>Neto en Mano</small>
-            <strong id="lpgOutNetoUsd" style="color:var(--brand-bright);">USD 0</strong>
-            <span id="lpgOutNetoArs">$0 ARS · 0 USD/ha</span>
-          </div>
+        <div class="api-endpoint-pill" style="margin-bottom:12px;">
+          <code id="agroApiUrlText" style="flex:1;">https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=resumen</code>
+          <button type="button" class="icon-btn" id="btnAgroApiCopyUrl" style="height:30px;font-size:12px;">📋 Copiar URL</button>
         </div>
 
-        <div style="margin-top:16px;">
-          <small style="display:block;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Historial de Liquidaciones Guardadas</small>
-          <div class="table-wrap">
-            <table class="agro-table">
-              <thead><tr><th>Fecha</th><th>Grano</th><th>Tn</th><th>Neto USD</th><th></th></tr></thead>
-              <tbody id="lpgHistoryBody"></tbody>
-            </table>
-          </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="btn btn-primary" id="btnAgroApiTest">▶ Probar API en Vivo</button>
+          <a id="btnAgroApiOpen" href="https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=resumen" target="_blank" rel="noopener" class="btn btn-outline">Abrir en pestaña ↗</a>
+          <button type="button" class="btn btn-outline" id="btnAgroApiCopySheets">📋 Copiar fórmula Google Sheets</button>
         </div>
+
+        <pre class="api-code-box" id="agroApiOutput">// Tocá "▶ Probar API en Vivo" para ver la respuesta real JSON/CSV del servidor en tiempo real.</pre>
       </div>
 
-      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="card-title">
-          <span>Auditoría IA de LPG / Carta de Porte (CPE)</span>
-          <span class="badge badge-ok">Claude Haiku · Cero-Logs</span>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>📊 Conectar en Google Sheets y Excel</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;"><strong>En Google Sheets:</strong> pegá esta fórmula en la celda <code>A1</code>:</p>
+          <pre class="api-code-box" id="agroApiSheetsSnippet" style="margin-bottom:12px;">=IMPORTDATA("https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=granos&formato=csv")</pre>
+          <p style="font-size:13px;color:var(--text-secondary);"><strong>En Microsoft Excel:</strong> <em>Datos → Obtener datos → Desde la Web</em> y pegá la URL con <code>&amp;formato=csv</code>.</p>
         </div>
-        <div class="field">
-          <label for="lpgPdfFile">Subir PDF de Liquidación Primaria o CPE (extracción local en tu navegador)</label>
-          <input id="lpgPdfFile" type="file" accept=".pdf,.txt">
+        <div class="card">
+          <div class="card-title"><span>💻 Ejemplo JavaScript / ERP Agropecuario</span></div>
+          <pre class="api-code-box" id="agroApiJsSnippet">const res = await fetch("https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=insumos&q=glifosato", {
+  headers: { "x-api-key": "TU_API_KEY_OPCIONAL" }
+});
+const data = await res.json();
+console.log(data.items);</pre>
         </div>
-        <div class="field">
-          <label for="lpgPromptText">O pegá los datos de tu liquidación / hacé una consulta comercial agronómica</label>
-          <textarea id="lpgPromptText" placeholder="Ej: Acopio me liquidó 150 tn de soja a $345.000/tn con 2,8% de secada, 2,5% comisión, 1,2% gastos administrativos y flete de $28.000/tn desde Victoria a Rosario. ¿Está en rango o me cobraron de más?"></textarea>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btnAuditLpg">🤖 Auditar LPG / CPE con IA</button>
-          <button type="button" class="btn btn-outline" id="btnLoadSampleLpg">Cargar ejemplo real</button>
-        </div>
-        <div class="ai-output" id="lpgAiOutput">El análisis detallado de descuentos, mermas, flete y margen neto aparecerá aquí. Tus archivos nunca quedan guardados en servidores.</div>
       </div>
     </div>
   </section>
@@ -835,6 +1141,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="agro-mercados-seed.js"></script>
 <script src="campo-app.js"></script>
 <script src="bot-widget.js" defer></script>
   <footer style="text-align:center;padding:14px 16px 24px;font-size:12.5px;opacity:.75;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
