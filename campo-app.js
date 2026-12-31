@@ -1125,6 +1125,318 @@
     if (selectedLotId) selectLot(selectedLotId);
   });
 
+  // =========================================================================
+  // BUSCADOR DE LOTE / CAMPO: GPS + PROVINCIA / DEPARTAMENTO / CIUDAD
+  // =========================================================================
+  (function initFieldLocator() {
+    const provSel = document.getElementById('locProvinciaSelect');
+    const deptoSel = document.getElementById('locDeptoSelect');
+    const citySel = document.getElementById('locCiudadSelect');
+    const gpsBtn = document.getElementById('btnLocateGps');
+    const qInput = document.getElementById('mapQuickSearch');
+    const qBtn = document.getElementById('btnMapQuickSearch');
+    const statusEl = document.getElementById('mapLocatorStatus');
+    if (!provSel || !deptoSel || !citySel) return;
+
+    const GEOREF = 'https://apis.datos.gob.ar/georef/api';
+    let locatorMarker = null;
+    let locatorCircle = null;
+
+    const PROVINCIAS_AR = [
+      { id: '30', nombre: 'Entre Ríos', lat: -32.0588, lon: -59.2014 },
+      { id: '82', nombre: 'Santa Fe', lat: -30.7069, lon: -60.9498 },
+      { id: '14', nombre: 'Córdoba', lat: -32.1429, lon: -63.8017 },
+      { id: '06', nombre: 'Buenos Aires', lat: -36.6769, lon: -60.5588 },
+      { id: '42', nombre: 'La Pampa', lat: -37.1315, lon: -65.4466 },
+      { id: '22', nombre: 'Chaco', lat: -26.3864, lon: -60.7658 },
+      { id: '86', nombre: 'Santiago del Estero', lat: -27.7824, lon: -63.2524 },
+      { id: '18', nombre: 'Corrientes', lat: -28.7743, lon: -57.8012 },
+      { id: '66', nombre: 'Salta', lat: -24.2991, lon: -64.8144 },
+      { id: '90', nombre: 'Tucumán', lat: -26.9478, lon: -65.3647 },
+      { id: '74', nombre: 'San Luis', lat: -33.7577, lon: -66.0281 },
+      { id: '50', nombre: 'Mendoza', lat: -34.6298, lon: -68.5831 },
+      { id: '34', nombre: 'Formosa', lat: -24.8949, lon: -59.9324 },
+      { id: '54', nombre: 'Misiones', lat: -26.8753, lon: -54.6516 },
+      { id: '10', nombre: 'Catamarca', lat: -27.3358, lon: -66.9476 },
+      { id: '46', nombre: 'La Rioja', lat: -29.6857, lon: -67.1817 },
+      { id: '70', nombre: 'San Juan', lat: -30.8653, lon: -68.8894 },
+      { id: '38', nombre: 'Jujuy', lat: -23.3201, lon: -65.7642 },
+      { id: '62', nombre: 'Río Negro', lat: -40.4057, lon: -67.2293 },
+      { id: '58', nombre: 'Neuquén', lat: -38.6417, lon: -70.1185 },
+      { id: '26', nombre: 'Chubut', lat: -43.7886, lon: -68.5267 },
+      { id: '78', nombre: 'Santa Cruz', lat: -48.8154, lon: -69.9557 },
+      { id: '94', nombre: 'Tierra del Fuego', lat: -54.4833, lon: -67.7500 },
+      { id: '02', nombre: 'Ciudad Autónoma de Buenos Aires', lat: -34.6037, lon: -58.3816 }
+    ];
+
+    const FALLBACK_AGRO_ZONES = {
+      'Entre Ríos': [
+        { nombre: 'Paraná', lat: -31.7333, lon: -60.5297, ciudades: [{ nombre: 'Paraná', lat: -31.7333, lon: -60.5297 }, { nombre: 'María Grande', lat: -31.6641, lon: -59.9042 }, { nombre: 'Crespo', lat: -32.0294, lon: -60.3069 }, { nombre: 'Hasenkamp', lat: -31.5117, lon: -59.8350 }, { nombre: 'Viale', lat: -31.8686, lon: -60.0075 }] },
+        { nombre: 'Diamante', lat: -32.0667, lon: -60.6333, ciudades: [{ nombre: 'Diamante', lat: -32.0667, lon: -60.6333 }, { nombre: 'General Ramírez', lat: -32.1764, lon: -60.2006 }] },
+        { nombre: 'Victoria', lat: -32.6184, lon: -60.1548, ciudades: [{ nombre: 'Victoria', lat: -32.6184, lon: -60.1548 }] },
+        { nombre: 'Gualeguaychú', lat: -33.0094, lon: -58.5172, ciudades: [{ nombre: 'Gualeguaychú', lat: -33.0094, lon: -58.5172 }, { nombre: 'Urdinarrain', lat: -32.6858, lon: -58.8878 }] },
+        { nombre: 'Nogoyá', lat: -32.3939, lon: -59.7894, ciudades: [{ nombre: 'Nogoyá', lat: -32.3939, lon: -59.7894 }, { nombre: 'Lucas González', lat: -32.3853, lon: -59.5306 }] },
+        { nombre: 'Villaguay', lat: -31.8653, lon: -59.0269, ciudades: [{ nombre: 'Villaguay', lat: -31.8653, lon: -59.0269 }] },
+        { nombre: 'La Paz', lat: -30.7417, lon: -59.6453, ciudades: [{ nombre: 'La Paz', lat: -30.7417, lon: -59.6453 }, { nombre: 'Bovril', lat: -31.3436, lon: -59.4444 }] }
+      ],
+      'Santa Fe': [
+        { nombre: 'Rosario', lat: -32.9442, lon: -60.6505, ciudades: [{ nombre: 'Rosario', lat: -32.9442, lon: -60.6505 }, { nombre: 'Zavalla', lat: -33.0189, lon: -60.8842 }] },
+        { nombre: 'Castellanos', lat: -31.2503, lon: -61.4867, ciudades: [{ nombre: 'Rafaela', lat: -31.2503, lon: -61.4867 }, { nombre: 'Sunchales', lat: -30.9444, lon: -61.5586 }] },
+        { nombre: 'General López', lat: -33.7456, lon: -61.9688, ciudades: [{ nombre: 'Venado Tuerto', lat: -33.7456, lon: -61.9688 }, { nombre: 'Firmat', lat: -33.4572, lon: -61.4856 }] },
+        { nombre: 'Las Colonias', lat: -31.4488, lon: -60.9317, ciudades: [{ nombre: 'Esperanza', lat: -31.4488, lon: -60.9317 }, { nombre: 'San Carlos Centro', lat: -31.7303, lon: -61.0975 }] }
+      ],
+      'Córdoba': [
+        { nombre: 'Marcos Juárez', lat: -32.6978, lon: -62.1067, ciudades: [{ nombre: 'Marcos Juárez', lat: -32.6978, lon: -62.1067 }, { nombre: 'Leones', lat: -32.6617, lon: -62.2967 }] },
+        { nombre: 'Río Cuarto', lat: -33.1232, lon: -64.3493, ciudades: [{ nombre: 'Río Cuarto', lat: -33.1232, lon: -64.3493 }, { nombre: 'Vicuña Mackenna', lat: -33.9169, lon: -64.3917 }] },
+        { nombre: 'San Justo', lat: -31.4280, lon: -62.0827, ciudades: [{ nombre: 'San Francisco', lat: -31.4280, lon: -62.0827 }, { nombre: 'Las Varillas', lat: -31.8722, lon: -62.7192 }] }
+      ],
+      'Buenos Aires': [
+        { nombre: 'Pergamino', lat: -33.8899, lon: -60.5736, ciudades: [{ nombre: 'Pergamino', lat: -33.8899, lon: -60.5736 }] },
+        { nombre: 'Junín', lat: -34.5838, lon: -60.9433, ciudades: [{ nombre: 'Junín', lat: -34.5838, lon: -60.9433 }] },
+        { nombre: 'Tandil', lat: -37.3217, lon: -59.1332, ciudades: [{ nombre: 'Tandil', lat: -37.3217, lon: -59.1332 }] },
+        { nombre: 'Tres Arroyos', lat: -38.3739, lon: -60.2798, ciudades: [{ nombre: 'Tres Arroyos', lat: -38.3739, lon: -60.2798 }] },
+        { nombre: 'Trenque Lauquen', lat: -35.9736, lon: -62.7347, ciudades: [{ nombre: 'Trenque Lauquen', lat: -35.9736, lon: -62.7347 }] }
+      ]
+    };
+
+    let currentDeptos = [];
+    let currentCiudades = [];
+
+    function setStatus(msg) {
+      if (statusEl) statusEl.textContent = msg;
+    }
+
+    function flyToLocation(lat, lon, zoom, label, accuracyMeters) {
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      appMap.flyTo([lat, lon], zoom, { duration: 0.9 });
+
+      if (locatorMarker) { appMap.removeLayer(locatorMarker); locatorMarker = null; }
+      if (locatorCircle) { appMap.removeLayer(locatorCircle); locatorCircle = null; }
+
+      locatorMarker = L.circleMarker([lat, lon], {
+        radius: 8,
+        color: '#FBF8F0',
+        weight: 2.5,
+        fillColor: '#E8C24A',
+        fillOpacity: 0.95
+      }).addTo(appMap);
+
+      if (accuracyMeters && accuracyMeters > 0) {
+        locatorCircle = L.circle([lat, lon], {
+          radius: Math.min(accuracyMeters, 1200),
+          color: '#8FC15E',
+          weight: 1.5,
+          fillColor: '#8FC15E',
+          fillOpacity: 0.14
+        }).addTo(appMap);
+      }
+
+      const popupHtml = `<div style="font-size:12.5px;line-height:1.4;">
+        <strong>${label}</strong><br>
+        <span style="opacity:.8;">${lat.toFixed(5)}, ${lon.toFixed(5)}</span><br>
+        <button type="button" onclick="document.getElementById('btnDrawLot').click()" style="margin-top:6px;padding:5px 10px;border-radius:7px;border:none;background:#3B5628;color:#fff;font-weight:700;cursor:pointer;">✏️ Dibujar lote acá</button>
+      </div>`;
+      locatorMarker.bindPopup(popupHtml).openPopup();
+      setStatus(`📍 Centrado en ${label} (${lat.toFixed(4)}, ${lon.toFixed(4)}). Tocá «✏️ Dibujar polígono» para marcar tu lote.`);
+    }
+
+    // Populate Provinces immediately
+    PROVINCIAS_AR.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p.nombre;
+      opt.textContent = p.nombre;
+      provSel.appendChild(opt);
+    });
+
+    provSel.addEventListener('change', async () => {
+      const provName = provSel.value;
+      deptoSel.innerHTML = '<option value="">Cargando departamentos...</option>';
+      deptoSel.disabled = true;
+      citySel.innerHTML = '<option value="">Ciudad / Localidad...</option>';
+      citySel.disabled = true;
+      currentDeptos = [];
+      currentCiudades = [];
+      if (!provName) return;
+
+      const provObj = PROVINCIAS_AR.find((p) => p.nombre === provName);
+      if (provObj) flyToLocation(provObj.lat, provObj.lon, 8, provObj.nombre);
+
+      try {
+        const res = await fetch(`${GEOREF}/departamentos?provincia=${encodeURIComponent(provName)}&max=200&orden=nombre&campos=id,nombre,centroide`);
+        if (!res.ok) throw new Error('georef');
+        const data = await res.json();
+        currentDeptos = (data.departamentos || []).map((d) => ({
+          id: d.id,
+          nombre: d.nombre,
+          lat: d.centroide?.lat,
+          lon: d.centroide?.lon
+        }));
+      } catch (_) {
+        currentDeptos = (FALLBACK_AGRO_ZONES[provName] || []).map((d) => ({
+          nombre: d.nombre,
+          lat: d.lat,
+          lon: d.lon,
+          ciudades: d.ciudades
+        }));
+      }
+
+      deptoSel.innerHTML = '<option value="">Departamento / Partido...</option>';
+      currentDeptos.forEach((d) => {
+        const opt = document.createElement('option');
+        opt.value = d.nombre;
+        opt.textContent = d.nombre;
+        deptoSel.appendChild(opt);
+      });
+      deptoSel.disabled = currentDeptos.length === 0;
+      if (currentDeptos.length) {
+        setStatus(`Provincia: ${provName} (${currentDeptos.length} deptos). Elegí Departamento o Ciudad para acercar el mapa.`);
+      }
+    });
+
+    deptoSel.addEventListener('change', async () => {
+      const provName = provSel.value;
+      const deptoName = deptoSel.value;
+      citySel.innerHTML = '<option value="">Cargando ciudades...</option>';
+      citySel.disabled = true;
+      currentCiudades = [];
+      if (!deptoName) return;
+
+      const dObj = currentDeptos.find((d) => d.nombre === deptoName);
+      if (dObj && dObj.lat && dObj.lon) {
+        flyToLocation(dObj.lat, dObj.lon, 11, `${deptoName}, ${provName}`);
+      }
+
+      try {
+        const res = await fetch(`${GEOREF}/localidades?provincia=${encodeURIComponent(provName)}&departamento=${encodeURIComponent(deptoName)}&max=200&orden=nombre&campos=id,nombre,centroide`);
+        if (!res.ok) throw new Error('georef');
+        const data = await res.json();
+        const seen = new Set();
+        currentCiudades = (data.localidades || [])
+          .filter((c) => {
+            const k = (c.nombre || '').toLowerCase();
+            if (!k || seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          })
+          .map((c) => ({ nombre: c.nombre, lat: c.centroide?.lat, lon: c.centroide?.lon }));
+      } catch (_) {
+        currentCiudades = (dObj && dObj.ciudades) ? dObj.ciudades : [];
+      }
+
+      citySel.innerHTML = '<option value="">Ciudad / Localidad...</option>';
+      currentCiudades.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.nombre;
+        opt.textContent = c.nombre;
+        citySel.appendChild(opt);
+      });
+      citySel.disabled = currentCiudades.length === 0;
+    });
+
+    citySel.addEventListener('change', () => {
+      const cName = citySel.value;
+      const cObj = currentCiudades.find((c) => c.nombre === cName);
+      if (cObj && cObj.lat && cObj.lon) {
+        flyToLocation(cObj.lat, cObj.lon, 13, `${cObj.nombre}, ${deptoSel.value}, ${provSel.value}`);
+      }
+    });
+
+    // GPS Button
+    gpsBtn?.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        setStatus('Tu navegador no soporta GPS. Usá el buscador de Provincia / Ciudad o pegá coordenadas Lat, Lon.');
+        return;
+      }
+      const prevLabel = gpsBtn.textContent;
+      gpsBtn.textContent = '📡 Buscando GPS...';
+      gpsBtn.disabled = true;
+      setStatus('Obteniendo ubicación satelital GPS...');
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          gpsBtn.textContent = prevLabel;
+          gpsBtn.disabled = false;
+          const { latitude, longitude, accuracy } = pos.coords;
+          flyToLocation(latitude, longitude, 15, `Mi ubicación GPS (±${Math.round(accuracy)} m)`, accuracy);
+        },
+        (err) => {
+          gpsBtn.textContent = prevLabel;
+          gpsBtn.disabled = false;
+          const reason = err.code === 1
+            ? 'Permiso de ubicación denegado. Habilitá el GPS en el navegador o buscá tu ciudad.'
+            : 'No se pudo obtener señal GPS. Probá buscar por Provincia / Ciudad o pegar Lat, Lon.';
+          setStatus(`⚠️ ${reason}`);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 }
+      );
+    });
+
+    // Quick free-text search (supports Lat, Lon or Argentine locality via GeoRef + Nominatim fallback)
+    async function runQuickSearch() {
+      const raw = (qInput?.value || '').trim();
+      if (!raw) return;
+
+      // 1) Direct coordinates detection: "-31.664, -59.904" or "-31.664 -59.904"
+      const coordMatch = raw.match(/(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)/);
+      if (coordMatch) {
+        const lat = parseFloat(coordMatch[1]);
+        const lon = parseFloat(coordMatch[2]);
+        if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+          flyToLocation(lat, lon, 15, 'Coordenadas ingresadas');
+          return;
+        }
+      }
+
+      setStatus(`Buscando «${raw}» en Argentina...`);
+      // 2) GeoRef localidades search
+      try {
+        const provFilter = provSel.value ? `&provincia=${encodeURIComponent(provSel.value)}` : '';
+        const r = await fetch(`${GEOREF}/localidades?nombre=${encodeURIComponent(raw)}${provFilter}&max=5&campos=nombre,provincia.nombre,departamento.nombre,centroide`);
+        if (r.ok) {
+          const d = await r.json();
+          const hit = (d.localidades || [])[0];
+          if (hit && hit.centroide) {
+            const lbl = `${hit.nombre}${hit.departamento?.nombre ? ', ' + hit.departamento.nombre : ''}${hit.provincia?.nombre ? ', ' + hit.provincia.nombre : ''}`;
+            flyToLocation(hit.centroide.lat, hit.centroide.lon, 13, lbl);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      // 3) OpenStreetMap Nominatim Argentina fallback
+      try {
+        const r2 = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=ar&limit=1&q=${encodeURIComponent(raw)}`);
+        if (r2.ok) {
+          const d2 = await r2.json();
+          if (d2 && d2[0]) {
+            flyToLocation(parseFloat(d2[0].lat), parseFloat(d2[0].lon), 13, d2[0].display_name.split(',').slice(0, 2).join(','));
+            return;
+          }
+        }
+      } catch (_) {}
+
+      // 4) Local offline fallback search
+      const qNorm = raw.toLowerCase();
+      for (const [pName, deptos] of Object.entries(FALLBACK_AGRO_ZONES)) {
+        for (const d of deptos) {
+          for (const c of (d.ciudades || [])) {
+            if (c.nombre.toLowerCase().includes(qNorm)) {
+              flyToLocation(c.lat, c.lon, 13, `${c.nombre}, ${d.nombre}, ${pName}`);
+              return;
+            }
+          }
+        }
+      }
+
+      setStatus(`No se encontró «${raw}». Probá elegir Provincia → Departamento → Ciudad o pegar Lat, Lon.`);
+    }
+
+    qBtn?.addEventListener('click', runQuickSearch);
+    qInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); runQuickSearch(); }
+    });
+  })();
+
   renderLotsList();
   if (selectedLotId) selectLot(selectedLotId);
 

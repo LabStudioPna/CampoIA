@@ -129,7 +129,34 @@
     </div>
 
     <div class="grid-2-wide">
-      <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Buscador de Campo / Lote: GPS + Provincia / Departamento / Ciudad -->
+        <div class="map-locator-box" aria-label="Buscador de ubicación del lote o campo">
+          <div class="map-locator-top">
+            <button type="button" class="btn btn-primary map-gps-btn" id="btnLocateGps" title="Centrar el mapa usando el GPS de tu celular o PC">
+              📍 Usar mi GPS
+            </button>
+            <div class="map-search-wrap">
+              <input id="mapQuickSearch" type="text" placeholder="Buscar ciudad, paraje o Lat, Lon (ej: María Grande o -31.66, -59.90)" autocomplete="off">
+              <button type="button" class="btn btn-outline map-go-btn" id="btnMapQuickSearch">Ir</button>
+            </div>
+          </div>
+          <div class="map-locator-cascade">
+            <select id="locProvinciaSelect" aria-label="Seleccionar provincia">
+              <option value="">Provincia (Argentina)...</option>
+            </select>
+            <select id="locDeptoSelect" aria-label="Seleccionar departamento o partido" disabled>
+              <option value="">Departamento / Partido...</option>
+            </select>
+            <select id="locCiudadSelect" aria-label="Seleccionar ciudad o localidad" disabled>
+              <option value="">Ciudad / Localidad...</option>
+            </select>
+          </div>
+          <div class="map-locator-status" id="mapLocatorStatus">
+            Elegí Provincia → Departamento → Ciudad o tocá «📍 Usar mi GPS» para ir directo a tu campo sin arrastrar el mapa.
+          </div>
+        </div>
+
         <div id="app-map"></div>
         <div id="drawToolbar" style="display:none;padding:12px;border-radius:10px;border:1px solid var(--accent-bright);background:rgba(212,160,23,.12);display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <span style="font-size:13.5px;font-weight:600;" id="drawHint">Tocá al menos 3 vértices en el mapa para cerrar el lote...</span>
