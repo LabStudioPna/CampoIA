@@ -115,7 +115,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   fab.id = 'campo-bot-fab';
   fab.type = 'button';
   fab.setAttribute('aria-label', 'Abrir soporte CampoIA 24/7');
-  fab.innerHTML = '<span class="dot"></span><span>Soporte Agro 24/7</span>';
+  fab.innerHTML = '<svg style="width:18px;height:18px;stroke:#E8C24A;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M14.5 9.5L18.5 3.5l2 .8"/><path d="M7.5 10h9c1.2 2.2 1.2 5.4-.3 7.6A4.8 4.8 0 0 1 12 20a4.8 4.8 0 0 1-4.2-2.4C6.3 15.4 6.3 12.2 7.5 10z" fill="#E8C24A" fill-opacity="0.22"/><path d="M6.8 10h10.4M9.5 20.5h5"/></svg><span>Soporte Agro 24/7</span>';
 
   const box = document.createElement('div');
   box.id = 'campo-bot-box';

@@ -107,9 +107,12 @@
 
 <main class="app-main">
   <button type="button" id="appInstallPwaBtn" data-install-pwa class="lab-pwa-body-bar">
-    <span class="lab-pwa-body-info">
-      <strong>📲 Instalá CampoIA como App</strong>
-      <small>Usala en pantalla completa y sin señal en celular, tablet o PC</small>
+    <span style="display:inline-flex;align-items:center;gap:11px;min-width:0;">
+      <span style="width:36px;height:36px;border-radius:10px;background:rgba(143,193,94,0.18);color:#8FC15E;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg style="width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg></span>
+      <span class="lab-pwa-body-info">
+        <strong>Instalá CampoIA como App</strong>
+        <small>Usala en pantalla completa y sin señal en celular, tablet o PC</small>
+      </span>
     </span>
     <span class="lab-pwa-body-cta">Instalar</span>
   </button>
@@ -123,8 +126,8 @@
         <p>Marcá tus lotes en el mapa satelital, monitoreá vigor NDVI sin cargar API keys y chequeá la ventana de pulverización en vivo (Open-Meteo).</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline" id="btnDrawLot">✏️ Dibujar polígono</button>
-        <button type="button" class="btn btn-primary" id="btnRefreshSat">🛰️ Actualizar NDVI + Clima</button>
+        <button type="button" class="btn btn-outline" id="btnDrawLot" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:16px;height:16px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="currentColor" fill-opacity="0.16"/></svg> Dibujar polígono</button>
+        <button type="button" class="btn btn-primary" id="btnRefreshSat" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:16px;height:16px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><path d="M13 7 9 3 5 7l4 4" fill="currentColor" fill-opacity="0.18"/><path d="m17 11 4 4-4 4-4-4" fill="currentColor" fill-opacity="0.18"/><path d="m8 12 4 4 6-6-4-4z"/><path d="M4 20a6 6 0 0 1 6-6"/></svg> Actualizar NDVI + Clima</button>
       </div>
     </div>
 
@@ -133,15 +136,15 @@
         <!-- Buscador compacto de Campo / Lote: GPS + búsqueda + desplegable Provincia/Depto/Ciudad -->
         <div class="map-locator-box" aria-label="Buscador de ubicación del lote o campo">
           <div class="map-locator-top">
-            <button type="button" class="btn btn-primary map-gps-btn" id="btnLocateGps" title="Centrar el mapa usando tu GPS">
-              📍 GPS
+            <button type="button" class="btn btn-primary map-gps-btn" id="btnLocateGps" title="Centrar el mapa usando tu GPS" style="display:inline-flex;align-items:center;gap:5px;">
+              <svg style="width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg> GPS
             </button>
             <div class="map-search-wrap">
               <input id="mapQuickSearch" type="text" placeholder="Ciudad o Lat, Lon (ej: María Grande)" autocomplete="off">
               <button type="button" class="btn btn-outline map-go-btn" id="btnMapQuickSearch">Ir</button>
             </div>
-            <button type="button" class="map-toggle-btn" id="btnToggleCascade" aria-expanded="false" aria-controls="mapLocatorDrawer">
-              🗺️ Prov./Ciudad ▾
+            <button type="button" class="map-toggle-btn" id="btnToggleCascade" aria-expanded="false" aria-controls="mapLocatorDrawer" style="display:inline-flex;align-items:center;gap:5px;">
+              <svg style="width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="11" r="2"/></svg> Prov./Ciudad ▾
             </button>
           </div>
           <div class="map-locator-drawer" id="mapLocatorDrawer">
