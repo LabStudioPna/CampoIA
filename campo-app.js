@@ -13,6 +13,7 @@
     PROXY: 'https://vps-6064485-x.dattaweb.com/webhook/campoia-proxy',
     SATELITAL: 'https://vps-6064485-x.dattaweb.com/webhook/campoia-satelital',
     CHECKOUT: 'https://vps-6064485-x.dattaweb.com/webhook/campoia-crear-pago',
+    API_REF: 'https://vps-6064485-x.dattaweb.com/webhook/campoia-api',
   };
 
   if (window.pdfjsLib) {
@@ -29,8 +30,9 @@
     try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
   };
 
-  let dolarOficial = 1150;
-  let dolarMep = 1180;
+  let dolarOficial = 1655;
+  let dolarMep = 1651;
+  let onAgroMercadosSync = () => {};
   let session = readJSON('campoia_session_v3', null);
   const evWeights = { 'Vaca': 1.0, 'Vaquillona': 0.8, 'Novillo': 0.9, 'Ternero/a': 0.55, 'Toro': 1.2 };
   const diasSem = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
@@ -171,7 +173,9 @@
   });
 
   const initialHash = (window.location.hash || '').replace('#', '');
-  if (['lotes', 'granos', 'contratos', 'hacienda', 'maquinaria', 'informes'].includes(initialHash)) {
+  if (initialHash.startsWith('granos-')) {
+    switchTab('granos');
+  } else if (['lotes', 'granos', 'contratos', 'hacienda', 'maquinaria', 'informes'].includes(initialHash)) {
     switchTab(initialHash);
   }
 
@@ -194,6 +198,7 @@
         calcLpg();
       }
       renderMaquinaria();
+      onAgroMercadosSync();
     })
     .catch(() => {
       document.getElementById('dolarTopPill').textContent = `Ref. $${dolarOficial.toLocaleString('es-AR')}`;
@@ -1674,5 +1679,401 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
     window.open(dest + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 
+  // =========================================================================
+  // MERCADOS, AGROINSUMOS (+1.017), FACMA, MARGEN BRUTO, MAG & API AGRO HUB
+  // =========================================================================
+  function initAgroMercadosHub() {
+    const M = window.CAMPOIA_MERCADOS;
+    if (!M) return;
+
+    const $a = (id) => document.getElementById(id);
+    const fmtARS = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('es-AR');
+    const fmtUSD = (n) => 'USD ' + Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const normStr = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    let selectedZona = localStorage.getItem('campoia_zona_v4') || 'Entre Ríos (Paraná / Centro)';
+    let insVisibleLimit = 80;
+
+    function downloadCsv(filename, csvText) {
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function switchAgroSub(sub) {
+      document.querySelectorAll('.agro-pill').forEach(p => {
+        const act = p.dataset.sub === sub;
+        p.classList.toggle('active', act);
+        p.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      document.querySelectorAll('.agro-subview').forEach(v => {
+        v.classList.toggle('active', v.id === 'agro-sub-' + sub);
+      });
+    }
+
+    document.querySelectorAll('.agro-pill').forEach(p => {
+      p.addEventListener('click', () => switchAgroSub(p.dataset.sub));
+    });
+
+    // Zone selector
+    const zonaSel = $a('agroZonaSel');
+    if (zonaSel) {
+      zonaSel.innerHTML = Object.keys(M.ZONAS).map(z => `<option value="${z}"${z === selectedZona ? ' selected' : ''}>📍 ${z}</option>`).join('');
+      zonaSel.addEventListener('change', () => {
+        selectedZona = zonaSel.value;
+        localStorage.setItem('campoia_zona_v4', selectedZona);
+        const zObj = M.ZONAS[selectedZona];
+        if (zObj) {
+          if ($a('lpgFleteUsd')) { $a('lpgFleteUsd').value = zObj.fleteUsdTn; calcLpg(); }
+          if ($a('mbFleteInput')) $a('mbFleteInput').value = zObj.fleteUsdTn;
+        }
+        renderAllAgro();
+      });
+    }
+
+    // 1. Pizarra Granos BCR Rosario
+    function renderPizarra() {
+      const grid = $a('agroPizarraGrid');
+      if (!grid) return;
+      const granos = M.buildGranos(dolarOficial);
+      grid.innerHTML = granos.map(g => {
+        const varCol = g.varDiaPct > 0 ? '#16a34a' : g.varDiaPct < 0 ? '#dc2626' : 'var(--text-muted)';
+        const varSign = g.varDiaPct > 0 ? '+' : '';
+        const canLpg = ['Soja', 'Maíz', 'Trigo', 'Girasol', 'Sorgo'].includes(g.nombre);
+        return `<div class="pizarra-tile">
+          <small>${g.mercado}</small>
+          <strong>${g.nombre} <span style="font-size:11.5px;color:${varCol};font-weight:700;">${varSign}${g.varDiaPct}%</span></strong>
+          <span class="pizarra-price">USD ${g.usdTn}/tn</span>
+          <small>${fmtARS(g.arsTn)}/tn · ${fmtARS(g.arsQq)}/qq</small>
+          ${g.chicagoUsdTn ? `<small>Chicago: USD ${g.chicagoUsdTn}/tn · DEX ${g.dexPct}%</small>` : `<small>DEX Ref.: ${g.dexPct}%</small>`}
+          ${canLpg ? `<button type="button" class="icon-btn use-lpg-btn" data-nom="${g.nombre}" data-usd="${g.usdTn}" style="height:28px;font-size:11.5px;margin-top:4px;justify-content:center;">Usar en LPG ↓</button>` : ''}
+        </div>`;
+      }).join('');
+      grid.querySelectorAll('.use-lpg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if ($a('lpgCultivo')) $a('lpgCultivo').value = btn.dataset.nom;
+          if ($a('lpgPrecioUsd')) $a('lpgPrecioUsd').value = btn.dataset.usd;
+          if ($a('lpgDolar')) $a('lpgDolar').value = Math.round(dolarOficial);
+          calcLpg();
+          btn.textContent = '✓ Aplicado';
+          setTimeout(() => { btn.textContent = 'Usar en LPG ↓'; }, 1000);
+        });
+      });
+    }
+
+    $a('btnExportGranosCsv')?.addEventListener('click', () => {
+      const csv = M.toCSV(M.buildGranos(dolarOficial), [
+        { label: 'Grano', key: 'nombre' },
+        { label: 'Mercado', key: 'mercado' },
+        { label: 'USD_Tn', key: 'usdTn' },
+        { label: 'ARS_Tn', key: 'arsTn' },
+        { label: 'ARS_Quintal', key: 'arsQq' },
+        { label: 'Chicago_USD_Tn', key: 'chicagoUsdTn' },
+        { label: 'DEX_Pct', key: 'dexPct' }
+      ]);
+      downloadCsv('CampoIA-Pizarra-Granos.csv', csv);
+    });
+
+    // 2. Catálogo +1.017 Agroinsumos & Relación Insumo/Producto
+    function populateInsCats(items) {
+      const sel = $a('agroCatIns');
+      if (!sel) return;
+      const prev = sel.value;
+      const counts = {};
+      items.forEach(it => { counts[it.categoria] = (counts[it.categoria] || 0) + 1; });
+      sel.innerHTML = `<option value="">Todos los rubros (${items.length.toLocaleString('es-AR')} ítems)</option>` +
+        Object.entries(counts).map(([c, n]) => `<option value="${c}">${c} (${n})</option>`).join('');
+      if (prev && counts[prev]) sel.value = prev;
+    }
+
+    function getFilteredInsumos() {
+      const data = M.buildInsumos(selectedZona, dolarOficial);
+      const q = normStr($a('agroSearchIns')?.value || '').trim();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const cat = $a('agroCatIns')?.value || '';
+      const filtered = data.items.filter(it => {
+        if (cat && it.categoria !== cat) return false;
+        if (terms.length) {
+          const hay = normStr(it.producto + ' ' + it.principio + ' ' + it.categoria + ' ' + it.unidad + ' ' + it.referencia);
+          if (!terms.every(t => hay.includes(t))) return false;
+        }
+        return true;
+      });
+      return { total: data.items.length, items: data.items, filtered };
+    }
+
+    function renderInsumos() {
+      const { total, items, filtered } = getFilteredInsumos();
+      if ($a('agroCatIns') && !$a('agroCatIns').options.length) populateInsCats(items);
+      const shown = filtered.slice(0, insVisibleLimit);
+      if ($a('agroInsSummary')) {
+        $a('agroInsSummary').textContent = `Mostrando ${shown.length.toLocaleString('es-AR')} de ${filtered.length.toLocaleString('es-AR')} insumos (Catálogo: ${total.toLocaleString('es-AR')})`;
+      }
+      if ($a('btnAgroLoadMore')) {
+        $a('btnAgroLoadMore').style.display = filtered.length > insVisibleLimit ? 'inline-flex' : 'none';
+      }
+      if ($a('agroInsumosBody')) {
+        $a('agroInsumosBody').innerHTML = shown.map(it => `<tr>
+          <td><strong>${it.producto}</strong><br><span style="font-size:11px;color:var(--text-muted);">${it.categoria}${it.principio ? ' · ' + it.principio : ''} · 🏷️ ${it.referencia}</span></td>
+          <td style="color:var(--text-muted);">${it.unidad}</td>
+          <td class="num-col"><strong>${fmtUSD(it.usd_prom)}</strong><br><span style="font-size:10.5px;color:var(--text-muted);">${fmtUSD(it.usd_min)} – ${fmtUSD(it.usd_max)}</span></td>
+          <td class="num-col">${fmtARS(it.ars_prom)}</td>
+          <td class="num-col" style="color:var(--brand-bright);font-weight:700;">${it.qq_soja} qq</td>
+          <td class="num-col">${it.qq_maiz} qq</td>
+        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--text-muted);">Sin insumos para ese filtro.</td></tr>';
+      }
+
+      // Relación Insumo / Producto
+      const rel = M.buildRelacionInsumoProducto(dolarOficial);
+      if ($a('agroRelacionBody')) {
+        $a('agroRelacionBody').innerHTML = rel.map(r => {
+          const cls = r.semaforo.includes('Oportunidad') ? 'sem-ok' : r.semaforo.includes('Caro') ? 'sem-bad' : 'sem-warn';
+          return `<tr>
+            <td><strong>${r.insumo}</strong><br><span style="font-size:11px;color:var(--text-muted);">${fmtARS(r.ars)} hoy</span></td>
+            <td class="num-col">USD ${r.usd.toLocaleString('es-AR')}</td>
+            <td class="num-col"><strong>${r.hoySojaQq} qq</strong></td>
+            <td class="num-col" style="color:var(--text-muted);">${r.histSojaQq} qq (${r.desvioHistPct > 0 ? '+' : ''}${r.desvioHistPct}%)</td>
+            <td class="num-col">${r.hoyMaizQq} qq</td>
+            <td><span class="sem-badge ${cls}">${r.semaforo}</span></td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    $a('agroSearchIns')?.addEventListener('input', () => { insVisibleLimit = 80; renderInsumos(); });
+    $a('agroCatIns')?.addEventListener('change', () => { insVisibleLimit = 80; renderInsumos(); });
+    $a('btnAgroLoadMore')?.addEventListener('click', () => { insVisibleLimit += 100; renderInsumos(); });
+    $a('btnExportInsumosCsv')?.addEventListener('click', () => {
+      const { filtered } = getFilteredInsumos();
+      const csv = M.toCSV(filtered, [
+        { label: 'ID', key: 'id' },
+        { label: 'Rubro', key: 'categoria' },
+        { label: 'Producto', key: 'producto' },
+        { label: 'Principio_Activo', key: 'principio' },
+        { label: 'Unidad', key: 'unidad' },
+        { label: 'USD_Prom', key: 'usd_prom' },
+        { label: 'ARS_Prom', key: 'ars_prom' },
+        { label: 'Equiv_qq_Soja', key: 'qq_soja' },
+        { label: 'Equiv_qq_Maiz', key: 'qq_maiz' },
+        { label: 'Referencia', key: 'referencia' }
+      ]);
+      downloadCsv(`CampoIA-Insumos-${selectedZona.replace(/[^a-zA-Z0-9]+/g, '_')}.csv`, csv);
+    });
+
+    // 3. Margen Bruto Agrícola & Tarifas FACMA
+    const mbSel = $a('mbCultivoSel');
+    if (mbSel) {
+      mbSel.innerHTML = M.CULTIVOS_MARGEN.map(c => `<option value="${c.id}">${c.nombre} (rinde ref. ${c.rindeRefQq} qq/ha)</option>`).join('');
+      mbSel.addEventListener('change', () => {
+        const c = M.CULTIVOS_MARGEN.find(x => x.id === mbSel.value);
+        if (c) {
+          const g = M.GRANOS_BASE.find(x => x.id === c.granoId);
+          if ($a('mbRindeInput')) $a('mbRindeInput').value = c.rindeRefQq;
+          if ($a('mbPrecioInput') && g) $a('mbPrecioInput').value = g.usdTn;
+          if ($a('mbArrendInput')) $a('mbArrendInput').value = c.arrendRefQq;
+        }
+        renderMargenAndFacma();
+      });
+    }
+    ['mbHasInput', 'mbRindeInput', 'mbPrecioInput', 'mbArrendInput', 'mbFleteInput'].forEach(id => {
+      $a(id)?.addEventListener('input', renderMargenAndFacma);
+    });
+
+    let lastMbCalc = null;
+    function renderMargenAndFacma() {
+      if (mbSel) {
+        const res = M.calculateMargenBruto({
+          cultivo: mbSel.value,
+          zona: selectedZona,
+          dolarOficial,
+          hectareas: Number($a('mbHasInput')?.value || 100),
+          rindeQq: Number($a('mbRindeInput')?.value || 34),
+          precioUsdTn: Number($a('mbPrecioInput')?.value || 355),
+          arrendQqSoja: Number($a('mbArrendInput')?.value || 0),
+          fleteUsdTn: Number($a('mbFleteInput')?.value || 25.5)
+        });
+        lastMbCalc = res;
+        $a('mbOutIngNeto').textContent = `USD ${res.ingresoNetoHa}/ha`;
+        $a('mbOutIngSub').textContent = `Bruto USD ${res.ingresoBrutoHa} · Com/Flete -USD ${res.gastosComYFleteHa}`;
+        $a('mbOutCostos').textContent = `USD ${res.costoTotalHa}/ha`;
+        $a('mbOutCostosSub').textContent = `Ins $${res.costoInsumosHa} · Lab $${res.costoLaboresHa} · Arr $${res.costoArrendHa}`;
+        $a('mbOutMargenHa').textContent = `USD ${res.margenBrutoHaUsd}/ha`;
+        $a('mbOutMargenHa').style.color = res.margenBrutoHaUsd >= 0 ? 'var(--brand-bright)' : '#dc2626';
+        $a('mbOutMargenTotal').textContent = `Total (${res.hectareas} ha): USD ${res.margenTotalUsd.toLocaleString('es-AR')} (${fmtARS(res.margenTotalArs)})`;
+        $a('mbOutRindeIndif').textContent = `${res.rindeIndiferenciaQq} qq/ha`;
+        $a('mbOutRentab').textContent = `Rentabilidad s/costo: ${res.rentabilidadPct}%`;
+      }
+
+      const facma = M.buildLaboresFacma(dolarOficial);
+      if ($a('agroFacmaBody')) {
+        $a('agroFacmaBody').innerHTML = facma.map(l => `<tr>
+          <td><strong>${l.labor}</strong><br><span style="font-size:11px;color:var(--text-muted);">${l.rubro}</span></td>
+          <td style="color:var(--text-muted);">${l.unidad}</td>
+          <td class="num-col"><strong>${fmtUSD(l.usdHa)}</strong></td>
+          <td class="num-col">${fmtARS(l.arsHa)}</td>
+          <td class="num-col">${l.litrosGasoil} L</td>
+          <td class="num-col" style="color:var(--brand-bright);font-weight:700;">${l.qqSojaHa} qq</td>
+        </tr>`).join('');
+      }
+    }
+
+    $a('btnExportMargenCsv')?.addEventListener('click', () => {
+      if (!lastMbCalc) return;
+      const csv = M.toCSV([lastMbCalc], [
+        { label: 'Cultivo', get: r => r.cultivo.nombre },
+        { label: 'Zona', key: 'zona' },
+        { label: 'Hectareas', key: 'hectareas' },
+        { label: 'Rinde_qq_ha', key: 'rindeQq' },
+        { label: 'Precio_USD_tn', key: 'precioUsdTn' },
+        { label: 'Ingreso_Neto_USD_ha', key: 'ingresoNetoHa' },
+        { label: 'Costo_Total_USD_ha', key: 'costoTotalHa' },
+        { label: 'Margen_Bruto_USD_ha', key: 'margenBrutoHaUsd' },
+        { label: 'Margen_Total_USD', key: 'margenTotalUsd' },
+        { label: 'Rinde_Indiferencia_qq_ha', key: 'rindeIndiferenciaQq' },
+        { label: 'Rentabilidad_Pct', key: 'rentabilidadPct' }
+      ]);
+      downloadCsv(`CampoIA-Margen-Bruto-${lastMbCalc.cultivo.id}.csv`, csv);
+    });
+
+    $a('btnExportFacmaCsv')?.addEventListener('click', () => {
+      const csv = M.toCSV(M.buildLaboresFacma(dolarOficial), [
+        { label: 'Rubro', key: 'rubro' },
+        { label: 'Labor', key: 'labor' },
+        { label: 'Unidad', key: 'unidad' },
+        { label: 'USD_Unidad', key: 'usdHa' },
+        { label: 'ARS_Unidad', key: 'arsHa' },
+        { label: 'Gasoil_Litros', key: 'litrosGasoil' },
+        { label: 'Equiv_qq_Soja', key: 'qqSojaHa' }
+      ]);
+      downloadCsv('CampoIA-Tarifas-FACMA.csv', csv);
+    });
+
+    // 4. Hacienda MAG Cañuelas & Arrendamiento Ganadero
+    function renderMag() {
+      const mag = M.buildHaciendaMag(dolarOficial);
+      if ($a('magKpiInmag')) $a('magKpiInmag').textContent = fmtARS(mag.inmagArsKg) + '/kg';
+      if ($a('magKpiIgmag')) $a('magKpiIgmag').textContent = fmtARS(mag.igmagArsKg) + '/kg';
+      if ($a('magKpiArrend')) $a('magKpiArrend').textContent = fmtARS(mag.indiceArrendamientoArsKg) + '/kg';
+      if ($a('agroMagBody')) {
+        $a('agroMagBody').innerHTML = mag.categorias.map(c => `<tr>
+          <td><strong>${c.categoria}</strong></td>
+          <td style="color:var(--text-muted);">${c.tipo}</td>
+          <td class="num-col">${fmtARS(c.minArs)}</td>
+          <td class="num-col"><strong>${fmtARS(c.promArs)}</strong></td>
+          <td class="num-col">${fmtARS(c.maxArs)}</td>
+          <td class="num-col" style="color:var(--brand-bright);font-weight:700;">USD ${c.promUsd}</td>
+        </tr>`).join('');
+      }
+      const kgHa = Number($a('arrGanKgHa')?.value || 65);
+      const has = Number($a('arrGanHas')?.value || 250);
+      const anualArs = kgHa * has * mag.indiceArrendamientoArsKg;
+      const mensualArs = anualArs / 12;
+      if ($a('arrGanOut')) {
+        $a('arrGanOut').textContent = `Anual: ${fmtARS(anualArs)} (USD ${Math.round(anualArs / dolarOficial).toLocaleString('es-AR')}) · Mensual: ${fmtARS(mensualArs)}`;
+      }
+    }
+    ['arrGanKgHa', 'arrGanHas'].forEach(id => $a(id)?.addEventListener('input', renderMag));
+    $a('btnExportMagCsv')?.addEventListener('click', () => {
+      const mag = M.buildHaciendaMag(dolarOficial);
+      const csv = M.toCSV(mag.categorias, [
+        { label: 'Categoria', key: 'categoria' },
+        { label: 'Mercado', key: 'tipo' },
+        { label: 'Min_ARS', key: 'minArs' },
+        { label: 'Prom_ARS', key: 'promArs' },
+        { label: 'Max_ARS', key: 'maxArs' },
+        { label: 'Prom_USD', key: 'promUsd' }
+      ]);
+      downloadCsv('CampoIA-Hacienda-MAG.csv', csv);
+    });
+
+    // 5. API Agro Pública & API Key
+    function buildCurrentAgroApiUrl() {
+      const rec = $a('agroApiRecSel')?.value || 'resumen';
+      const q = ($a('agroApiQuery')?.value || '').trim();
+      const fmt = $a('agroApiFmt')?.value || 'json';
+      const key = ($a('agroApiKeyInput')?.value || '').trim();
+      const params = { zona: selectedZona };
+      if (fmt === 'csv') params.formato = 'csv';
+      if (q) {
+        if (rec === 'margen') params.cultivo = q;
+        else params.q = q;
+      }
+      if (key) params.api_key = key;
+      return M.buildApiUrl(rec, params);
+    }
+
+    function updateAgroApiSnippets() {
+      const url = buildCurrentAgroApiUrl();
+      const csvUrl = url.includes('formato=csv') ? url : url + '&formato=csv';
+      if ($a('agroApiUrlText')) $a('agroApiUrlText').textContent = url;
+      if ($a('btnAgroApiOpen')) $a('btnAgroApiOpen').href = url;
+      if ($a('agroApiSheetsSnippet')) $a('agroApiSheetsSnippet').textContent = `=IMPORTDATA("${csvUrl}")`;
+      const keyVal = ($a('agroApiKeyInput')?.value || '').trim();
+      const hdrLine = keyVal ? `,\n  headers: { "x-api-key": "${keyVal}" }` : '';
+      if ($a('agroApiJsSnippet')) {
+        $a('agroApiJsSnippet').textContent = `const res = await fetch("${url.replace('&formato=csv', '')}"${hdrLine ? `, {\n  headers: { "x-api-key": "${keyVal}" }\n}` : ''});\nconst data = await res.json();\nconsole.log(data);`;
+      }
+    }
+
+    ['agroApiRecSel', 'agroApiQuery', 'agroApiFmt', 'agroApiKeyInput'].forEach(id => {
+      $a(id)?.addEventListener('input', updateAgroApiSnippets);
+      $a(id)?.addEventListener('change', updateAgroApiSnippets);
+    });
+
+    $a('btnAgroApiCopyUrl')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(buildCurrentAgroApiUrl()).catch(() => {});
+      $a('btnAgroApiCopyUrl').textContent = '✓ Copiada';
+      setTimeout(() => { $a('btnAgroApiCopyUrl').textContent = '📋 Copiar URL'; }, 1200);
+    });
+    $a('btnAgroApiCopySheets')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText($a('agroApiSheetsSnippet')?.textContent || '').catch(() => {});
+      $a('btnAgroApiCopySheets').textContent = '✓ Fórmula copiada';
+      setTimeout(() => { $a('btnAgroApiCopySheets').textContent = '📋 Copiar fórmula Google Sheets'; }, 1200);
+    });
+
+    $a('btnAgroApiTest')?.addEventListener('click', async () => {
+      const url = buildCurrentAgroApiUrl();
+      const out = $a('agroApiOutput');
+      const key = ($a('agroApiKeyInput')?.value || '').trim();
+      out.textContent = `⏳ Consultando en vivo ${url} ...`;
+      try {
+        const opts = key ? { headers: { 'x-api-key': key } } : {};
+        const r = await fetch(url, opts);
+        const text = await r.text();
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        try {
+          out.textContent = JSON.stringify(JSON.parse(text), null, 2).slice(0, 8000);
+        } catch {
+          out.textContent = text.slice(0, 8000);
+        }
+      } catch (e) {
+        out.textContent = `⚠️ Error consultando la API (${e.message}).`;
+      }
+    });
+
+    function renderAllAgro() {
+      renderPizarra();
+      renderInsumos();
+      renderMargenAndFacma();
+      renderMag();
+      updateAgroApiSnippets();
+    }
+
+    onAgroMercadosSync = renderAllAgro;
+    renderAllAgro();
+
+    if (initialHash.startsWith('granos-')) {
+      const sub = initialHash.replace('granos-', '');
+      if (['pizarra', 'insumos', 'margen', 'hacienda_mag', 'api'].includes(sub)) switchAgroSub(sub);
+    }
+  }
+
+  initAgroMercadosHub();
   renderPdfPreview();
 })();

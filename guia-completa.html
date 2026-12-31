@@ -256,6 +256,7 @@
         <li><a href="#primer-acceso">2. Primer acceso (1 min)</a></li>
         <li><a href="#roadmap">3. Roadmap en 5 días</a></li>
         <li><a href="#pestanas">4. Las 6 pestañas</a></li>
+        <li><a href="#mercados-api">4b. Mercados, Insumos (+1.017) y API</a></li>
         <li><a href="#sentinel2">5. 🛰️ Sentinel-2: qué es y qué hacer</a></li>
         <li><a href="#pwa-campo">6. PWA Offline + Modo Sol</a></li>
         <li><a href="#prompts">7. Prompts agronómicos</a></li>
@@ -415,12 +416,12 @@
             </ul>
           </div>
           <div class="tab-guide-card">
-            <span class="tab-pill">2. Granos LPG</span>
-            <h3>Liquidación Primaria y Carta de Porte</h3>
-            <p>Leé LPGs y CPEs en segundos para controlar mermas, gastos comerciales, fletes y retenciones.</p>
+            <span class="tab-pill">2. Mercados &amp; API</span>
+            <h3>Pizarra, +1.017 Insumos, FACMA, MAG, LPG &amp; API</h3>
+            <p>Centro completo de precios agropecuarios (BCR Rosario, 1.017 insumos en 12 rubros, tarifas FACMA, margen bruto/ha y hacienda MAG) + auditoría IA de LPG y CPE + API abierta y con API Key.</p>
             <ul>
-              <li>Alerta automática sobre descuentos atípicos o diferencias de factor.</li>
-              <li>Conversión neta en pesos y dólares por tonelada.</li>
+              <li>Pizarra diaria en USD/ARS conectada en 1 clic a la calculadora LPG.</li>
+              <li>Exportación a Excel CSV y conexión directa con Google Sheets / ERPs.</li>
             </ul>
           </div>
           <div class="tab-guide-card">
@@ -457,6 +458,51 @@
             <ul>
               <li>Exportación en 1 clic a PDF limpio para bancos, aseguradoras o dueños.</li>
               <li>Resumen ejecutivo listo para enviar por WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="mercados-api" class="searchable-sec">
+        <span class="sec-eyebrow">Nuevo · Referente de Precios del Campo Argentino &amp; API Agro</span>
+        <h2>🌾 Mercados, +1.017 Agroinsumos, FACMA, MAG y API (JSON/Excel)</h2>
+        <p class="lead-p">En la pestaña <strong>2. Mercados &amp; API</strong> tenés 5 sub-vistas rápidas para cotejar precios, decidir canjes de granos, presupuestar campañas y conectar CampoIA a tus planillas o sistemas:</p>
+        <div class="grid-2">
+          <div class="tab-guide-card">
+            <span class="tab-pill">🌾 Pizarra &amp; LPG</span>
+            <h3>Granos BCR Rosario + Auditoría LPG IA</h3>
+            <p>Consultá precios de referencia en USD/tn y ARS/tn para <strong>Soja, Maíz, Trigo, Girasol, Sorgo, Cebada y Arroz</strong> con referencia Chicago y DEX.</p>
+            <ul>
+              <li>Cada grano trae botón <strong>Usar en LPG ↓</strong> para autocompletar la calculadora de Liquidación Primaria y auditar mermas/fletes con IA.</li>
+              <li>Selector de <strong>16 zonas productivas</strong> que ajusta flete CATAC a puerto y factor logístico de insumos.</li>
+            </ul>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">🧪 +1.017 Agroinsumos &amp; Canje</span>
+            <h3>12 rubros + Relación Insumo/Producto</h3>
+            <p>Buscá entre <strong>1.017 artículos</strong> (Herbicidas, Fungicidas, Insecticidas, Coadyuvantes/Inoculantes, Fertilizantes, Semillas/Pasturas, Silobolsas, Combustibles/Lubricantes, Sanidad Ganadera, Alambrados, Repuestos/AgTech y Fletes CATAC).</p>
+            <ul>
+              <li>Cada fila muestra <strong>USD (Mín/Prom/Máx), ARS hoy y equivalencia en quintales de Soja y Maíz</strong>.</li>
+              <li>El <strong>Monitor Relación Insumo/Producto</strong> compara hoy contra el promedio histórico de 5 años con semáforo de oportunidad de canje.</li>
+            </ul>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">🚜 FACMA &amp; Margen Bruto/ha</span>
+            <h3>Tarifas Contratistas + Rinde de Indiferencia</h3>
+            <p>Calculá el <strong>Margen Bruto (USD/ha y total)</strong> y el <strong>Rinde de Indiferencia (qq/ha)</strong> para Soja 1ª, Soja 2ª, Maíz Temprano/Tardío, Trigo, Girasol y Sorgo (campo propio o arrendado).</p>
+            <ul>
+              <li>Incluye tabla de <strong>24 Tarifas Orientativas FACMA / ACRER</strong> (siembra, pulverización, fertilización, cosecha, labranza, silobolsa y rollos) en USD, ARS, litros de gasoil y qq de soja.</li>
+              <li>Descarga directa a Excel CSV en 1 clic.</li>
+            </ul>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">🐄 Hacienda MAG &amp; 🔌 API Agro</span>
+            <h3>Cañuelas/ROSGAN + API Pública &amp; API Key</h3>
+            <p>Seguí precios de faena <strong>MAG Cañuelas</strong>, invernada <strong>ROSGAN</strong>, <strong>INMAG</strong> e <strong>Índice de Arrendamiento Rural</strong> (con calculadora rápida de cuota ganadera en kg novillo/ha).</p>
+            <ul>
+              <li><strong>Endpoint API:</strong> <code>https://vps-6064485-x.dattaweb.com/webhook/campoia-api</code></li>
+              <li><strong>Recursos:</strong> <code>resumen | granos | insumos | relacion | labores | margen | hacienda</code> con <code>&amp;formato=csv</code> o JSON.</li>
+              <li><strong>Google Sheets:</strong> <code>=IMPORTDATA("https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=granos&amp;formato=csv")</code>. Con header <code>x-api-key</code> (Plan Pro) se desbloquean los 1.017 insumos completos sin límite de filas.</li>
             </ul>
           </div>
         </div>
