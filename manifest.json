@@ -1,7 +1,7 @@
 {
-  "name": "CampoIA — Gestión Agropecuaria con IA (Satélite NDVI · Granos · Hacienda)",
+  "name": "CampoIA — Gestión Agropecuaria con IA",
   "short_name": "CampoIA",
-  "description": "PWA offline para productores y agrónomos de Argentina: Lotes + NDVI Sentinel-2 + Clima 7 días y pulverización, Granos LPG & CPE, Arrendamientos IA, Hacienda RFID + SENASA, Maquinaria e Informes PDF para WhatsApp.",
+  "description": "PWA offline para productores y agrónomos de Argentina: Lotes NDVI, Clima 7d, Granos LPG, Hacienda e Informes PDF.",
   "start_url": "./agente-campo.html?source=pwa",
   "scope": "./",
   "display": "standalone",
@@ -16,94 +16,40 @@
   ],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "Lotes, NDVI & Clima 7d",
-      "short_name": "Lotes NDVI",
-      "url": "./agente-campo.html#lotes",
+      "name": "Abrir Agente Agro",
+      "short_name": "CampoIA",
+      "url": "./agente-campo.html",
       "icons": [
         {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "src": "icon-192.png",
+          "sizes": "192x192"
         }
       ]
     },
     {
-      "name": "Granos (LPG) & CPE",
-      "short_name": "Granos LPG",
-      "url": "./agente-campo.html#granos",
+      "name": "Guía Completa",
+      "short_name": "Guía",
+      "url": "./guia-completa.html",
       "icons": [
         {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "src": "icon-192.png",
+          "sizes": "192x192"
         }
       ]
-    },
-    {
-      "name": "Hacienda & SENASA",
-      "short_name": "Hacienda",
-      "url": "./agente-campo.html#hacienda",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Informes PDF + WhatsApp",
-      "short_name": "Informes PDF",
-      "url": "./agente-campo.html#informes",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    }
-  ],
-  "id": "./",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
-  "prefer_related_applications": false,
-  "screenshots": [
-    {
-      "src": "./og-image.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "CampoIA — Escritorio"
     }
   ]
 }
