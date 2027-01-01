@@ -644,6 +644,276 @@ window.CAMPOIA_MERCADOS = (function () {
     add(`frt-sp-sp-${i}`, 'Fertilizantes y Enmiendas', `Superfosfato Simple SPS 0-21-0-12S — ${sup}`, 'P 21% + S', 'tn', 405 * m, sup);
   });
 
+  // =========================================================================
+  // 13. RIEGO AGRÍCOLA, BOMBAS Y AGUADAS SOLARES (~95 SKUs)
+  // =========================================================================
+  const RIEGO_REF = 'Distribuidoras Riego AR / Lorentz / Grundfos / Agrofy';
+  [
+    ['piv-ha', 'Equipo Pivote Central Riego Extensivo (Ref. inversión por ha cubierta)', 'Pivote Central', 'ha', 2650],
+    ['piv-mot', 'Motorreductor + Caja Rueda Pivote Central Valley/Lindsay (Repuesto)', 'Pivote', 'unidad', 1480],
+    ['piv-asp', 'Kit Aspersor Nelson / Senninger + Regulador Presión 15 PSI (x 10 u)', 'Aspersión', 'pack x10', 340],
+    ['can-viaj', 'Cañón Viajero Enrollador Manguera Ø 90 mm x 350 m Completo', 'Cañón Viajero', 'unidad', 29500],
+    ['bom-sol-3', 'Kit Bomba Solar Sumergible 3" (1.500 L/h · 60 m) + Paneles + Controlador', 'Bombeo Solar', 'kit', 1180],
+    ['bom-sol-4', 'Kit Bomba Solar Sumergible 4" (4.000 L/h · 80 m) + 4 Paneles 450W', 'Bombeo Solar', 'kit', 2450],
+    ['bom-sol-6', 'Kit Bomba Solar Alto Caudal (8.000 L/h · 100 m) p/ Aguadas Ganaderas', 'Bombeo Solar', 'kit', 4650],
+    ['mol-8', 'Molino de Viento Completo Rueda 8 pies + Torre 9 m + Cilindro', 'Molino Rural', 'unidad', 4850],
+    ['mol-10', 'Molino de Viento Completo Rueda 10 pies + Torre 12 m Alta Extracción', 'Molino Rural', 'unidad', 6400],
+    ['cil-mol', 'Cilindro de Bronce p/ Molino de Viento Ø 3" / 3 1/2" Completo', 'Molino Rural', 'unidad', 245],
+    ['got-cinta', 'Cinta Riego por Goteo 8 mil esp. 20 cm (Rollo 2.500 m)', 'Riego Goteo', 'rollo 2500m', 195],
+    ['got-mang', 'Manguera Goteo Autocompensada Ø 16 mm (Rollo 400 m)', 'Riego Goteo', 'rollo 400m', 215],
+    ['filt-ani', 'Filtro de Anillas 2" / 3" Riego Agrícola 120 Mesh (Azud / Netafim)', 'Filtrado', 'unidad', 165],
+    ['filt-are', 'Batería Filtro de Grava / Arena Acero Epoxi p/ Riego 4"', 'Filtrado', 'unidad', 3850],
+    ['venturi', 'Inyector Fertirriego Venturi 1 1/2" + Kit Bypass Manómetros', 'Fertirriego', 'kit', 145],
+    ['caud-2', 'Caudalímetro / Medidor de Caudal Agrícola Bridado Ø 3"', 'Medición', 'unidad', 420],
+    ['elect-2', 'Electroválvula Hidráulica Riego 2" 24V AC / 9V Latch (Bermad/RainBird)', 'Automatización', 'unidad', 118],
+    ['prog-riego', 'Programador / Controlador de Riego Agrícola 8 Estaciones WiFi', 'Automatización', 'unidad', 285]
+  ].forEach(([id, n, p, u, usd]) => add(`rie-${id}`, 'Riego Agrícola, Bombas y Aguadas Solares', n, p, u, usd, RIEGO_REF));
+  [20000, 35000, 50000, 75000, 100000, 150000].forEach((lit, i) => {
+    add(`rie-ta-${lit}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Tanque Australiano Chapa Galvanizada C18/C20 — ${lit.toLocaleString('es-AR')} L`, 'Almacenamiento Agua', 'unidad', 1450 + i * 980, RIEGO_REF);
+    add(`rie-lo-${lit}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Lona Geomembrana HDPE / PVC Revestimiento Tanque Australiano ${lit.toLocaleString('es-AR')} L`, 'Geomembrana', 'unidad', 520 + i * 310, RIEGO_REF);
+  });
+  ['1.5 HP', '3 HP', '5.5 HP', '7.5 HP', '10 HP', '15 HP'].forEach((hp, i) => {
+    add(`rie-bsum-${i}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Electrobomba Sumergible Pozo Profundo 4" Inox ${hp} + Tablero`, 'Bombeo Eléctrico', 'unidad', 420 * (1 + i * 0.65), RIEGO_REF);
+    add(`rie-bcent-${i}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Bomba Centrífuga Agrícola Alto Caudal ${hp} (Trifásica / Toma Fuerza)`, 'Bombeo Superficie', 'unidad', 360 * (1 + i * 0.58), RIEGO_REF);
+  });
+  [2, 3, 4, 5, 6].forEach((m) => {
+    add(`rie-beb-hor-${m}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Bebedero Ganadero Hormigón Premoldeado ${m} m (c/ Flotante)`, 'Aguadas', 'unidad', 190 * m, RIEGO_REF);
+    add(`rie-beb-pol-${m}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Bebedero Ganadero Polietileno UV Virgen ${m * 500} L`, 'Aguadas', 'unidad', 145 * m, RIEGO_REF);
+  });
+  ['2"', '3"', '4"', '6"'].forEach((d, i) => {
+    add(`rie-pvc-k6-${i}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Caño PVC Riego Presión Clase 6 Junta Elástica Ø ${d} x 6 m`, 'Conducción', 'tira 6m', 28 * (1 + i * 1.15), RIEGO_REF);
+    add(`rie-pvc-k10-${i}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Caño PVC Riego Alta Presión Clase 10 Ø ${d} x 6 m`, 'Conducción', 'tira 6m', 42 * (1 + i * 1.2), RIEGO_REF);
+    add(`rie-layflat-${i}`, 'Riego Agrícola, Bombas y Aguadas Solares', `Manguera Plana Layflat Reforzada Riego Ø ${d} (Rollo 100 m)`, 'Conducción', 'rollo 100m', 195 * (1 + i * 0.85), RIEGO_REF);
+  });
+
+  // =========================================================================
+  // 14. DRONES AGRÍCOLAS, PULVERIZACIÓN Y PRECISIÓN (~85 SKUs)
+  // =========================================================================
+  const DRON_REF = 'DJI Agras AR / TeeJet / Trimble / Plantium / AgTech Litoral';
+  [
+    ['dji-t25', 'Dron Pulverizador DJI Agras T25 (20 L · Combo 3 Baterías + Cargador)', 'Dron 20 L', 'kit', 16800],
+    ['dji-t40', 'Dron Pulverizador DJI Agras T40 (40 L · Combo 3 Baterías + Generador)', 'Dron 40 L', 'kit', 26500],
+    ['dji-t50', 'Dron Pulverizador DJI Agras T50 (40 L / 50 kg Sólidos · Kit Completo)', 'Dron 40 L', 'kit', 29800],
+    ['dji-m3m', 'Dron Mapeo Multiespectral DJI Mavic 3 Multispectral (NDVI / RTK)', 'Mapeo NDVI', 'kit', 6450],
+    ['dji-bat50', 'Batería Inteligente DB1560 para DJI Agras T40 / T50 (30.000 mAh)', 'Batería Dron', 'unidad', 2450],
+    ['dji-gen', 'Generador Inverter DJI D12000iE Carga Rápida 9 min (T40 / T50)', 'Generador Dron', 'unidad', 4650],
+    ['dji-spred', 'Tanque Esparcidor de Sólidos / Semillas para DJI Agras T50 (75 L)', 'Siembra Dron', 'unidad', 1450],
+    ['srv-dron-ha', 'Servicio Pulverización Aérea con Dron Agrícola (Tarifa Ref. por ha)', 'Servicio Dron', 'ha', 16.5],
+    ['srv-dron-siem', 'Servicio Siembra de Cultivo de Cobertura con Dron (Ref. por ha)', 'Servicio Dron', 'ha', 19.0],
+    ['srv-ndvi-ha', 'Servicio Relevamiento Multiespectral + Mapa Prescripción Variable (ha)', 'Mapeo NDVI', 'ha', 2.8],
+    ['band-sat', 'Banderillero Satelital Agrícola Pantalla 7" GPS/GLONASS', 'Agricultura Precisión', 'unidad', 1650],
+    ['piloto-ele', 'Piloto Automático Eléctrico RTK (Volante + Antena + Pantalla 10")', 'Piloto RTK', 'kit', 9800],
+    ['piloto-hid', 'Piloto Automático Hidráulico RTK Precisión 2.5 cm (Trimble / Plantium)', 'Piloto RTK', 'kit', 14500],
+    ['corte-sec', 'Kit Corte por Sección Automático Pulverizadora 5-9 Secciones', 'Pulverización', 'kit', 4850],
+    ['corte-surc', 'Embrague Eléctrico Corte Surco por Surco Sembradora (por cuerpo)', 'Siembra Precisión', 'cuerpo', 680],
+    ['mon-siem', 'Monitor de Siembra 16 Surcos Semilla + Fertilizante (ControlAgro/Plantium)', 'Siembra Precisión', 'kit', 3450],
+    ['est-davis', 'Estación Meteorológica Agrícola Inalámbrica Davis Vantage Vue / Pro2', 'Clima Campo', 'unidad', 1150],
+    ['est-eco', 'Estación Meteorológica WiFi + Pluviómetro + Viento Ecowitt Rural', 'Clima Campo', 'unidad', 385],
+    ['anem-dig', 'Anemómetro + Termohigrómetro Digital Bolsillo p/ Ventana Pulverización', 'Clima Campo', 'unidad', 95],
+    ['tarj-hidro', 'Tarjetas Hidrosensibles Control de Calidad Aplicación 26x76 mm (x 50 u)', 'Calidad Aplicación', 'pack x50', 68],
+    ['caud-boq', 'Jarra Calibradora + Cronómetro Control de Pastillas Pulverizadora', 'Calidad Aplicación', 'unidad', 48],
+    ['gps-rtk-base', 'Base RTK Fija Propia para Campo (Radio + NTRIP · Alcance 15 km)', 'Base RTK', 'kit', 4200]
+  ].forEach(([id, n, p, u, usd]) => add(`drn-${id}`, 'Drones Agrícolas, Pulverización y Precisión', n, p, u, usd, DRON_REF));
+  ['015 (Verde)', '02 (Amarillo)', '025 (Lila)', '03 (Azul)', '04 (Rojo)', '05 (Marrón)'].forEach((col, i) => {
+    add(`drn-aixr-${i}`, 'Drones Agrícolas, Pulverización y Precisión', `Pastilla Antideriva Aire Inducido TeeJet AIXR 110${col} (Pack x 10 u)`, 'Boquilla AIXR', 'pack x10', 68, DRON_REF);
+    add(`drn-tti-${i}`, 'Drones Agrícolas, Pulverización y Precisión', `Pastilla Ultra Antideriva Turbo TeeJet TTI 110${col} (Pack x 10 u)`, 'Boquilla TTI', 'pack x10', 96, DRON_REF);
+    add(`drn-cono-${i}`, 'Drones Agrícolas, Pulverización y Precisión', `Pastilla Cono Hueco Cerámica Fungicida/Insecticida ${col} (Pack x 10 u)`, 'Cono Hueco', 'pack x10', 82, DRON_REF);
+    add(`drn-fil-${i}`, 'Drones Agrícolas, Pulverización y Precisión', `Filtro Antigoteo Malla Acero Inox 50/80/100 Mesh p/ Pastilla (x 20 u)`, 'Filtro Boquilla', 'pack x20', 36, DRON_REF);
+  });
+  ['Arag', 'Hypro', 'Ace Pumps', 'UDOR'].forEach((br, i) => {
+    add(`drn-bpulv-${i}`, 'Drones Agrícolas, Pulverización y Precisión', `Bomba Pulverización Centrífuga / Membrana Alta Presión — ${br}`, 'Bomba Pulverizadora', 'unidad', 980 * (1 + i * 0.14), DRON_REF);
+    add(`drn-valv-${i}`, 'Drones Agrícolas, Pulverización y Precisión', `Válvula Eléctrica de Sección Pulverizadora 12V — ${br}`, 'Válvula Sección', 'unidad', 145 * (1 + i * 0.08), DRON_REF);
+  });
+
+  // =========================================================================
+  // 15. MAQUINARIA, IMPLEMENTOS Y ALQUILER RURAL (~105 SKUs)
+  // =========================================================================
+  const MAQ_REF = 'Concesionarios Litoral / Agrofy / Contratistas Rurales AR';
+  [
+    ['trac-90', 'Tractor Agrícola 4x4 90-100 HP Cabinado (Ref. Unidad Nueva)', 'Tractor 90 HP', 'unidad', 64000],
+    ['trac-140', 'Tractor Agrícola 4x4 140-150 HP Media Potencia (Ref. Nuevo)', 'Tractor 145 HP', 'unidad', 112000],
+    ['trac-210', 'Tractor Agrícola 4x4 200-220 HP Alta Potencia (Ref. Nuevo)', 'Tractor 210 HP', 'unidad', 185000],
+    ['trac-300', 'Tractor Articulado / Alta Potencia 300+ HP (Ref. Nuevo)', 'Tractor 300 HP', 'unidad', 295000],
+    ['pulv-auto', 'Pulverizadora Autopropulsada 3.200 L Botalón 32-36 m (Ref. Nueva)', 'Pulverizadora', 'unidad', 265000],
+    ['pulv-arr', 'Pulverizadora de Arrastre 3.000 L Botalón 25 m (Ref. Nueva)', 'Pulverizadora Arrastre', 'unidad', 48000],
+    ['semb-gg16', 'Sembradora Grano Grueso 16 Surcos a 52 cm Neumática (Ref. Nueva)', 'Sembradora GG', 'unidad', 165000],
+    ['semb-gf28', 'Sembradora Grano Fino Air Drill / 28 Líneas (Ref. Nueva)', 'Sembradora GF', 'unidad', 145000],
+    ['fert-arr', 'Fertilizadora de Arrastre Doble Disco 4.000-5.000 kg (Ref. Nueva)', 'Fertilizadora', 'unidad', 32000],
+    ['tolva-14', 'Tolva Autodescargable 14 Toneladas 1 Eje (Ref. Nueva)', 'Tolva 14 tn', 'unidad', 24500],
+    ['tolva-22', 'Tolva Autodescargable 22-24 Toneladas 2 Ejes c/ Balanza (Ref. Nueva)', 'Tolva 22 tn', 'unidad', 38500],
+    ['tolva-30', 'Tolva Autodescargable 30 Toneladas Alta Capacidad (Ref. Nueva)', 'Tolva 30 tn', 'unidad', 54000],
+    ['embols-9', 'Embolsadora de Granos Secos 9 Pies (Ref. Nueva)', 'Embolsadora', 'unidad', 19500],
+    ['extrac-9', 'Extractora de Granos de Silobolsa 9 Pies c/ Sinfín (Ref. Nueva)', 'Extractora', 'unidad', 26500],
+    ['desmal-3', 'Desmalezadora de Arrastre 3.00 m Doble Rotor Reforzada', 'Desmalezadora', 'unidad', 9800],
+    ['rastra-44', 'Rastra de Discos Desencontrada 44 Platos Hidráulica', 'Labranza', 'unidad', 28500],
+    ['rolo-6m', 'Rolo Triturador / Aplastador Cultivos de Cobertura 6 m', 'Cobertura', 'unidad', 18500],
+    ['nivel-arr', 'Pala Niveladora de Arrastre 3.5 m³ Hidráulica', 'Movimiento Suelo', 'unidad', 14500],
+    ['acop-tanq', 'Acoplado Tanque Combustible 3.000 L Homologado c/ Bomba 12V', 'Logística Campo', 'unidad', 8900],
+    ['acop-rur', 'Acoplado Rural Playo 4 Toneladas 2 Ejes Barandas Volcables', 'Logística Campo', 'unidad', 6400],
+    ['casilla-4', 'Casilla Rural Habitacional 4 Personas Equipada Solar/Gas', 'Casilla Rural', 'unidad', 18500],
+    ['chimango-12', 'Chimango / Sinfín Elevador de Granos 12 m Ø 200 mm c/ Motor', 'Movimiento Grano', 'unidad', 7800],
+    ['balanza-tol', 'Kit Balanza Electrónica para Tolva / Mixer (4 Celdas + Visor)', 'Pesaje', 'kit', 3450],
+    ['alq-trac-dia', 'Alquiler Tractor 150 HP sin chofer (Tarifa Ref. por día)', 'Alquiler Maq.', 'día', 320],
+    ['alq-tolv-dia', 'Alquiler Tolva Autodescargable 22 tn campaña cosecha (por día)', 'Alquiler Maq.', 'día', 185],
+    ['alq-extr-tn', 'Servicio / Alquiler Extractora de Silobolsa (Ref. por tn extraída)', 'Servicio Bolsa', 'tn', 4.5],
+    ['alq-emb-bol', 'Servicio Embolsado de Grano Seco (por bolsa 60 m sin bolsa)', 'Servicio Bolsa', 'bolsa', 260],
+    ['gen-tdf-30', 'Generador Eléctrico Toma de Fuerza Tractor (TDF) 30 kVA Trifásico', 'Energía TDF', 'unidad', 4850],
+    ['gen-tdf-50', 'Generador Eléctrico TDF Tractor 50 kVA p/ Tambo y Secadora', 'Energía TDF', 'unidad', 6900]
+  ].forEach(([id, n, p, u, usd]) => add(`maq-${id}`, 'Maquinaria, Implementos y Alquiler Rural', n, p, u, usd, MAQ_REF));
+  ['18.4-38 (Trasero Tractor)', '20.8-38 (Trasero Alta Pot.)', '14.9-28 (Delantero 4x4)', '11.00-16 (Implemento)', '23.1-30 (Tolva/Cosechadora)', '12.4-36 (Pulverizadora)'].forEach((med, i) => {
+    add(`maq-cub-${i}`, 'Maquinaria, Implementos y Alquiler Rural', `Cubierta Agrícola Diagonal/Radial ${med} (Fate / Pirelli / Firestone)`, 'Neumático Agro', 'unidad', [980, 1280, 640, 295, 1450, 790][i], MAQ_REF);
+    add(`maq-cam-${i}`, 'Maquinaria, Implementos y Alquiler Rural', `Cámara Agrícola Reforzada Válvula Aire-Agua ${med}`, 'Cámara Agro', 'unidad', [115, 138, 78, 42, 165, 92][i], MAQ_REF);
+  });
+  ['John Deere', 'Case IH', 'New Holland', 'Pauny', 'Metalfor', 'Crucianelli'].forEach((br, i) => {
+    add(`maq-srv-filt-${i}`, 'Maquinaria, Implementos y Alquiler Rural', `Kit Service 500 hs (Filtros Aceite, Gasoil, Aire, Hidráulico) — ${br}`, 'Mantenimiento', 'kit', 340 * (1 + i * 0.06), MAQ_REF);
+    add(`maq-ace-hyd-${i}`, 'Maquinaria, Implementos y Alquiler Rural', `Aceite Hidráulico-Transmisión UTTO Tambor 200 L — ${br} / YPF`, 'Lubricante UTTO', 'tambor 200L', 890 * (1 + i * 0.04), MAQ_REF);
+  });
+
+  // =========================================================================
+  // 16. LECHERÍA, TAMBO, FEEDLOT Y AVICULTURA (~105 SKUs)
+  // =========================================================================
+  const TAM_REF = 'DeLaval / Bosio / Proveedores Tambo & Feedlot Centro-Litoral';
+  [
+    ['ord-bajada', 'Juego Unidad de Ordeñe Completa (Colector + 4 Pezoneras + Mangueras)', 'Ordeñe', 'juego', 285],
+    ['ord-pezon', 'Juego 4 Pezoneras de Silicona / Caucho Alta Duración (DeLaval/Bosio)', 'Ordeñe', 'juego x4', 44],
+    ['ord-puls', 'Pulsador Electrónico / Neumático de Tambo 60:40', 'Ordeñe', 'unidad', 148],
+    ['ord-bomba', 'Bomba de Vacío para Tambo 1.200 L/min c/ Motor Eléctrico', 'Ordeñe', 'unidad', 1850],
+    ['det-alc-20', 'Detergente Alcalino Clorado Limpieza CIP Tambo (Bidón 20 L)', 'Higiene Tambo', 'bidón 20L', 62],
+    ['det-aci-20', 'Detergente Ácido Desincrustante Piedra de Leche (Bidón 20 L)', 'Higiene Tambo', 'bidón 20L', 68],
+    ['sell-pez-20', 'Sellador de Pezones Post-Ordeñe Yodo / Clorhexidina (Bidón 20 L)', 'Sanidad Ubre', 'bidón 20L', 74],
+    ['toalla-ubr', 'Papel Toalla Descartable Higiene Ubres Tambo (Pack 2.000 hojas)', 'Higiene Tambo', 'pack', 29],
+    ['test-cmt', 'Kit California Mastitis Test (CMT) Paleta + Reactivo 1 L', 'Diagnóstico', 'kit', 34],
+    ['sust-lact', 'Sustituto Lácteo Terneros Guachera 22% Proteína (Bolsa 25 kg)', 'Guachera', 'bolsa 25kg', 68],
+    ['jaula-gua', 'Estaca / Jaula Individual Guachera Terneros c/ Baldes', 'Guachera', 'unidad', 165],
+    ['mix-vert-10', 'Mixer Vertical Agrícola 10 m³ c/ Balanza Electrónica (Ref. Nuevo)', 'Feedlot', 'unidad', 34500],
+    ['mix-hor-8', 'Mixer Horizontal 8 m³ Mezclador Raciones Feedlot (Ref. Nuevo)', 'Feedlot', 'unidad', 26500],
+    ['com-auto-5', 'Comedero Autoconsumo Chapa Galvanizada 5 Toneladas (Recría/Feedlot)', 'Feedlot', 'unidad', 2450],
+    ['com-horm-m', 'Comedero Batea Hormigón Premoldeado Feedlot (por metro lineal)', 'Feedlot', 'ml', 148],
+    ['sombra-feed', 'Estructura Media Sombra 80% Corrales Feedlot (Ref. por m²)', 'Bienestar Animal', 'm²', 16.5],
+    ['bal-haciend', 'Balanza Electrónica Individual Ganadera Barras 2.000 kg + Visor', 'Pesaje Ganadero', 'kit', 1480],
+    ['cepo-manga', 'Cepo Ganadero Madera Dura Lapacho / Quebracho c/ Casilla Operar', 'Manga Ganadera', 'unidad', 4850],
+    ['carav-sen', 'Caravana Oficial SENASA Botón + Tarjeta Numerada (Pack x 25 u)', 'Trazabilidad', 'pack x25', 38],
+    ['carav-rfid', 'Caravana Electrónica RFID Oficial Botón HDX/FDX (Pack x 25 u)', 'Trazabilidad RFID', 'pack x25', 79],
+    ['lect-rfid', 'Bastón Lector Electrónico Caravanas RFID Bluetooth Ganadería', 'Trazabilidad RFID', 'unidad', 780],
+    ['beb-avi-nip', 'Línea Bebederos Niple Avicultura Galpón Parrilleros (por metro)', 'Avicultura', 'metro', 19.5],
+    ['com-avi-tol', 'Comedero Tolva Plástico Avícola 15 kg Colgante', 'Avicultura', 'unidad', 14.5],
+    ['criad-gas', 'Campana Criadora Infrarroja a Gas Galpón Avícola 5.000 kcal', 'Avicultura', 'unidad', 165],
+    ['cort-galp', 'Lona Cortina Lateral Galpón Avícola/Porcino Tejida UV (por m²)', 'Avicultura', 'm²', 4.8]
+  ].forEach(([id, n, p, u, usd]) => add(`tam-${id}`, 'Lechería, Tambo, Feedlot y Avicultura', n, p, u, usd, TAM_REF));
+  [2000, 4000, 6000, 10000].forEach((lit, i) => {
+    add(`tam-frio-${lit}`, 'Lechería, Tambo, Feedlot y Avicultura', `Tanque de Frío Leche Acero Inox 304 — ${lit.toLocaleString('es-AR')} L (c/ Lavado Autom.)`, 'Frío Leche', 'unidad', 14500 + i * 7800, TAM_REF);
+  });
+  [6, 12, 20, 35, 60].forEach((tn, i) => {
+    add(`tam-silo-${tn}`, 'Lechería, Tambo, Feedlot y Avicultura', `Silo Aéreo Base Cónica Chapa Galvanizada ${tn} Toneladas c/ Sinfín`, 'Silo Aéreo', 'unidad', 3400 + i * 2650, TAM_REF);
+  });
+  [
+    ['nuc-rec', 'Núcleo Vitamínico Mineral Recría Pastoril c/ Monensina (Bolsa 25 kg)', 26.5],
+    ['nuc-term', 'Núcleo Feedlot Terminación Alta Energía + Monensina (Bolsa 25 kg)', 29.0],
+    ['nuc-tam', 'Núcleo Vaca Lechera Alta Producción + Biotina/Buffer (Bolsa 25 kg)', 34.5],
+    ['nuc-porc', 'Núcleo Concentrado Porcinos Engorde / Cachorros (Bolsa 25 kg)', 31.0],
+    ['nuc-pon', 'Premezcla / Núcleo Aves Ponedoras Postura (Bolsa 25 kg)', 28.5],
+    ['exp-soja', 'Expeller de Soja 42% Proteína (Ref. Tonelada Planta Entre Ríos/SF)', 365.0],
+    ['burlanda', 'Burlanda Seca de Maíz DDGS 28% Proteína (Ref. Tonelada)', 245.0],
+    ['pellet-gir', 'Pellet de Girasol 32% Proteína Ganadería (Ref. Tonelada)', 215.0],
+    ['rollo-alf', 'Rollo de Alfalfa Pura Alta Calidad 450-500 kg (en campo)', 68.0],
+    ['megafardo', 'Megafardo Prismático Alfalfa 450 kg Calidad Tambo', 92.0]
+  ].forEach(([id, n, usd]) => add(`tam-nut-${id}`, 'Lechería, Tambo, Feedlot y Avicultura', n, 'Nutrición Animal', usd > 120 ? 'tn' : 'unidad', usd, TAM_REF));
+
+  // =========================================================================
+  // 17. BIOLÓGICOS, BIOESTIMULANTES Y ECONOMÍAS REGIONALES (~105 SKUs)
+  // =========================================================================
+  const BIO_REF = 'Rizobacter / Stoller / Yara / Biagro / Economías Regionales AR';
+  [
+    ['azosp', 'Biofertilizante Azospirillum brasilense Maíz/Trigo (Pack 200 kg sem.)', 'Azospirillum', 34.0, P_LIQ_2],
+    ['tricho', 'Biofungicida Terápico Trichoderma harzianum (Trat. Semilla / Surco)', 'Trichoderma', 28.5, P_LIQ_2],
+    ['pseudo', 'Solubilizador de Fósforo Pseudomonas fluorescens (Líquido)', 'Pseudomonas', 26.0, P_LIQ_2],
+    ['mico', 'Biofertilizante Micorrizas Arbusculares Alta Concentración', 'Micorrizas', 39.5, P_LIQ_2],
+    ['amino', 'Bioestimulante Aminoácidos Libres + Péptidos Anti-Estrés', 'L-Aminoácidos', 14.5, P_LIQ_3],
+    ['algas', 'Bioestimulante Extracto de Algas Ascophyllum nodosum 20%', 'Algas Marinas', 16.8, P_LIQ_3],
+    ['humico', 'Ácidos Húmicos y Fúlvicos Líquidos Mejorador de Suelo', 'Húmicos/Fúlvicos', 7.4, P_LIQ_3],
+    ['fol-zn', 'Fertilizante Foliar Quelato de Zinc (Zn 10-15%) Maíz/Soja', 'Zinc Foliar', 9.2, P_LIQ_3],
+    ['fol-b', 'Fertilizante Foliar Boro Etanolamina 10% (Soja/Girasol/Cítricos)', 'Boro Foliar', 8.9, P_LIQ_3],
+    ['fol-npk', 'Fertilizante Foliar NPK + Microelementos Balanceado 20-20-20', 'NPK Foliar', 6.8, P_SOL_3],
+    ['fol-ca-b', 'Fertilizante Foliar Calcio + Boro Cuaje y Calidad Fruto', 'Ca + B', 10.4, P_LIQ_3],
+    ['fosfito', 'Fosfito de Potasio Inductor de Defensas (0-30-20)', 'Fosfito K', 11.2, P_LIQ_3],
+    ['bacillus', 'Bioinsecticida Bacillus thuringiensis (Bt) Control Orugas Orgánico', 'Bt Orgánico', 24.5, P_SOL_2],
+    ['beauv', 'Bioinsecticida Beauveria bassiana Control Trips / Chicharrita', 'Beauveria', 31.0, P_LIQ_2],
+    ['neem', 'Aceite de Neem Prensado en Frío Azadiractina Horticultura', 'Neem Orgánico', 19.5, P_LIQ_2]
+  ].forEach(([id, n, p, usd, packs]) => expandPacks(`bio-${id}`, 'Biológicos, Bioestimulantes y Economías Regionales', n, p, usd, BIO_REF, packs));
+  [
+    ['yeso-tn', 'Yeso Agrícola Granulado / Molido Sulfato de Calcio (Ref. por tn)', 'Enmienda Ca+S', 'tn', 118],
+    ['dolom-tn', 'Dolomita / Cal Agrícola Corrector de pH Suelos Ácidos (por tn)', 'Enmienda pH', 'tn', 128],
+    ['azu-elem', 'Azufre Elemental 90% Granulado (Bolsa 25 kg)', 'Azufre 90%', 'bolsa 25kg', 29],
+    ['mulch-neg', 'Film Mulching Polietileno Negro 25 µm x 1.20 m (Rollo 1.000 m)', 'Horticultura', 'rollo 1000m', 112],
+    ['mulch-bic', 'Film Mulching Bicolor Blanco/Negro 30 µm x 1.20 m (Rollo 1.000 m)', 'Horticultura', 'rollo 1000m', 138],
+    ['film-inv', 'Polietileno LDT Invernadero 150 µm 8 m ancho UV 24 meses (por ml)', 'Invernadero', 'ml', 11.5],
+    ['malla-gran', 'Malla Antigranizo Monofilamento HDPE 4 m ancho (por m²)', 'Fruticultura', 'm²', 1.95],
+    ['sust-turb', 'Sustrato Profesional Turba + Perlita Horticultura (Bolsa 80 L)', 'Vivero', 'bolsa 80L', 18.5],
+    ['band-200', 'Bandeja Germinación Plugs 200 Celdas Poliestireno (Pack x 10 u)', 'Vivero', 'pack x10', 28],
+    ['arroz-sem', 'Semilla de Arroz Fiscalizada Ciclo Largo Fino (Bolsa 50 kg · Litoral)', 'Arroz Litoral', 'bolsa 50kg', 54],
+    ['cit-plan', 'Plantín Cítrico Certificado SENASA en Maceta (Naranja/Mandarina ER)', 'Citricultura ER', 'planta', 6.8],
+    ['cit-aceit', 'Aceite Mineral Agrícola Emulsionable Cítricos (Bidón 20 L)', 'Citricultura', 'bidón 20L', 58],
+    ['tramp-fer', 'Trampa Delta + Feromona Monitoreo Carpocapsa / Polilla / Chicharrita', 'Monitoreo MIP', 'kit', 14.5],
+    ['colmena', 'Alquiler Colmena Polinización Girasol / Frutales / Arándanos (Temporada)', 'Polinización', 'colmena', 38]
+  ].forEach(([id, n, p, u, usd]) => add(`bio-reg-${id}`, 'Biológicos, Bioestimulantes y Economías Regionales', n, p, u, usd, BIO_REF));
+
+  // Brand & Pack Depth Boost (Semillas Híbridas, Fertilizantes Líquidos, Sanidad Ganadera, Lubricantes & Repuestos)
+  ['DonMario', 'Nidera', 'Brevant', 'Dekalb', 'NK Syngenta', 'Pioneer', 'KWS', 'Stine'].forEach((br, i) => {
+    const f = [1.02, 1.00, 0.99, 1.06, 1.01, 1.05, 0.98, 1.03][i];
+    add(`sem-mz-vip-${i}`, 'Semillas y Pasturas', `Maíz Híbrido Ciclo Completo VT3Pro / Viptera 3 (Bolsa 80k sem.) — ${br}`, 'Maíz Híbrido', 'bolsa 80k', 238 * f, `Semilleros · ${br}`);
+    add(`sem-mz-tar-${i}`, 'Semillas y Pasturas', `Maíz Híbrido Tardío Tolerante Chicharrita / Spiroplasma (80k) — ${br}`, 'Maíz Tardío', 'bolsa 80k', 248 * f, `Semilleros · ${br}`);
+    add(`sem-sj-enl-${i}`, 'Semillas y Pasturas', `Soja Enlist E3 / Conkesta Grupo IV-V (Bolsa 40 kg Fiscalizada) — ${br}`, 'Soja Enlist', 'bolsa 40kg', 56 * f, `Semilleros · ${br}`);
+    add(`sem-tr-cic-${i}`, 'Semillas y Pasturas', `Trigo Pan Ciclo Intermedio-Corto Alta Calidad Panadera (Bolsa 50 kg) — ${br}`, 'Trigo Fiscalizado', 'bolsa 50kg', 34 * f, `Semilleros · ${br}`);
+    add(`sem-gir-cl-${i}`, 'Semillas y Pasturas', `Girasol Híbrido Alto Oleico / Clearfield Plus (Bolsa 150k sem.) — ${br}`, 'Girasol Híbrido', 'bolsa 150k', 175 * f, `Semilleros · ${br}`);
+    add(`sem-sor-ig-${i}`, 'Semillas y Pasturas', `Sorgo Granífero / Silero Tecnología Igrowth (Bolsa 20 kg) — ${br}`, 'Sorgo Híbrido', 'bolsa 20kg', 96 * f, `Semilleros · ${br}`);
+  });
+  ['Bunge SolMIX', 'YPF Agro', 'Profertil', 'ACA Nutrición', 'YaraVita', 'Spraytec'].forEach((br, i) => {
+    const f = [1.00, 1.01, 0.99, 0.98, 1.06, 1.04][i];
+    add(`frt-liq-uan-${i}`, 'Fertilizantes y Enmiendas', `Fertilizante Líquido UAN 32% Nitrógeno Granel (por tn) — ${br}`, 'UAN 32%', 'tn', 435 * f, br);
+    add(`frt-liq-sol-${i}`, 'Fertilizantes y Enmiendas', `Fertilizante Líquido Nitrogenado + Azufre 28-0-0-5S (por tn) — ${br}`, 'SolMIX N+S', 'tn', 455 * f, br);
+    add(`frt-arr-zn-${i}`, 'Fertilizantes y Enmiendas', `Arrancador Microgranulado Fósforo + Zinc en Surco (Bolsa 25 kg) — ${br}`, 'Microgranulado', 'bolsa 25kg', 64 * f, br);
+    add(`frt-mez-npks-${i}`, 'Fertilizantes y Enmiendas', `Mezcla Física Balanceada Trigo/Maíz NPKS + Zn Granel (tn) — ${br}`, 'NPKS+Zn', 'tn', 685 * f, br);
+  });
+  ['Biogénesis Bagó', 'Zoetis', 'Boehringer Ingelheim', 'CDV', 'Over', 'Tecnovax', 'MSD Salud Animal'].forEach((lab, i) => {
+    const f = [1.02, 1.08, 1.06, 0.98, 0.94, 0.97, 1.05][i];
+    add(`vet-lab-aft-${i}`, 'Sanidad y Nutrición Ganadera', `Vacuna Antiaftosa / Clostridial Polivalente Frasco x 100 Dosis — ${lab}`, 'Vacuna Ganadera', 'frasco 100d', 36 * f, `Veterinarias · ${lab}`);
+    add(`vet-lab-ive-${i}`, 'Sanidad y Nutrición Ganadera', `Antiparasitario Ivermectina 3.15% Larga Acción x 500 ml — ${lab}`, 'Ivermectina 3.15%', 'frasco 500ml', 48 * f, `Veterinarias · ${lab}`);
+    add(`vet-lab-ric-${i}`, 'Sanidad y Nutrición Ganadera', `Antiparasitario Ricobendazol Inyectable 15% x 500 ml — ${lab}`, 'Ricobendazol', 'frasco 500ml', 34 * f, `Veterinarias · ${lab}`);
+    add(`vet-lab-pour-${i}`, 'Sanidad y Nutrición Ganadera', `Antiparasitario Pour-On Mosca de los Cuernos / Garrapata Bidón 5 L — ${lab}`, 'Pour-On', 'bidón 5L', 78 * f, `Veterinarias · ${lab}`);
+    add(`vet-lab-atb-${i}`, 'Sanidad y Nutrición Ganadera', `Antibiótico Oxitetraciclina LA / Florfenicol Inyectable x 250 ml — ${lab}`, 'Antibiótico Vet.', 'frasco 250ml', 28 * f, `Veterinarias · ${lab}`);
+    add(`vet-lab-iatf-${i}`, 'Sanidad y Nutrición Ganadera', `Kit Hormonal Dispositivo Intravaginal IATF (x 10 Vacas) — ${lab}`, 'Reproducción IATF', 'kit x10', 84 * f, `Veterinarias · ${lab}`);
+  });
+  ['YPF Extravida', 'Shell Rimula', 'Mobil Delvac', 'Puma Heavy Duty', 'Axion Castrol', 'Total Rubia'].forEach((br, i) => {
+    const f = [1.00, 1.05, 1.06, 0.96, 1.02, 1.03][i];
+    add(`lub-15w40-20-${i}`, 'Combustibles y Energía Rural', `Aceite Motor Diésel Pesado 15W-40 CI-4/CK-4 Balde 20 L — ${br}`, '15W-40', 'balde 20L', 112 * f, `Lubricentros · ${br}`);
+    add(`lub-15w40-200-${i}`, 'Combustibles y Energía Rural', `Aceite Motor Diésel Pesado 15W-40 Tambor 205 L — ${br}`, '15W-40', 'tambor 205L', 1020 * f, `Lubricentros · ${br}`);
+    add(`lub-hid-68-${i}`, 'Combustibles y Energía Rural', `Aceite Hidráulico ISO VG 68 Antidesgaste Balde 20 L — ${br}`, 'Hidráulico 68', 'balde 20L', 94 * f, `Lubricentros · ${br}`);
+    add(`lub-grasa-18-${i}`, 'Combustibles y Energía Rural', `Grasa Litio Complejo EP2 Alta Temperatura Balde 18 kg — ${br}`, 'Grasa EP2', 'balde 18kg', 128 * f, `Lubricentros · ${br}`);
+  });
+  ['Acindar', 'Sipar Gerdau', 'San Martín', 'Bagual', 'Picana Rural'].forEach((br, i) => {
+    const f = [1.03, 1.01, 0.98, 0.96, 1.00][i];
+    add(`alm-br-1715-${i}`, 'Alambrados e Infraestructura Rural', `Alambre Liso Alta Resistencia 17/15 Rollo 1.000 m — ${br}`, 'Alambre 17/15', 'rollo 1000m', 148 * f, `Corralones Rurales · ${br}`);
+    add(`alm-br-pua-${i}`, 'Alambrados e Infraestructura Rural', `Alambre de Púas Super Bagual / Moto Rollos 500 m — ${br}`, 'Alambre Púas', 'rollo 500m', 96 * f, `Corralones Rurales · ${br}`);
+    add(`alm-br-boy-${i}`, 'Alambrados e Infraestructura Rural', `Electrificador Boyero Solar 40-60 km c/ Panel y Batería — ${br}`, 'Boyero Solar', 'kit', 265 * f, `Corralones Rurales · ${br}`);
+    add(`alm-br-hilo-${i}`, 'Alambrados e Infraestructura Rural', `Hilo Electroplástico Boyero 6 Hebras Inox Rollo 500 m — ${br}`, 'Electroplástico', 'rollo 500m', 24 * f, `Corralones Rurales · ${br}`);
+  });
+  ['Ingersoll', 'Búfalo', 'Fercam', 'VHB', 'SKF', 'NTN'].forEach((br, i) => {
+    const f = [1.04, 1.00, 0.98, 0.97, 1.08, 1.03][i];
+    add(`rep-br-cuch-${i}`, 'Repuestos y AgTech', `Cuchilla Turbo Sembradora 17" / 18" Acero al Boro — ${br}`, 'Cuchilla Siembra', 'unidad', 46 * f, `Repuestos Agro · ${br}`);
+    add(`rep-br-disc-${i}`, 'Repuestos y AgTech', `Disco Doble Abridor Sembradora 15" / 16" c/ Maza — ${br}`, 'Disco Siembra', 'unidad', 54 * f, `Repuestos Agro · ${br}`);
+    add(`rep-br-rod-${i}`, 'Repuestos y AgTech', `Rodamiento Agrícola Sellado Doble Labio 5203 / 6205 (Pack x 10) — ${br}`, 'Rodamiento Agro', 'pack x10', 68 * f, `Repuestos Agro · ${br}`);
+    add(`rep-br-cad-${i}`, 'Repuestos y AgTech', `Cadena Agrícola ASA 50 / ASA 60 Caja x 3.05 m — ${br}`, 'Cadena Transm.', 'caja 3m', 42 * f, `Repuestos Agro · ${br}`);
+  });
+  ['Syngenta', 'Bayer', 'Corteva', 'BASF', 'FMC', 'Adama', 'UPL', 'Atanor'].forEach((br, i) => {
+    const f = [1.05, 1.07, 1.06, 1.05, 1.02, 0.98, 0.96, 0.95][i];
+    add(`pro-br-glf-${i}`, 'Herbicidas', `Glifosato Premium Alta Concentración Bidón 20 L — ${br}`, 'Glifosato 66%', 'bidón 20L', 112 * f, `Agronomías · ${br}`);
+    add(`pro-br-pre-${i}`, 'Herbicidas', `Herbicida Preemergente Residual Barbecho Largo Bidón 5 L — ${br}`, 'Preemergente', 'bidón 5L', 148 * f, `Agronomías · ${br}`);
+    add(`pro-br-fun-${i}`, 'Fungicidas', `Fungicida Mezcla Triple (Carboxamida + Triazol + Estrobilurina) 5 L — ${br}`, 'Fungicida Triple', 'bidón 5L', 225 * f, `Agronomías · ${br}`);
+    add(`pro-br-ins-${i}`, 'Insecticidas', `Insecticida Diamida / Piretroide + Neonicotinoide Bidón 5 L — ${br}`, 'Insecticida', 'bidón 5L', 168 * f, `Agronomías · ${br}`);
+    add(`pro-br-cur-${i}`, 'Fungicidas', `Curasemillas Profesional Terápico Fungicida + Insecticida Bidón 5 L — ${br}`, 'Curasemillas', 'bidón 5L', 245 * f, `Agronomías · ${br}`);
+    add(`pro-br-bio-${i}`, 'Coadyuvantes e Inoculantes', `Bioactivador + Corrector Foliar Profesional Bidón 5 L — ${br}`, 'Bioactivador', 'bidón 5L', 86 * f, `Agronomías · ${br}`);
+  });
+
   // Deduplicate catalog
   const seen = new Set();
   const CATALOG = ITEMS.filter(x => {

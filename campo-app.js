@@ -2323,6 +2323,7 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
       const q = ($a('agroApiQuery')?.value || '').trim();
       const fmt = $a('agroApiFmt')?.value || 'json';
       const key = ($a('agroApiKeyInput')?.value || '').trim();
+      const appName = ($a('agroApiAppInput')?.value || '').trim();
       const params = { zona: selectedZona };
       if (fmt === 'csv') params.formato = 'csv';
       if (q) {
@@ -2330,6 +2331,7 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
         else params.q = q;
       }
       if (key) params.api_key = key;
+      if (appName) params.app = appName;
       return M.buildApiUrl(rec, params);
     }
 
@@ -2342,11 +2344,11 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
       const keyVal = ($a('agroApiKeyInput')?.value || '').trim();
       const hdrLine = keyVal ? `,\n  headers: { "x-api-key": "${keyVal}" }` : '';
       if ($a('agroApiJsSnippet')) {
-        $a('agroApiJsSnippet').textContent = `const res = await fetch("${url.replace('&formato=csv', '')}"${hdrLine ? `, {\n  headers: { "x-api-key": "${keyVal}" }\n}` : ''});\nconst data = await res.json();\nconsole.log(data);`;
+        $a('agroApiJsSnippet').textContent = `const res = await fetch("${url.replace('&formato=csv', '')}"${hdrLine ? `, {\n  headers: { "x-api-key": "${keyVal}" }\n}` : ''});\nconst data = await res.json();\nconsole.log(data.licencia_y_atribucion, data);`;
       }
     }
 
-    ['agroApiRecSel', 'agroApiQuery', 'agroApiFmt', 'agroApiKeyInput'].forEach(id => {
+    ['agroApiRecSel', 'agroApiQuery', 'agroApiFmt', 'agroApiKeyInput', 'agroApiAppInput'].forEach(id => {
       $a(id)?.addEventListener('input', updateAgroApiSnippets);
       $a(id)?.addEventListener('change', updateAgroApiSnippets);
     });
@@ -2354,12 +2356,17 @@ Localidad: ${loc} · Fecha: ${new Date().toLocaleDateString('es-AR')}
     $a('btnAgroApiCopyUrl')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(buildCurrentAgroApiUrl()).catch(() => {});
       $a('btnAgroApiCopyUrl').textContent = '✓ Copiada';
-      setTimeout(() => { $a('btnAgroApiCopyUrl').textContent = '📋 Copiar URL'; }, 1200);
+      setTimeout(() => { $a('btnAgroApiCopyUrl').textContent = 'Copiar URL'; }, 1200);
     });
     $a('btnAgroApiCopySheets')?.addEventListener('click', () => {
       navigator.clipboard?.writeText($a('agroApiSheetsSnippet')?.textContent || '').catch(() => {});
       $a('btnAgroApiCopySheets').textContent = '✓ Fórmula copiada';
-      setTimeout(() => { $a('btnAgroApiCopySheets').textContent = '📋 Copiar fórmula Google Sheets'; }, 1200);
+      setTimeout(() => { $a('btnAgroApiCopySheets').textContent = 'Copiar fórmula Google Sheets'; }, 1200);
+    });
+    $a('btnAgroApiCopyBadge')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText($a('agroApiBadgeSnippet')?.textContent || '').catch(() => {});
+      $a('btnAgroApiCopyBadge').textContent = '✓ HTML de atribución copiado';
+      setTimeout(() => { $a('btnAgroApiCopyBadge').textContent = 'Copiar HTML de atribución'; }, 1400);
     });
 
     $a('btnAgroApiTest')?.addEventListener('click', async () => {
