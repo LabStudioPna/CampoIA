@@ -890,20 +890,40 @@
     let rain7d = 0;
     let avgMax = 26;
     try {
-      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=7`;
+      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=America%2FArgentina%2FBuenos_Aires&past_days=30&forecast_days=7`;
       const wr = await fetch(wUrl);
       const wd = await wr.json();
       const d = wd.daily || {};
       const c = wd.current || {};
-      const rains = d.precipitation_sum || [];
-      const tmax = d.temperature_2m_max || [];
-      const tmin = d.temperature_2m_min || [];
-      const winds = d.wind_speed_10m_max || [];
-      const dates = d.time || [];
+      const allRains = d.precipitation_sum || [];
+      const pastRains = allRains.length > 7 ? allRains.slice(0, allRains.length - 7) : [];
+      const rain30d = pastRains.reduce((a, b) => a + (Number(b) || 0), 0);
+      const rains = allRains.slice(-7);
+      const tmax = (d.temperature_2m_max || []).slice(-7);
+      const tmin = (d.temperature_2m_min || []).slice(-7);
+      const winds = (d.wind_speed_10m_max || []).slice(-7);
+      const dates = (d.time || []).slice(-7);
+
+      const rain30El = document.getElementById('appRain30dVal');
+      const rain30Status = document.getElementById('appRain30dStatus');
+      const rain30Delta = document.getElementById('appRain30dDelta');
+      const rain30Bar = document.getElementById('appRain30dBar');
+      if (rain30El) {
+        const normalMm = 80;
+        const diffPct = Math.round(((rain30d - normalMm) / normalMm) * 100);
+        rain30El.textContent = `${rain30d.toFixed(1)} mm`;
+        if (rain30Delta) rain30Delta.textContent = `Normal estacional: ~${normalMm} mm/mes (${diffPct >= 0 ? '+' : ''}${diffPct}%)`;
+        if (rain30Status) {
+          rain30Status.textContent = rain30d < 50 ? 'Déficit hídrico' : (rain30d > 120 ? 'Exceso / Alerta' : 'Adecuada / Normal');
+          rain30Status.style.color = rain30d < 50 ? '#E8C24A' : (rain30d > 120 ? '#E57373' : '#8FC15E');
+        }
+        if (rain30Bar) rain30Bar.style.width = `${Math.min(100, Math.round((rain30d / 120) * 100))}%`;
+      }
 
       rain7d = rains.reduce((a, b) => a + (Number(b) || 0), 0);
       avgMax = tmax.length ? tmax.reduce((a, b) => a + b, 0) / tmax.length : 26;
       lot.rain7d = Number(rain7d.toFixed(1));
+      lot.rain30d = Number(rain30d.toFixed(1));
 
       document.getElementById('appRain7d').textContent = `${rain7d.toFixed(1)} mm`;
       document.getElementById('appTempNow').textContent = `${Math.round(c.temperature_2m || 24)}°C · HR ${Math.round(c.relative_humidity_2m || 60)}%`;

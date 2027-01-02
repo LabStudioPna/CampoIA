@@ -238,6 +238,20 @@
 
           <small style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px;">Pronóstico 7 días (Lluvia mm · Máx/Mín · Viento)</small>
           <div class="forecast-7d" id="appForecast7d"></div>
+
+          <div id="appRain30dCard" style="margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-glass-light);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <small style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);">Lluvias Acumuladas · Últimos 30 días (Open-Meteo)</small>
+              <span id="appRain30dStatus" style="font-size:11.5px;font-weight:700;color:var(--brand-bright);">—</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong id="appRain30dVal" class="tabular" style="font-size:20px;">— mm</strong>
+              <span id="appRain30dDelta" style="font-size:12.5px;color:var(--text-secondary);">Normal estacional: ~80 mm/mes</span>
+            </div>
+            <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;">
+              <div id="appRain30dBar" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#5D8438,#8FC15E);transition:width .4s ease;"></div>
+            </div>
+          </div>
         </div>
 
         <div class="card">
@@ -729,6 +743,59 @@
             <label>Cuota anual / mensual estimada</label>
             <div id="arrGanOut" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-glass-light);font-weight:700;font-size:13.5px;">—</div>
           </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;margin-bottom:16px;">
+        <div class="card-title">
+          <span>Relaciones Clave — Ganadería &amp; Lechería (Ref. del día)</span>
+          <small style="font-size:11.5px;color:var(--text-muted);font-weight:500;">Estilo granos.ar · Orientativo</small>
+        </div>
+        <div class="grid-3">
+          <div class="kpi-tile" style="padding:14px;">
+            <small>Novillo / Maíz (kg/kg)</small>
+            <strong id="ratioNovMaiz" style="font-size:22px;">10,8×</strong>
+            <span style="display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#8FC15E;">● Buena / normal</span>
+            <span style="display:block;font-size:11px;color:var(--text-muted);margin-top:2px;">Ref.: &gt;12 Muy fav. · 9–12 Normal · &lt;9 Ajustada</span>
+          </div>
+          <div class="kpi-tile" style="padding:14px;">
+            <small>Ternero / Soja (kg/kg)</small>
+            <strong id="ratioTerSoja" style="font-size:22px;">6,1×</strong>
+            <span style="display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#8FC15E;">● Muy favorable</span>
+            <span style="display:block;font-size:11px;color:var(--text-muted);margin-top:2px;">Ref.: &gt;6 Muy fav. · 4,5–6 Normal · &lt;4,5 Ajustada</span>
+          </div>
+          <div class="kpi-tile" style="padding:14px;">
+            <small>Leche SIGLeA / Maíz</small>
+            <strong id="ratioLecheMaiz" style="font-size:22px;">1,98</strong>
+            <span style="display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#E8C24A;">● Buena / normal</span>
+            <span style="display:block;font-size:11px;color:var(--text-muted);margin-top:2px;">kg maíz / lt leche · Ref. MAGYP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Calendario Sanitario &amp; Vacunación SENASA</span>
+          <small style="font-size:11.5px;color:var(--text-muted);font-weight:500;">Obligatorio y recomendado</small>
+        </div>
+        <div class="table-wrap">
+          <table class="agro-table">
+            <thead>
+              <tr>
+                <th>Vacuna / Plan</th>
+                <th>Categoría</th>
+                <th>Ventana</th>
+                <th>Carácter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fiebre Aftosa (1ª Campaña)</strong></td><td>Totalidad del rodeo (según plan)</td><td>Marzo – Mayo</td><td><span style="color:#E8C24A;font-weight:700;">Obligatoria SENASA</span></td></tr>
+              <tr><td><strong>Fiebre Aftosa (2ª Campaña)</strong></td><td>Menores (terneros/novillitos)</td><td>Octubre – Diciembre</td><td><span style="color:#E8C24A;font-weight:700;">Obligatoria SENASA</span></td></tr>
+              <tr><td><strong>Brucelosis (Cepa 19)</strong></td><td>Terneras 3 a 8 meses</td><td>Todo el año</td><td><span style="color:#E8C24A;font-weight:700;">Obligatoria SENASA</span></td></tr>
+              <tr><td><strong>Carbunclo Bacteridiano</strong></td><td>Rodeo general</td><td>Fin de invierno / Primavera</td><td><span style="color:#8FC15E;font-weight:700;">Recomendada</span></td></tr>
+              <tr><td><strong>Clostridiales / IBR-DVB</strong></td><td>Terneros destete y recría</td><td>Pre-destete / Otoño</td><td><span style="color:#8FC15E;font-weight:700;">Recomendada</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
