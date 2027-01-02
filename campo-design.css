@@ -1222,9 +1222,6 @@ h1, h2, h3 {
   .pricing-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-@media (max-width: 768px) {
   .nav-links,
   .nav-cta-desktop {
     display: none;
@@ -1232,6 +1229,9 @@ h1, h2, h3 {
   .hamburger {
     display: inline-flex;
   }
+}
+
+@media (max-width: 768px) {
   .hero-fullscreen {
     padding: 96px 0 var(--sp-6);
     min-height: auto;
