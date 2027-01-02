@@ -912,6 +912,8 @@
         const normalMm = 80;
         const diffPct = Math.round(((rain30d - normalMm) / normalMm) * 100);
         rain30El.textContent = `${rain30d.toFixed(1)} mm`;
+        const tRain = document.getElementById('tickerRain30d');
+        if (tRain) tRain.textContent = `${rain30d.toFixed(1)} mm`;
         if (rain30Delta) rain30Delta.textContent = `Normal estacional: ~${normalMm} mm/mes (${diffPct >= 0 ? '+' : ''}${diffPct}%)`;
         if (rain30Status) {
           rain30Status.textContent = rain30d < 50 ? 'Déficit hídrico' : (rain30d > 120 ? 'Exceso / Alerta' : 'Adecuada / Normal');
